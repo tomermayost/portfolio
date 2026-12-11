@@ -113,6 +113,7 @@ export const en = {
     decisionsHeading: 'Key Engineering Decisions & Trade-offs',
     outcomesHeading: 'Outcomes',
     galleryHeading: 'Screenshots',
+    demoData: 'Demo data',
     stackHeading: 'Tech Stack',
     privateNote: 'The code for this project is private. I can walk you through it on a call.',
     prevProject: 'Previous Project',

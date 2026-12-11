@@ -186,9 +186,19 @@ const diagramHref = withBase(project.diagramSrc);
               src={withBase(item.src)}
               alt={item.alt[locale]}
               loading="lazy"
-              class="w-full h-auto block border-b border-slate-200"
+              class:list={[
+                'h-auto block border-b border-slate-200',
+                item.src.includes('-mobile') ? 'w-full max-w-[280px] mx-auto' : 'w-full',
+              ]}
             />
-            <figcaption class="p-4 text-sm text-slate-600">{item.caption[locale]}</figcaption>
+            <figcaption class="p-4 text-sm text-slate-600">
+              {item.caption[locale]}
+              {item.demo && (
+                <span class="ms-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                  {t.project.demoData}
+                </span>
+              )}
+            </figcaption>
           </figure>
         ))}
       </div>

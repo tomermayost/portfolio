@@ -205,7 +205,26 @@ const rawProjects: Project[] = [
       he: 'דיאגרמת ארכיטקטורה של AI Smart Router: לקוחות, נתב Go חכם, GPU מקומי עם טלמטריה, גיבוי ענן OpenAI/Groq, Prometheus ודשבורד React',
       en: 'AI Smart Router architecture diagram: clients, Go smart router, local GPU with telemetry, cloud failover OpenAI/Groq, Prometheus, and React dashboard',
     },
-    media: [],
+    media: [
+      {
+        src: '/images/projects/ai-smart-router/dashboard-desktop.webp',
+        alt: { he: 'לוח הבקרה: כמה נחסך, איזה חלק מהתנועה רץ מקומית ועומס כרטיס המסך', en: 'Dashboard: money saved, share of local traffic and GPU load' },
+        caption: { he: 'לוח הבקרה: כמה נחסך, איזה חלק מהתנועה רץ מקומית ועומס כרטיס המסך', en: 'Dashboard: money saved, share of local traffic and GPU load' },
+        demo: true,
+      },
+      {
+        src: '/images/projects/ai-smart-router/logs-desktop.webp',
+        alt: { he: 'יומן בקשות: זרם שנפל באמצע ממשיך אצל ספק ענן בלי שהמשתמש מרגיש', en: 'Request log: a stream that drops mid-way continues on a cloud provider unnoticed' },
+        caption: { he: 'יומן בקשות: זרם שנפל באמצע ממשיך אצל ספק ענן בלי שהמשתמש מרגיש', en: 'Request log: a stream that drops mid-way continues on a cloud provider unnoticed' },
+        demo: true,
+      },
+      {
+        src: '/images/projects/ai-smart-router/provider-chain-desktop.webp',
+        alt: { he: 'סדר העדיפויות בין המחשב המקומי לספקי הענן', en: 'Priority order between the local machine and cloud providers' },
+        caption: { he: 'סדר העדיפויות בין המחשב המקומי לספקי הענן', en: 'Priority order between the local machine and cloud providers' },
+        demo: true,
+      },
+    ],
     links: {},
     audiences: {
       freelance: {
@@ -293,7 +312,23 @@ const rawProjects: Project[] = [
       he: 'דיאגרמת ארכיטקטורה של Core Surge: ליבת סימולציה מופרדת, יכולות, Boons, עץ 43 צמתים, שכבת שיידרים ו-GdUnit4',
       en: 'Core Surge architecture diagram: decoupled simulation core, abilities, Boons, 43-node skill tree, procedural shader layer, and GdUnit4 verification',
     },
-    media: [],
+    media: [
+      {
+        src: '/images/projects/core-surge/gameplay-comms-alert-desktop.webp',
+        alt: { he: 'משחק בפעולה', en: 'Gameplay' },
+        caption: { he: 'משחק בפעולה', en: 'Gameplay' },
+      },
+      {
+        src: '/images/projects/core-surge/skill-tree-desktop.webp',
+        alt: { he: 'עץ הכישורים', en: 'The skill tree' },
+        caption: { he: 'עץ הכישורים', en: 'The skill tree' },
+      },
+      {
+        src: '/images/projects/core-surge/main-menu-desktop.webp',
+        alt: { he: 'תפריט ראשי', en: 'Main menu' },
+        caption: { he: 'תפריט ראשי', en: 'Main menu' },
+      },
+    ],
     links: {},
     audiences: {
       freelance: {
@@ -381,15 +416,29 @@ const rawProjects: Project[] = [
     },
     media: [
       {
-        src: '/images/projects/handover-protocol/og-image.png',
-        alt: {
-          he: 'כרטיס מיתוג ותצוגת המוצר של HandOverProtocol',
-          en: 'HandOverProtocol product branding and preview visual',
-        },
-        caption: {
-          he: 'זהות המותג של HandOverProtocol — חלופה מקצועית ומאובטחת להעברת גישות וסיסמאות',
-          en: 'HandOverProtocol brand identity — professional, audited alternative to sending passwords over email/Slack',
-        },
+        src: '/images/projects/handover-protocol/landing-desktop.webp',
+        alt: { he: 'עמוד הבית של המוצר', en: 'Product home page' },
+        caption: { he: 'עמוד הבית של המוצר', en: 'Product home page' },
+      },
+      {
+        src: '/images/projects/handover-protocol/new-handover-form-desktop.webp',
+        alt: { he: 'יצירת מסירה חדשה: שם הפרויקט, הלקוח והסיסמאות', en: 'Creating a handover: project, client and the credentials' },
+        caption: { he: 'יצירת מסירה חדשה: שם הפרויקט, הלקוח והסיסמאות', en: 'Creating a handover: project, client and the credentials' },
+      },
+      {
+        src: '/images/projects/handover-protocol/vault-created-desktop.webp',
+        alt: { he: 'קישור חד־פעמי שנשלח ללקוח', en: 'A one-time link to send the client' },
+        caption: { he: 'קישור חד־פעמי שנשלח ללקוח', en: 'A one-time link to send the client' },
+      },
+      {
+        src: '/images/projects/handover-protocol/client-claim-desktop.webp',
+        alt: { he: 'הצד של הלקוח: אישור קבלה לפני שהסיסמאות נחשפות', en: 'The client side: confirming receipt before credentials are revealed' },
+        caption: { he: 'הצד של הלקוח: אישור קבלה לפני שהסיסמאות נחשפות', en: 'The client side: confirming receipt before credentials are revealed' },
+      },
+      {
+        src: '/images/projects/handover-protocol/landing-mobile.webp',
+        alt: { he: 'עמוד הבית בטלפון', en: 'Home page on a phone' },
+        caption: { he: 'עמוד הבית בטלפון', en: 'Home page on a phone' },
       },
     ],
     links: {},
@@ -477,7 +526,23 @@ const rawProjects: Project[] = [
       he: 'דיאגרמת ארכיטקטורה של Factory Incident Tracking: עובד מפעל ומנהל במובייל, Next.js RTL, אימות Allowlist, הפרדת ארגונים, התראות מייל וייצוא אקסל',
       en: 'Factory Incident Tracking architecture diagram: mobile worker/manager, Next.js RTL, allowlist auth, multi-tenant isolation, email alerts, and Excel export',
     },
-    media: [],
+    media: [
+      {
+        src: '/images/projects/factory-incident-tracking/dashboard-desktop.webp',
+        alt: { he: 'לוח הבקרה של המנהל: כל התקלות הפתוחות, לפי מכונה, סוג ודחיפות', en: 'Manager dashboard: every open fault by machine, type and urgency' },
+        caption: { he: 'לוח הבקרה של המנהל: כל התקלות הפתוחות, לפי מכונה, סוג ודחיפות', en: 'Manager dashboard: every open fault by machine, type and urgency' },
+      },
+      {
+        src: '/images/projects/factory-incident-tracking/issue-detail-desktop.webp',
+        alt: { he: 'דף תקלה: מי מטפל, מה נעשה ומה הסטטוס', en: 'Fault page: who is handling it, what was done, current status' },
+        caption: { he: 'דף תקלה: מי מטפל, מה נעשה ומה הסטטוס', en: 'Fault page: who is handling it, what was done, current status' },
+      },
+      {
+        src: '/images/projects/factory-incident-tracking/report-form-mobile.webp',
+        alt: { he: 'דיווח תקלה מהטלפון, ישר מרצפת הייצור', en: 'Reporting a fault from a phone, right on the factory floor' },
+        caption: { he: 'דיווח תקלה מהטלפון, ישר מרצפת הייצור', en: 'Reporting a fault from a phone, right on the factory floor' },
+      },
+    ],
     links: {},
     audiences: {
       freelance: {
@@ -563,26 +628,24 @@ const rawProjects: Project[] = [
     },
     media: [
       {
-        src: '/images/projects/stackscore-lab/gohighlevel-workflow-lab.svg',
-        alt: {
-          he: 'דיאגרמת השוואת זרימת עבודה ב-StackScore Lab',
-          en: 'Workflow lab comparison visual from StackScore Lab',
-        },
-        caption: {
-          he: 'הצגת הוכחה ויזואלית מובנית (Screen-First SVG Lab) להשוואת כלי אוטומציה',
-          en: 'Screen-First SVG lab visualization comparing SaaS workflow automation',
-        },
+        src: '/images/projects/stackscore-lab/home-desktop.webp',
+        alt: { he: 'עמוד הבית', en: 'Home page' },
+        caption: { he: 'עמוד הבית', en: 'Home page' },
       },
       {
-        src: '/images/projects/stackscore-lab/semrush-keyword-gap-lab.svg',
-        alt: {
-          he: 'השוואת מעבדת SEO ומחקר מילות מפתח ב-StackScore Lab',
-          en: 'Keyword gap testing lab comparison visual from StackScore Lab',
-        },
-        caption: {
-          he: 'מטריצת בדיקות מעבדה וקטורית — השוואה שקופה ומהירה לטעינה',
-          en: 'Vector lab telemetry breakdown — transparent, lightweight product comparison',
-        },
+        src: '/images/projects/stackscore-lab/quiz-result-desktop.webp',
+        alt: { he: 'תוצאת השאלון: המלצה מותאמת לגולש', en: 'Quiz result: a recommendation tailored to the visitor' },
+        caption: { he: 'תוצאת השאלון: המלצה מותאמת לגולש', en: 'Quiz result: a recommendation tailored to the visitor' },
+      },
+      {
+        src: '/images/projects/stackscore-lab/compare-matrix-desktop.webp',
+        alt: { he: 'טבלת השוואה עם סינון לפי צורך', en: 'Comparison table with filters by need' },
+        caption: { he: 'טבלת השוואה עם סינון לפי צורך', en: 'Comparison table with filters by need' },
+      },
+      {
+        src: '/images/projects/stackscore-lab/home-mobile.webp',
+        alt: { he: 'האתר בטלפון', en: 'The site on a phone' },
+        caption: { he: 'האתר בטלפון', en: 'The site on a phone' },
       },
     ],
     links: {},
