@@ -19,6 +19,16 @@ export function getProjectsForAudience(audience: Audience): Project[] {
     });
 }
 
+/**
+ * Every project, ordered for the client-facing landing page:
+ * projects ranked for clients first (by their order), then the rest in catalog order.
+ */
+export function getLandingProjects(): Project[] {
+  const ranked = getProjectsForAudience('freelance');
+  const rest = projects.filter((project) => !project.audiences.freelance);
+  return [...ranked, ...rest];
+}
+
 export function getFlagshipProjects(audience: Audience): Project[] {
   return getProjectsForAudience(audience).filter(
     (project) => project.audiences[audience]?.tier === 'flagship',

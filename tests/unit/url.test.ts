@@ -3,7 +3,6 @@ import {
   localizePath,
   normalizeBase,
   stripBase,
-  switchAudiencePath,
   switchLocalePath,
   withBase,
 } from '@/lib/url';
@@ -48,10 +47,5 @@ describe('url helpers', () => {
       '/portfolio/he/projects/core-surge',
     );
     expect(switchLocalePath('/custom', 'he', '/')).toBe('/he/custom');
-  });
-
-  it('switches audience paths cleanly', () => {
-    expect(switchAudiencePath('he', 'employers', '/')).toBe('/he/employers');
-    expect(switchAudiencePath('en', 'freelance', '/portfolio/')).toBe('/portfolio/en/freelance');
   });
 });

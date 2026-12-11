@@ -1,4 +1,4 @@
-import type { Audience, Locale } from '@/lib/schema';
+import type { Locale } from '@/lib/schema';
 
 export function normalizeBase(rawBase?: string): string {
   const value = (rawBase ?? import.meta.env?.BASE_URL ?? '/').trim();
@@ -52,8 +52,4 @@ export function switchLocalePath(currentPathname: string, targetLocale: Locale, 
     return withBase(`/${targetLocale}${match[2]}`, rawBase);
   }
   return localizePath(targetLocale, relative.replace(/^\/+/, ''), rawBase);
-}
-
-export function switchAudiencePath(locale: Locale, audience: Audience, rawBase?: string): string {
-  return localizePath(locale, audience, rawBase);
 }

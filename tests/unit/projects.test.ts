@@ -4,6 +4,7 @@ import {
   getAdjacentProjects,
   getAllProjects,
   getFlagshipProjects,
+  getLandingProjects,
   getProjectBySlug,
   getProjectsForAudience,
   getUniqueTechTags,
@@ -58,6 +59,7 @@ describe('projects catalog & helpers', () => {
       'stackscore-lab',
       'core-surge',
       'ai-smart-router',
+      'musicxml-instruments',
     ]);
     expect(getFlagshipProjects('freelance').map((p) => p.slug)).toEqual([
       'pdf2musescore',
@@ -74,6 +76,18 @@ describe('projects catalog & helpers', () => {
       'pdf2musescore',
       'ai-smart-router',
       'core-surge',
+    ]);
+  });
+
+  it('lists every project on the landing page, client-ranked ones first', () => {
+    expect(getLandingProjects().map((p) => p.slug)).toEqual([
+      'pdf2musescore',
+      'factory-incident-tracking',
+      'handover-protocol',
+      'stackscore-lab',
+      'core-surge',
+      'ai-smart-router',
+      'musicxml-instruments',
     ]);
   });
 

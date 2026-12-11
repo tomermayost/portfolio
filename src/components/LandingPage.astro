@@ -1,0 +1,112 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ContactBlock from '@/components/ContactBlock.astro';
+import { getTranslations } from '@/lib/i18n';
+import { getLandingProjects } from '@/lib/projects';
+import type { Locale } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = getTranslations(locale);
+const l = t.landing;
+const projects = getLandingProjects();
+---
+
+<BaseLayout locale={locale} title={t.meta.siteTitle} description={t.meta.siteDescription} currentPath={currentPath}>
+  <section class="py-6 sm:py-12" data-testid="hero">
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl leading-tight">
+      {l.hero.headline}
+    </h1>
+    <p class="text-base sm:text-xl text-slate-600 mt-5 max-w-2xl leading-relaxed">{l.hero.subheadline}</p>
+    <div class="flex flex-wrap gap-3 mt-8">
+      <a
+        href="#contact"
+        data-testid="hero-cta"
+        class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors"
+      >
+        {l.hero.primaryCta}
+      </a>
+      <a
+        href="#work"
+        class="px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-800 font-semibold text-sm transition-colors"
+      >
+        {l.hero.secondaryCta}
+      </a>
+    </div>
+  </section>
+
+  <section id="services" class="mt-10 scroll-mt-20">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.services.heading}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 mt-6">
+      {l.services.items.map((item) => (
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">{item.title}</h3>
+          <p class="text-slate-600 mt-1 leading-relaxed">{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="engineering" class="mt-16 max-w-3xl">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.engineering.heading}</h2>
+    {l.engineering.paragraphs.map((p) => <p class="text-slate-700 mt-3 text-lg leading-relaxed">{p}</p>)}
+  </section>
+
+  <section id="work" class="mt-16 scroll-mt-20">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.work.heading}</h2>
+    <p class="text-slate-600 mt-2">{l.work.subheading}</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+      {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
+    </div>
+  </section>
+
+  <section id="testimonial" class="mt-16" data-testid="testimonial">
+    <h2 class="sr-only">{l.testimonial.heading}</h2>
+    <figure class="max-w-3xl">
+      <blockquote dir="ltr" lang="en" class="text-xl sm:text-2xl font-medium text-slate-900 leading-relaxed text-start">
+        “{l.testimonial.quote}”
+      </blockquote>
+      {l.testimonial.translation && <p class="text-slate-600 mt-3">{l.testimonial.translation}</p>}
+      <figcaption class="mt-4 text-sm text-slate-600">
+        <span class="font-bold text-slate-900">{l.testimonial.author}</span> · {l.testimonial.context}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="process" class="mt-16 scroll-mt-20">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.process.heading}</h2>
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+      {l.process.steps.map((step, index) => (
+        <li>
+          <span class="text-sm font-bold text-blue-600">{index + 1}</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">{step.title}</h3>
+          <p class="text-slate-600 mt-1 leading-relaxed">{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="about" class="mt-16 scroll-mt-20 flex flex-col sm:flex-row gap-8 items-start">
+    <div
+      class="w-32 h-32 shrink-0 rounded-full bg-slate-200 flex items-center justify-center text-3xl font-bold text-slate-500"
+      role="img"
+      aria-label={l.about.photoAlt}
+      data-photo-placeholder
+    >
+      {locale === 'he' ? 'ת״מ' : 'TM'}
+    </div>
+    <div class="max-w-2xl">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.about.heading}</h2>
+      {l.about.paragraphs.map((p) => <p class="text-slate-700 mt-3 leading-relaxed">{p}</p>)}
+    </div>
+  </section>
+
+  <div id="contact" class="scroll-mt-20">
+    <ContactBlock locale={locale} title={l.contact.heading} description={l.contact.description} />
+  </div>
+</BaseLayout>
