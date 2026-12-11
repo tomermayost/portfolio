@@ -121,8 +121,18 @@ const heroAlt = (slug: string) =>
   </section>
 
   <section id="about" class="mt-28 scroll-mt-20 grid md:grid-cols-[1fr_2fr] gap-8 border-t border-rule pt-10">
-    <h2 class="font-serif font-bold text-4xl text-ink">{l.about.heading}</h2>
-    <div class="max-w-2xl">
+    <div>
+      <h2 class="font-serif font-bold text-4xl text-ink">{l.about.heading}</h2>
+      <img
+        src={withBase('/images/about/tomer.webp')}
+        alt={l.about.photoAlt}
+        width="432"
+        height="540"
+        loading="lazy"
+        class="mt-6 w-40 sm:w-48 aspect-[4/5] object-cover border border-rule"
+      />
+    </div>
+    <div class="max-w-2xl md:pt-16">
       {l.about.paragraphs.map((p) => <p class="text-lg text-ink-soft leading-relaxed mt-3 first:mt-0">{p}</p>)}
     </div>
   </section>
