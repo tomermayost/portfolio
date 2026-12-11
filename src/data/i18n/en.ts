@@ -48,7 +48,7 @@ export const en = {
       heading: 'What is under the hood',
       paragraphs: [
         'Almost any system looks good in a demo. The difference shows six months later: when something breaks on a Friday night, when you need a new feature, when you have ten times the users.',
-        'I build the part you do not see to the same standard I built systems at high-tech companies: automated tests, security, backups, error monitoring, and clean code any other developer can pick up. The code and the system belong to you.',
+        'I build the part you do not see to the same standard I built systems at high-tech companies: automated tests, security, backups, error monitoring, and clean, documented code that is easy to maintain and extend.',
       ],
     },
     work: {
@@ -65,7 +65,7 @@ export const en = {
         {
           title: 'Specification',
           description:
-            'A document that sets out exactly what we build, and the price follows from it. If we go ahead, the spec is included. If not, you pay only for it and keep it.',
+            'A document that sets out exactly what we build, and the price follows from it. If we go ahead, the spec is included. If not, you pay only for the spec.',
         },
         {
           title: 'Development, closely supported',
