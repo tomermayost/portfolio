@@ -6,8 +6,8 @@ const rawProjects: Project[] = [
     name: 'PDF2MuseScore',
     visibility: 'public',
     status: {
-      he: 'זמין בחנות של מיקרוסופט · גרסה 0.7.2',
-      en: 'On the Microsoft Store · v0.7.2',
+      he: 'זמין בחנות של מיקרוסופט',
+      en: 'On the Microsoft Store',
     },
     category: {
       he: 'תוכנה לווינדוס',
@@ -45,21 +45,20 @@ const rawProjects: Project[] = [
     },
     outcomes: {
       he: [
-        'זמין להורדה בחנות של מיקרוסופט, גרסה 0.7.2.',
-        '136 קומיטים, 55 קובצי בדיקות וכיסוי של יותר מ־90%.',
+        'זמין להורדה חינמית בחנות של מיקרוסופט, ומתעדכן באופן שוטף.',
+        '55 קובצי בדיקות וכיסוי של יותר מ־90%.',
         'שלושה מצבי המרה: תפקיד בודד, כמה תפקידים יחד ופרטיטורת מנצח מלאה. סימני חזרה, טמפו וכלי הקשה נשמרים.',
       ],
       en: [
-        'Published and actively maintained on the official Microsoft Store (v0.7.2).',
-        '136 commits, 55 automated test files, >90% unit test coverage plus full E2E integration tests.',
+        'Free on the Microsoft Store and actively maintained.',
+        '55 automated test files, >90% unit test coverage plus full E2E integration tests.',
         'Supports Single Part, Multiple Parts (Batch), and Full Conductor Score conversion with repeats, mid-piece tempo, and keyless Timpani preservation.',
       ],
     },
     stack: ['Python 3.11+', 'homr OMR', 'RapidOCR', 'pypdfium2', 'musicxml-instruments', 'Cloudflare Workers', 'Pytest', 'GitHub Actions'],
     filterTags: ['Python', 'Backend & SaaS', 'Open Source'],
     metrics: [
-      { value: 'v0.7.2', label: { he: 'Microsoft Store', en: 'Microsoft Store' } },
-      { value: '136', label: { he: 'קומיטים', en: 'Commits' } },
+      { value: 'Windows 10/11', label: { he: 'Microsoft Store', en: 'Microsoft Store' } },
       { value: '55', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
       { value: '>90%', label: { he: 'כיסוי בדיקות', en: 'Unit Coverage' } },
     ],
@@ -182,12 +181,12 @@ const rawProjects: Project[] = [
     },
     outcomes: {
       he: [
-        '24 קומיטים ו־22 קובצי בדיקות שמכסים את מנוע הניתוב, את בדיקות הזמינות ואת הדשבורד.',
+        '22 קובצי בדיקות שמכסים את מנוע הניתוב, את בדיקות הזמינות ואת הדשבורד.',
         'פחות תשלום על API, כי רוב הבקשות רצות מקומית, בלי לוותר על זמינות.',
         'Docker ו־Prometheus מוגדרים ומוכנים להרצה ולניטור.',
       ],
       en: [
-        '24 focused commits and 22 automated test files covering routing logic, health checks, and dashboard flows.',
+        '22 automated test files covering routing logic, health checks, and dashboard flows.',
         'Reduces cloud LLM spend via local-first routing while preserving continuous uptime through automated cloud failover.',
         'Containerized with Docker Compose and Prometheus metrics out of the box.',
       ],
@@ -289,12 +288,12 @@ const rawProjects: Project[] = [
     },
     outcomes: {
       he: [
-        '169 קומיטים, 414 קובצי קוד ו־141 קובצי בדיקות, בגרסה 0.5.0-rc1.',
+        '414 קובצי קוד ו־141 קובצי בדיקות.',
         'עץ כישורים של 43 צמתים, 24 שדרוגים, 3 יכולות אקטיביות, בוסים ורקעים משתנים.',
         'דמו שאפשר לשחק בו מתחילתו ועד סופו, ותהליך מסודר של בדיקות משחקיות לקראת Steam.',
       ],
       en: [
-        '169 commits, 414 code files, and 141 automated test files at v0.5.0-rc1.',
+        '414 code files and 141 automated test files.',
         '43-node Constellation Skill Tree, 24 unique Boons, 3 active abilities, multi-phase bosses, and dynamic sector backgrounds.',
         'Playable Windows demo build backed by systematic playtest and balance simulation loops toward Steam v1.0.',
       ],
@@ -302,10 +301,9 @@ const rawProjects: Project[] = [
     stack: ['Godot 4.7.2', 'GDScript', 'GLSL Shaders', 'GdUnit4', 'Procedural SVG/VFX', 'Headless Simulation', 'PowerShell CI'],
     filterTags: ['Systems & Game Dev'],
     metrics: [
-      { value: '169', label: { he: 'קומיטים', en: 'Commits' } },
       { value: '414', label: { he: 'קובצי קוד', en: 'Code Files' } },
       { value: '141', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
-      { value: 'v0.5.0', label: { he: 'דמו שאפשר לשחק', en: 'Playable Demo' } },
+      { value: 'Godot 4.7', label: { he: 'מנוע המשחק', en: 'Game engine' } },
     ],
     diagramSrc: '/images/diagrams/core-surge-arch.svg',
     diagramAlt: {
@@ -393,18 +391,17 @@ const rawProjects: Project[] = [
     },
     outcomes: {
       he: [
-        '92 קומיטים (יותר מ־36 PRs), 111 קובצי קוד ו־31 קובצי בדיקות.',
+        '111 קובצי קוד ו־31 קובצי בדיקות, בפיתוח מסודר עם Pull Requests.',
         'תהליך שלם: כניסה עם Google, יצירת מסירה, תפוגה, PDF, מנויים ונגישות.',
       ],
       en: [
-        '92 commits (36+ Git-Flow PRs), 111 code files, and 31 automated test files.',
+        '111 code files and 31 automated test files, built through a Git-Flow pull-request workflow.',
         'End-to-end SaaS lifecycle complete: Google OAuth, secret handover & expiration, PDF certificates, subscription billing, and WCAG 2.2 AA.',
       ],
     },
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase', 'Lemon Squeezy', 'React-PDF', 'Resend', 'Zod', 'Jest'],
     filterTags: ['TypeScript & Web', 'Backend & SaaS'],
     metrics: [
-      { value: '92', label: { he: 'קומיטים', en: 'Commits' } },
       { value: '31', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
       { value: 'WCAG AA', label: { he: 'בדיקת נגישות', en: 'Accessibility Audit' } },
       { value: 'PDF + Billing', label: { he: 'מוצר מלא', en: 'Full SaaS Stack' } },
@@ -455,8 +452,8 @@ const rawProjects: Project[] = [
         tier: 'featured',
         order: 4,
         pitch: {
-          he: 'Next.js 16 + Supabase + Lemon Squeezy Webhooks + React-PDF, עם 92 קומיטים ב-Git-Flow ו-31 קובצי בדיקות.',
-          en: 'Next.js 16 + Supabase + Lemon Squeezy webhooks + React-PDF, delivered via 92 Git-Flow commits and 31 test files.',
+          he: 'Next.js 16 + Supabase + Lemon Squeezy Webhooks + React-PDF, עם 31 קובצי בדיקות.',
+          en: 'Next.js 16 + Supabase + Lemon Squeezy webhooks + React-PDF, with 31 test files.',
         },
       },
     },
@@ -505,18 +502,17 @@ const rawProjects: Project[] = [
     },
     outcomes: {
       he: [
-        '81 קומיטים, 92 קובצי קוד ו־23 קובצי בדיקות (Jest ו־Playwright).',
+        '92 קובצי קוד ו־23 קובצי בדיקות (Jest ו־Playwright).',
         'תהליך מלא בעברית, מהדיווח ברצפה ועד הדשבורד של המנהל, עם היסטוריית פעולות וייצוא לאקסל.',
       ],
       en: [
-        '81 commits, 92 code files, and 23 automated test files (Jest + Playwright).',
+        '92 code files and 23 automated test files (Jest + Playwright).',
         'Complete Hebrew/RTL operational workflow from floor-level incident capture to manager dashboards, action timelines, and Excel export.',
       ],
     },
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'next-intl (RTL)', 'Supabase', 'PostgreSQL', 'Resend', 'Zod', 'XLSX', 'Jest', 'Playwright'],
     filterTags: ['TypeScript & Web', 'Backend & SaaS'],
     metrics: [
-      { value: '81', label: { he: 'קומיטים', en: 'Commits' } },
       { value: '23', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
       { value: 'Multi-Tenant', label: { he: 'כל מפעל בנפרד', en: 'Org Isolation' } },
       { value: 'RTL + Mobile', label: { he: 'עברית ומובייל', en: 'Hebrew & Mobile' } },
