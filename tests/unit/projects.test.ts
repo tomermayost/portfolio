@@ -59,6 +59,7 @@ describe('projects catalog & helpers', () => {
       'stackscore-lab',
       'core-surge',
       'ai-smart-router',
+      'musicxml-instruments',
     ]);
     expect(getFlagshipProjects('freelance').map((p) => p.slug)).toEqual([
       'pdf2musescore',

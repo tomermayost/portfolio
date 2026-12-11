@@ -24,7 +24,7 @@ const t = getTranslations(locale);
         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors"
       >
         <span>{t.actions.emailMe}</span>
-        <span dir="ltr" class="font-mono-tech text-xs opacity-90">({siteContact.email})</span>
+        <span dir="ltr" class="text-sm opacity-90">{siteContact.email}</span>
       </a>
       <a
         href={siteContact.linkedinUrl}
@@ -34,15 +34,6 @@ const t = getTranslations(locale);
         class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-colors"
       >
         {t.actions.linkedin}
-      </a>
-      <a
-        href={siteContact.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-testid="contact-github"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-colors"
-      >
-        {t.actions.github} <span dir="ltr">(@{siteContact.githubHandle})</span>
       </a>
     </div>
   </div>

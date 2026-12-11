@@ -2,13 +2,13 @@
 // Final wording is written in step 2 from Tomer's own answers.
 export const en = {
   meta: {
-    siteTitle: 'Tomer Mayost | Software for small businesses',
+    siteTitle: 'Tomer Mayost | Software for businesses',
     siteDescription:
-      'Internal tools, web apps with accounts and payments, and automations for small businesses. You work directly with the developer.',
+      'Management systems, web apps with accounts and payments, automations and AI tools for businesses. Built to high-tech standards, directly with the developer.',
   },
   nav: {
     work: 'Work',
-    process: 'How it works',
+    process: 'How we work',
     about: 'About',
     contact: 'Get in touch',
     switchLangLabel: 'עברית',
@@ -17,55 +17,63 @@ export const en = {
   },
   landing: {
     hero: {
-      headline: 'I build the software your business actually needs.',
+      headline: 'Software for your business, built to high-tech standards.',
       subheadline:
-        'Internal tools, web apps with accounts and payments, and automations that cut out manual work. After years building software at companies like JFrog and Waycare, I now work directly with business owners.',
-      primaryCta: 'Tell me what you need',
-      secondaryCta: 'See my work',
+        'I spent years as a developer at companies like JFrog and Waycare. Now I build management systems, web apps with accounts and payments, automations and AI tools for businesses. You work directly with me, from the spec until the system is live.',
+      primaryCta: 'Book a first call',
+      secondaryCta: 'See the work',
     },
     services: {
-      heading: 'What we can build',
+      heading: 'What I build',
       items: [
         {
-          title: 'Internal management system',
-          description: 'One system your whole team uses, instead of spreadsheets and group chats.',
+          title: 'Business management systems',
+          description: 'One system your whole team uses on desktop and phone, instead of spreadsheets and group chats.',
         },
         {
-          title: 'Web app with accounts and payments',
-          description: 'Sign-up, permissions and billing, ready for real customers from day one.',
+          title: 'Web apps with accounts and payments',
+          description: 'Sign-up, permissions, subscriptions and billing, ready for real customers.',
         },
         {
           title: 'Automations and integrations',
-          description: 'Data flows between the tools you already use, so nobody types it in twice.',
+          description: 'Data moves on its own between the tools you already use, so nobody types it in twice.',
         },
         {
-          title: 'AI-powered tools',
-          description: 'Language models only where they genuinely save time, with costs kept in check.',
+          title: 'AI tools',
+          description: 'Language models where they genuinely save time, without a runaway monthly bill.',
         },
+      ],
+    },
+    engineering: {
+      heading: 'What is under the hood',
+      paragraphs: [
+        'Almost any system looks good in a demo. The difference shows six months later: when something breaks on a Friday night, when you need a new feature, when you have ten times the users.',
+        'I build the part you do not see to the same standard I built systems at high-tech companies: automated tests, security, backups, error monitoring, and clean code any other developer can pick up. The code and the system belong to you.',
       ],
     },
     work: {
       heading: 'Work',
-      subheading: 'Some projects are private. I am happy to walk you through those on a call.',
+      subheading: 'Products and systems I have built. Some are private, and I am happy to walk you through those on a call.',
     },
     process: {
-      heading: 'How it works',
+      heading: 'How we work',
       steps: [
         {
           title: 'First call',
-          description: 'Tell me what is getting in the way and what you would like to happen. Free, no commitment.',
+          description: 'Tell me about the business and what is missing. I ask a lot of questions.',
         },
         {
-          title: 'Written proposal',
-          description: 'What we build, what it costs and when it is ready. Open questions get settled before work starts.',
+          title: 'Specification',
+          description:
+            'A document that sets out exactly what we build, and the price follows from it. If we go ahead, the spec is included. If not, you pay only for it and keep it.',
         },
         {
-          title: 'Built in stages',
-          description: 'Every week or two you see something working and can adjust the direction.',
+          title: 'Development, closely supported',
+          description: 'I am available throughout, answer in detail, and document every stage so you always know where things stand.',
         },
         {
-          title: 'Handover and support',
-          description: 'The code and the system are yours. I stay available for fixes and improvements.',
+          title: 'Go live',
+          description: 'The system launches, your team starts using it, and I stay available for fixes and improvements.',
         },
       ],
     },
@@ -80,14 +88,14 @@ export const en = {
     about: {
       heading: 'About me',
       paragraphs: [
-        'I am Tomer, a software developer with a CS degree and years of work at tech companies including JFrog, Bond and Waycare.',
-        'Today I build systems for small and mid-sized businesses, alongside products of my own like PDF2MuseScore on the Microsoft Store.',
+        'I am Tomer Mayost, with a B.Sc. in Computer Science, summa cum laude. I worked as a backend developer at JFrog, Bond and Waycare, on systems that served real customers around the clock.',
+        'Today I am independent and build systems for businesses. Alongside that I develop PDF2MuseScore, a free app for musicians on the Microsoft Store.',
       ],
       photoAlt: 'Tomer Mayost',
     },
     contact: {
       heading: 'Have something that needs building?',
-      description: 'Send me a few lines about your business and what is missing. I reply within one business day.',
+      description: 'Send me a few lines about your business and what is missing, and we will set up a call.',
     },
   },
   project: {
@@ -112,7 +120,7 @@ export const en = {
     openDiagramFull: 'Open full size',
     diagramScrollHint: 'Scroll horizontally on mobile for full readability',
     contactTitle: 'Want something like this for your business?',
-    contactDescription: 'Send me a few lines about what you need and we will set up a short call.',
+    contactDescription: 'Send me a few lines about what you need, and we will set up a call.',
   },
   actions: {
     emailMe: 'Email me',

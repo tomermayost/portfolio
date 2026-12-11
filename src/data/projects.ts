@@ -6,16 +6,16 @@ const rawProjects: Project[] = [
     name: 'PDF2MuseScore',
     visibility: 'public',
     status: {
-      he: 'פעיל בייצור · v0.7.2 (Microsoft Store)',
-      en: 'Live in Production · v0.7.2 (Microsoft Store)',
+      he: 'זמין בחנות של מיקרוסופט · גרסה 0.7.2',
+      en: 'On the Microsoft Store · v0.7.2',
     },
     category: {
-      he: 'אפליקציית דסקטופ ו-AI מקומי',
-      en: 'Desktop App & Local AI OMR',
+      he: 'תוכנה לווינדוס',
+      en: 'Windows app',
     },
     tagline: {
-      he: 'המרה חינמית ומקומית של תווי PDF ותמונות לקובצי MuseScore 4 (.mscz) ו-MusicXML',
-      en: 'Free, offline Windows desktop app converting sheet music PDFs & images into editable MuseScore 4 (.mscz) and MusicXML',
+      he: 'ממיר תווים מקובץ PDF או מתמונה לקובץ שאפשר לערוך ב־MuseScore. חינמי, ועובד בלי אינטרנט.',
+      en: 'Turns sheet music from a PDF or a photo into a file you can edit in MuseScore. Free, and works offline.',
     },
     summary: {
       he: 'תוכנת Windows 10/11 עצמאית שפורסמה בחנות הרשמית של מיקרוסופט, הממירה פרטיטורות תווים (תפקיד יחיד, אצווה מרובת תפקידים ופרטיטורת מנצח מלאה) בעזרת בינה מלאכותית מקומית ללא ענן וללא חשבון.',
@@ -124,8 +124,8 @@ const rawProjects: Project[] = [
         tier: 'flagship',
         order: 1,
         pitch: {
-          he: 'מוצר שלם שפורסם ב-Microsoft Store למשתמשי קצה לא-טכנולוגיים — כולל חוויית התקנה פשוטה, אמינות בשטח ודיווח תקלות אוטומטי.',
-          en: 'A shipped Microsoft Store product built for non-technical end users — combining frictionless UX, offline reliability, and automated diagnostics.',
+          he: 'הפרויקט שלי לקהילת המוזיקאים. מורידים מהחנות, מכניסים תווים סרוקים ומקבלים קובץ עריך. כל העיבוד קורה על המחשב של המשתמש, בלי להעלות כלום לענן.',
+          en: 'My project for the music community. Download it from the store, drop in scanned sheet music and get an editable file. Everything runs on the user’s own computer, nothing is uploaded.',
         },
       },
       employers: {
@@ -143,16 +143,16 @@ const rawProjects: Project[] = [
     name: 'AI Smart Router',
     visibility: 'private',
     status: {
-      he: 'מערכת תשתית שלמה · Go + React',
-      en: 'Complete Infrastructure System · Go + React',
+      he: 'מערכת שלמה',
+      en: 'Complete system',
     },
     category: {
-      he: 'תשתיות Backend וניתוב LLM',
-      en: 'Backend Infrastructure & LLM Routing',
+      he: 'תשתית AI',
+      en: 'AI infrastructure',
     },
     tagline: {
-      he: 'שרת פרוקסי חכם ועמיד לתקלות ב-Go לניתוב קריאות AI בין GPU מקומי לספקי ענן בזמן אמת',
-      en: 'Fault-tolerant Go LLM proxy routing inference across local GPUs (Ollama) and cloud providers (OpenAI, Groq) via live telemetry',
+      he: 'שולח בקשות AI למחשב מקומי כשיש בו מקום, ולענן רק כשצריך. כך משלמים פחות.',
+      en: 'Sends AI requests to a local machine when it has room, and to the cloud only when needed, so you pay less.',
     },
     summary: {
       he: 'שכבת ניתוב ארגונית ב-Go 1.22+ עם דשבורד React/Vite, ניטור GPU חי (nvidia-smi), מעבר אוטומטי לענן ללא השבתה (Failover), התאוששות באמצע Streaming ואינטגרציית Prometheus.',
@@ -212,8 +212,8 @@ const rawProjects: Project[] = [
         tier: 'secondary',
         order: 6,
         pitch: {
-          he: 'תשתית AI ארגונית החוסכת עלויות ענן בעזרת ניתוב חכם לחומרה מקומית ודשבורד ניטור חי.',
-          en: 'AI infrastructure reducing cloud API bills through intelligent local-GPU routing and real-time operational visibility.',
+          he: 'לעסקים שמשתמשים הרבה במודלי שפה. המערכת בודקת כל הזמן כמה עמוס המחשב המקומי, ועוברת לספק ענן כשיש עומס או תקלה, בלי שהמשתמש ירגיש.',
+          en: 'For businesses that use language models heavily. It keeps checking how busy the local machine is and switches to a cloud provider on load or failure, without users noticing.',
         },
       },
       employers: {
@@ -231,16 +231,16 @@ const rawProjects: Project[] = [
     name: 'Core Surge',
     visibility: 'private',
     status: {
-      he: 'בפיתוח פעיל · v0.5.0-rc1 (לקראת Demo & Steam)',
-      en: 'Active Development · v0.5.0-rc1 (Demo & Steam Roadmap)',
+      he: 'בפיתוח, בדרך ל־Steam',
+      en: 'In development, heading to Steam',
     },
     category: {
-      he: 'הנדסת משחקים ומערכות מורכבות',
-      en: 'Game Engineering & Complex Systems',
+      he: 'משחק',
+      en: 'Game',
     },
     tagline: {
-      he: 'משחק Micro-Incremental Tower Defense Roguelite ב-Godot 4.7 עם 141 קובצי בדיקות ואפס נכסי AI גנרטיביים',
-      en: 'Geometric Micro-Incremental Tower Defense Roguelite in Godot 4.7.2 with 141 test files, headless balance simulation, and zero generative AI assets',
+      he: 'משחק אסטרטגיה מהיר ב־Godot, עם סימולציה אוטומטית שבודקת שהוא מאוזן.',
+      en: 'A fast strategy game in Godot, with an automated simulation that checks the balance.',
     },
     summary: {
       he: 'משחק אקשן-אסטרטגיה בריצות אינטנסיביות של 60–90 שניות: הגנת ליבה 360°, 3 יכולות אקטיביות עם שיידרים מותאמים, 24 Boons עם תצוגות אנימציה חיות, עץ מיומנויות של 43 צמתים וסימולטור איזון אוטומטי.',
@@ -300,8 +300,8 @@ const rawProjects: Project[] = [
         tier: 'secondary',
         order: 5,
         pitch: {
-          he: 'הוכחת יכולת בארכיטקטורת מערכות עתירות-מצב, ביצועים (144Hz), ליטוש UX ובדיקות אוטומטיות.',
-          en: 'Demonstrates complex stateful architecture, 144Hz performance engineering, UX polish, and rigorous automated testing.',
+          he: 'פרויקט אישי שבו כל חוק במשחק נבדק אוטומטית, ומאות משחקים מדומים רצים כדי לוודא שהוא לא קל מדי ולא קשה מדי.',
+          en: 'A personal project where every game rule is tested automatically, and hundreds of simulated runs check it is neither too easy nor too hard.',
         },
       },
       employers: {
@@ -319,16 +319,16 @@ const rawProjects: Project[] = [
     name: 'HandOverProtocol',
     visibility: 'private',
     status: {
-      he: 'MVP מלא מוכן להשקה · Next.js 16 + Supabase',
-      en: 'Launch-Ready SaaS MVP · Next.js 16 + Supabase',
+      he: 'מוכן להשקה',
+      en: 'Ready to launch',
     },
     category: {
-      he: 'אבטחת מידע ו-Micro-SaaS',
-      en: 'Security & Micro-SaaS',
+      he: 'מוצר מנויים',
+      en: 'Subscription product',
     },
     tagline: {
-      he: 'פלטפורמת SaaS למסירה מאובטחת של סיסמאות וסודות עם תעודת מסירה ב-PDF, תפוגה אוטומטית וסליקת מנויים',
-      en: 'Secure credential & secret handover SaaS with tamper-evident PDF certificates, expiration controls, and Lemon Squeezy billing',
+      he: 'דרך בטוחה למסור סיסמאות ללקוח, עם תאריך תפוגה ואישור מסירה ב־PDF.',
+      en: 'A safe way to hand passwords over to a client, with an expiry date and a PDF receipt.',
     },
     summary: {
       he: 'מוצר SaaS מלא להחלפת שליחת סיסמאות במייל או ב-Slack: יצירת מסירה מוגבלת בזמן, עמוד איסוף מאובטח, הפקת תעודת PDF חתומה, אימות Google, סליקת מנויים ב-Lemon Squeezy וביקורת נגישות WCAG 2.2 AA.',
@@ -398,8 +398,8 @@ const rawProjects: Project[] = [
         tier: 'flagship',
         order: 3,
         pitch: {
-          he: 'מוצר Micro-SaaS מאובטח מקצה לקצה עם סליקת מנויים, תעודות PDF אוטומטיות, נגישות WCAG AA ותשתית משפטית מלאה.',
-          en: 'End-to-end secure Micro-SaaS with subscription billing, automated PDF certificates, WCAG 2.2 AA accessibility, and legal readiness.',
+          he: 'לסוכנויות ולאנשי IT שעדיין שולחים סיסמאות במייל. כולל הרשמה עם גוגל, מנויים בתשלום, מיילים אוטומטיים ונגישות לפי התקן.',
+          en: 'For agencies and IT people who still send passwords by email. Includes Google sign-in, paid subscriptions, automatic emails and accessibility to standard.',
         },
       },
       employers: {
@@ -417,16 +417,16 @@ const rawProjects: Project[] = [
     name: 'Factory Incident Tracking',
     visibility: 'private',
     status: {
-      he: 'מערכת תפעולית בעברית · Next.js 16 + Multi-Tenant',
-      en: 'Hebrew/RTL Industrial SaaS · Next.js 16 + Multi-Tenant',
+      he: 'מערכת מלאה בעברית',
+      en: 'Complete system, Hebrew-first',
     },
     category: {
-      he: 'מערכת תפעול ארגונית (B2B RTL)',
-      en: 'B2B Operations SaaS (Hebrew RTL)',
+      he: 'מערכת ניהול למפעל',
+      en: 'Factory management system',
     },
     tagline: {
-      he: 'מערכת "זיכרון תפעולי" רב-ארגונית לדיווח, טיפול ומעקב תקלות במפעלי ייצור — מותאמת למובייל ולעברית',
-      en: 'Multi-tenant operational-memory web app for manufacturing floor fault reporting, resolution workflows, and management analytics',
+      he: 'עובדי הרצפה מדווחים על תקלה מהטלפון, והמנהל רואה מי מטפל בה ומה חוזר על עצמו.',
+      en: 'Floor workers report a fault from their phone; managers see who is handling it and what keeps breaking.',
     },
     summary: {
       he: 'מערכת ווב עסקית בעברית (עם תשתית i18n להרחבה לשפות נוספות) לעובדי רצפת ייצור ומנהלים: דיווח תקלה מהיר מאייפון/אנדרואיד, הפרדת ארגונים, אימות מבוסס Allowlist, התראות מייל, ייצוא אקסל וממשק Industrial Sleek.',
@@ -484,8 +484,8 @@ const rawProjects: Project[] = [
         tier: 'flagship',
         order: 2,
         pitch: {
-          he: 'מערכת B2B בעברית ובמובייל לרצפת ייצור — מדגימה בדיוק איך אני בונה מערכות תפעוליות מאובטחות לארגונים ישראליים.',
-          en: 'Hebrew/RTL mobile-first B2B operations system — a direct blueprint for how I build secure internal business software.',
+          he: 'במקום תקלות שנבלעות בקבוצת וואטסאפ: דיווח מהטלפון בכמה שניות, היסטוריה לכל מכונה, התראות במייל וייצוא לאקסל. כל מפעל רואה רק את הנתונים שלו.',
+          en: 'Instead of faults lost in a group chat: report from a phone in seconds, history for every machine, email alerts and Excel export. Each plant sees only its own data.',
         },
       },
       employers: {
@@ -503,16 +503,16 @@ const rawProjects: Project[] = [
     name: 'StackScore Lab',
     visibility: 'private',
     status: {
-      he: 'פלטפורמת Edge פעילה · Astro + Cloudflare D1',
-      en: 'Active Edge Platform · Astro + Cloudflare D1',
+      he: 'באוויר',
+      en: 'Live',
     },
     category: {
-      he: 'פלטפורמת Web על Edge ו-Funnel',
-      en: 'Edge Web Platform & CRO Funnel',
+      he: 'אתר תוכן ולידים',
+      en: 'Content and lead-generation site',
     },
     tagline: {
-      he: 'מעבדת השוואות ופאנל Quiz אינטראקטיבי למוצרי AI/SaaS על Astro SSR + Cloudflare Workers/D1 עם אכיפת ציות בקוד',
-      en: 'Astro SSR + Cloudflare Workers/D1 editorial testing lab and interactive AI Stack Finder quiz with code-enforced compliance routing',
+      he: 'אתר השוואות עם שאלון התאמה קצר שאוסף לידים, ונטען מהר במיוחד.',
+      en: 'A comparison site with a short matching quiz that collects leads, built to load fast.',
     },
     summary: {
       he: 'פלטפורמת צמיחה מהירה על Edge הכוללת שאלון התאמה של 30 שניות (AI Stack Finder Quiz), מטריצות השוואה, לכידת לידים ב-Cloudflare D1, הפרדת ציות קשיחה בקוד בין קמפיינים ממומנים לאורגני ו-30 בדיקות Playwright E2E.',
@@ -591,8 +591,8 @@ const rawProjects: Project[] = [
         tier: 'featured',
         order: 4,
         pitch: {
-          he: 'פלטפורמת תוכן ו-Funnel מהירה במיוחד על Cloudflare Edge — אידיאלית לעסקים שרוצים אתר ממיר, מהיר ומוגן בבדיקות E2E.',
-          en: 'Ultra-fast Cloudflare Edge funnel & quiz platform — ideal for businesses needing high-converting, E2E-tested web experiences.',
+          he: 'הגולש עונה על כמה שאלות ומקבל המלצה, והפרטים שלו נשמרים כליד. האתר רץ על שרתים קרובים לגולש, ולכן נטען מהר מכל מקום.',
+          en: 'Visitors answer a few questions and get a recommendation, and their details are saved as a lead. The site runs on servers close to each visitor, so it loads fast anywhere.',
         },
       },
       employers: {
@@ -610,16 +610,16 @@ const rawProjects: Project[] = [
     name: 'musicxml-instruments',
     visibility: 'public',
     status: {
-      he: 'ספריית קוד פתוח (MIT) · Python 3.11+',
-      en: 'Open-Source Library (MIT) · Python 3.11+',
+      he: 'קוד פתוח (MIT)',
+      en: 'Open source (MIT)',
     },
     category: {
-      he: 'ספריית Python בקוד פתוח',
-      en: 'Open-Source Python Library',
+      he: 'ספריית קוד פתוח',
+      en: 'Open-source library',
     },
     tagline: {
-      he: 'ספריית Python נקייה עם אפס תלויות ריצה לפענוח כלי נגינה, טרנספוזיציות ו-MusicXML 4.0',
-      en: 'Clean-room MIT Python 3.11+ library with zero runtime dependencies for W3C MusicXML 4.0 instrument resolution and transpositions',
+      he: 'ספריית Python שמזהה כלי נגינה בתווים. PDF2MuseScore משתמש בה.',
+      en: 'A Python library that identifies instruments in sheet music. PDF2MuseScore runs on it.',
     },
     summary: {
       he: 'חבילת Python 3.11+ מודולרית (PEP 561 py.typed) המספקת קטלוג דקלרטיבי אחיד של 99 כלי נגינה ב-8 משפחות, פענוח סמנטי רב-לשוני כולל צורות רבים וסקציות, מאומתת מול MuseScore4.exe עם ~98% כיסוי בדיקות.',
@@ -673,6 +673,14 @@ const rawProjects: Project[] = [
       repoUrl: 'https://github.com/tomermayost/musicxml-instruments',
     },
     audiences: {
+      freelance: {
+        tier: 'secondary',
+        order: 7,
+        pitch: {
+          he: 'חלק מ־PDF2MuseScore שהוצאתי כקוד פתוח כדי שגם אחרים יוכלו להשתמש בו. מזהה 99 כלי נגינה, גם כשהשם כתוב בצורות שונות.',
+          en: 'A part of PDF2MuseScore I released as open source so others can use it too. Recognises 99 instruments, even when names are written in different ways.',
+        },
+      },
       employers: {
         tier: 'featured',
         order: 7,

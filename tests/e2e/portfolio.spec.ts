@@ -62,7 +62,7 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'he');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.getByTestId('hero-cta')).toBeVisible();
-    for (const id of ['services', 'work', 'testimonial', 'process', 'about', 'contact']) {
+    for (const id of ['services', 'engineering', 'work', 'testimonial', 'process', 'about', 'contact']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     await expect(page.locator('[data-project-card]')).toHaveCount(PROJECT_SLUGS.length);
