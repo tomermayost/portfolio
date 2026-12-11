@@ -6,12 +6,12 @@ import type { Locale, Project } from '@/lib/schema';
 interface Props {
   project: Project;
   locale: Locale;
+  featured?: boolean;
 }
 
-const { project, locale } = Astro.props;
+const { project, locale, featured = false } = Astro.props;
 const t = getTranslations(locale);
-const audienceInfo = project.audiences.freelance;
-const pitch = audienceInfo?.pitch[locale] ?? project.summary[locale];
+const pitch = project.audiences.freelance?.pitch[locale] ?? project.summary[locale];
 const previewSrc = project.media[0]?.src ?? project.diagramSrc;
 const previewAlt = project.media[0]?.alt[locale] ?? project.diagramAlt[locale];
 // Real screenshots fill the frame; diagrams and logos are shown whole.
@@ -24,91 +24,52 @@ const caseStudyHref = localizePath(locale, `projects/${project.slug}`);
   data-project-card
   data-project-slug={project.slug}
   data-filter-tags={project.filterTags.join('|')}
-  class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col print-break-avoid"
+  class="group flex flex-col print-break-avoid"
 >
   <a
     href={caseStudyHref}
     class:list={[
-      'relative block border-b border-slate-200 aspect-[16/9] overflow-hidden',
-      isFullBleedScreenshot ? 'bg-slate-900' : 'bg-slate-50 p-3',
+      'relative block border border-rule overflow-hidden aspect-[16/10]',
+      isFullBleedScreenshot ? 'bg-ink' : 'bg-paper-deep p-4',
     ]}
+    tabindex="-1"
+    aria-hidden="true"
   >
     <img
       src={withBase(previewSrc)}
       alt={previewAlt}
       loading="lazy"
       class:list={[
-        'w-full h-full group-hover:scale-[1.02] transition-transform duration-300',
+        'w-full h-full transition-transform duration-500 group-hover:scale-[1.015]',
         isFullBleedScreenshot ? 'object-cover object-top' : 'object-contain',
       ]}
     />
     {isDemoPreview && (
-      <span class="absolute top-2 start-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+      <span class="absolute bottom-2 start-2 px-2 py-0.5 bg-paper text-ink text-xs font-mono">
         {t.project.demoData}
       </span>
     )}
   </a>
 
-  <div class="p-5 sm:p-6 flex flex-col flex-1">
-    <div class="flex flex-wrap items-center gap-2 mb-3">
-      <span
-        class:list={[
-          'px-2.5 py-0.5 rounded-full text-xs font-semibold border',
-          project.visibility === 'public'
-            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-            : 'bg-slate-100 text-slate-700 border-slate-200',
-        ]}
-      >
-        {project.visibility === 'public' ? t.project.publicBadge : t.project.privateBadge}
-      </span>
-      <span class="text-xs text-slate-500 font-medium">{project.category[locale]}</span>
-    </div>
+  <p class="label mt-4">
+    {project.category[locale]} · {project.status[locale]}
+  </p>
+  <h3 class:list={['font-serif font-bold text-ink mt-1', featured ? 'text-3xl' : 'text-2xl']}>
+    <a href={caseStudyHref} class="hover:text-signal transition-colors">{project.name}</a>
+  </h3>
+  <p class="text-ink-soft mt-2 leading-relaxed">{pitch}</p>
 
-    <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors">
-      <a href={caseStudyHref}>{project.name}</a>
-    </h3>
-    <p class="text-xs font-medium text-slate-500 mt-0.5">{project.status[locale]}</p>
-
-    <p class="text-sm text-slate-600 mt-3 leading-relaxed flex-1">{pitch}</p>
-
-    <div class="flex flex-wrap gap-1.5 mt-4">
-      {project.stack.slice(0, 3).map((tech) => (
-        <span dir="ltr" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-mono-tech">
-          {tech}
-        </span>
-      ))}
-    </div>
-
-    <div class="mt-5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-      <a
-        href={caseStudyHref}
-        class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700"
-      >
-        <span>{t.project.viewCaseStudy}</span>
-        <span aria-hidden="true">{locale === 'he' ? '←' : '→'}</span>
+  <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px]">
+    <a href={caseStudyHref} class="font-semibold text-ink link-underline">{t.project.viewCaseStudy}</a>
+    {project.links.storeUrl && (
+      <a href={project.links.storeUrl} target="_blank" rel="noopener noreferrer" class="text-ink-soft link-underline">
+        {t.project.storeCta}
       </a>
-      <div class="flex items-center gap-3 text-xs font-semibold">
-        {project.links.storeUrl && (
-          <a
-            href={project.links.storeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-emerald-700 hover:underline"
-          >
-            {t.project.storeCta}
-          </a>
-        )}
-        {project.links.repoUrl && (
-          <a
-            href={project.links.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-slate-700 hover:underline"
-          >
-            {t.project.githubCta}
-          </a>
-        )}
-      </div>
-    </div>
+    )}
+    {project.links.repoUrl && (
+      <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" class="text-ink-soft link-underline">
+        {t.project.githubCta}
+      </a>
+    )}
   </div>
 </article>

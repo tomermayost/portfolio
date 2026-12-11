@@ -13,28 +13,28 @@ const { locale, title, description } = Astro.props;
 const t = getTranslations(locale);
 ---
 
-<section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-10 mt-14 print-break-avoid">
-  <div class="max-w-3xl">
-    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">{title}</h2>
-    <p class="text-slate-300 mt-3 text-base sm:text-lg leading-relaxed">{description}</p>
-    <div class="flex flex-wrap items-center gap-3 mt-6">
-      <a
-        href={`mailto:${siteContact.email}`}
-        data-testid="contact-email"
-        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors"
-      >
-        <span>{t.actions.emailMe}</span>
-        <span dir="ltr" class="text-sm opacity-90">{siteContact.email}</span>
-      </a>
-      <a
-        href={siteContact.linkedinUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-testid="contact-linkedin"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-colors"
-      >
-        {t.actions.linkedin}
-      </a>
-    </div>
+<section class="bg-ink text-paper px-6 py-12 sm:px-12 sm:py-16 mt-20 print-break-avoid">
+  <h2 class="font-serif font-bold text-3xl sm:text-5xl leading-tight max-w-2xl">{title}</h2>
+  <p class="text-paper/75 mt-4 text-lg max-w-xl leading-relaxed">{description}</p>
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-10">
+    <a
+      href={`mailto:${siteContact.email}`}
+      data-testid="contact-email"
+      class="inline-flex items-center px-6 py-3.5 bg-signal hover:bg-signal-dark text-paper font-semibold transition-colors"
+    >
+      {t.actions.emailMe}
+    </a>
+    <a href={`mailto:${siteContact.email}`} dir="ltr" class="font-mono text-sm text-paper/80 hover:text-paper link-underline">
+      {siteContact.email}
+    </a>
+    <a
+      href={siteContact.linkedinUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-testid="contact-linkedin"
+      class="text-sm text-paper/80 hover:text-paper link-underline"
+    >
+      {t.actions.linkedin}
+    </a>
   </div>
 </section>

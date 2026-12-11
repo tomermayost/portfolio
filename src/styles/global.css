@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Heebo", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Assistant", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Paper, ink and one signal colour. Nothing else. */
+  --color-paper: #f5f2ec;
+  --color-paper-deep: #ebe6dc;
+  --color-ink: #1b1a17;
+  --color-ink-soft: #57534b;
+  --color-ink-faint: #8a857a;
+  --color-rule: #d9d3c7;
+  --color-signal: #c2410c;
+  --color-signal-dark: #9a3412;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
@@ -20,10 +31,34 @@
   }
 
   :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--color-signal);
     outline-offset: 2px;
     border-radius: 4px;
   }
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-paper);
+}
+
+/* Small mono label used for section markers and technical detail. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-faint);
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-rule);
+  transition: text-decoration-color 150ms;
+}
+.link-underline:hover {
+  text-decoration-color: currentColor;
 }
 
 .font-mono-tech {

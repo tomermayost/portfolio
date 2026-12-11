@@ -20,36 +20,36 @@ const sections = [
 ];
 ---
 
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-    <a href={homeHref} class="font-bold text-slate-900 hover:text-blue-600 transition-colors shrink-0 text-base sm:text-lg">
+<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-sm border-b border-rule no-print">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <a href={homeHref} class="font-serif font-bold text-xl text-ink shrink-0">
       {siteContact.name[locale]}
     </a>
 
-    <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
+    <nav aria-label="Primary" class="flex items-center gap-5 sm:gap-7 text-[15px]">
       {sections.map((section) => (
         <a
           href={`${homeHref}#${section.id}`}
           data-testid={`nav-${section.id}`}
-          class="hidden md:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+          class="hidden md:inline text-ink-soft hover:text-ink transition-colors"
         >
           {section.label}
         </a>
       ))}
       <a
-        href={`${homeHref}#contact`}
-        data-testid="nav-contact"
-        class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
-      >
-        {t.nav.contact}
-      </a>
-      <a
         href={switchLangHref}
         data-testid="lang-switch"
         aria-label={t.nav.switchLangAria}
-        class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:border-blue-500 hover:text-blue-600 transition-colors"
+        class="text-ink-soft hover:text-ink transition-colors"
       >
         {t.nav.switchLangLabel}
+      </a>
+      <a
+        href={`${homeHref}#contact`}
+        data-testid="nav-contact"
+        class="font-semibold text-signal hover:text-signal-dark transition-colors"
+      >
+        {t.nav.contact}
       </a>
     </nav>
   </div>
