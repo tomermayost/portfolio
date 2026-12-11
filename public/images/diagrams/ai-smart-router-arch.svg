@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">AI Smart Router Architecture</title>
+  <desc id="desc">Go fault-tolerant LLM router dispatching traffic between local Ollama GPUs with nvidia-smi telemetry and cloud failover providers, with Prometheus and React dashboard.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.8; rx: 12; }
+      .card-green { fill: #ECFDF5; stroke: #059669; stroke-width: 1.8; rx: 12; }
+      .title { font: 700 15px Inter, "Segoe UI", system-ui, sans-serif; fill: #0F172A; }
+      .sub { font: 500 12px "JetBrains Mono", Consolas, monospace; fill: #475569; }
+      .label { font: 600 11px Inter, "Segoe UI", system-ui, sans-serif; fill: #2563EB; letter-spacing: 0.05em; }
+      .header { font: 700 18px Inter, "Segoe UI", system-ui, sans-serif; fill: #0F172A; }
+      .line { stroke: #2563EB; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .line-green { stroke: #059669; stroke-width: 2; fill: none; marker-end: url(#arrow-green); }
+    </style>
+  </defs>
+  <rect width="960" height="360" rx="16" class="bg"/>
+  <text x="32" y="38" class="header">AI Smart Router — Local-First LLM Proxy &amp; Zero-Downtime Failover</text>
+  <text x="32" y="58" class="sub">Go 1.22+ Core · Mid-stream context recovery · Live GPU telemetry · React/Vite UI</text>
+
+  <rect x="32" y="114" width="166" height="104" class="card"/>
+  <text x="48" y="138" class="label">CLIENTS</text>
+  <text x="48" y="164" class="title">AI Apps &amp; Agents</text>
+  <text x="48" y="184" class="sub">OpenAI-compatible</text>
+  <text x="48" y="202" class="sub">SSE Streaming API</text>
+
+  <line x1="198" y1="166" x2="244" y2="166" class="line"/>
+
+  <rect x="248" y="92" width="250" height="148" class="card-accent"/>
+  <text x="266" y="118" class="label">GO ROUTING ENGINE</text>
+  <text x="266" y="144" class="title">Policy &amp; Failover Core</text>
+  <text x="266" y="168" class="sub">• Local-first (&lt;80% GPU load)</text>
+  <text x="266" y="188" class="sub">• Deep provider health checks</text>
+  <text x="266" y="208" class="sub">• Mid-stream context stitch</text>
+  <text x="266" y="228" class="sub">• Hot config validation</text>
+
+  <path d="M 498 134 L 560 118" class="line-green"/>
+  <path d="M 498 196 L 560 218" class="line"/>
+
+  <rect x="564" y="76" width="364" height="92" class="card-green"/>
+  <text x="582" y="100" class="label" style="fill:#059669">PRIMARY · ZERO API COST</text>
+  <text x="582" y="124" class="title">Local GPU Inference (Ollama)</text>
+  <text x="582" y="146" class="sub">Live nvidia-smi: VRAM · Utilization · Power</text>
+
+  <rect x="564" y="182" width="364" height="86" class="card"/>
+  <text x="582" y="206" class="label">FAILOVER · CLOUD PROVIDERS</text>
+  <text x="582" y="230" class="title">OpenAI &amp; Groq Cloud APIs</text>
+  <text x="582" y="250" class="sub">Automatic cutover on saturation or stream drop</text>
+
+  <rect x="248" y="274" width="680" height="62" class="card"/>
+  <text x="266" y="300" class="title">Observability &amp; Control Plane</text>
+  <text x="266" y="320" class="sub">Prometheus Metrics · Docker Compose · React/Vite Dashboard (Live Charts + API Playground)</text>
+</svg>

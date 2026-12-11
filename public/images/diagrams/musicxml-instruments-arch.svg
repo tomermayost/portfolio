@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">musicxml-instruments Architecture</title>
+  <desc id="desc">Clean-room MIT Python library resolving multilingual and plural score labels through a 99-instrument W3C MusicXML 4.0 catalog validated against MuseScore 4.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.8; rx: 12; }
+      .card-green { fill: #ECFDF5; stroke: #059669; stroke-width: 1.8; rx: 12; }
+      .title { font: 700 15px Inter, "Segoe UI", system-ui, sans-serif; fill: #0F172A; }
+      .sub { font: 500 12px "JetBrains Mono", Consolas, monospace; fill: #475569; }
+      .label { font: 600 11px Inter, "Segoe UI", system-ui, sans-serif; fill: #2563EB; letter-spacing: 0.05em; }
+      .header { font: 700 18px Inter, "Segoe UI", system-ui, sans-serif; fill: #0F172A; }
+      .line { stroke: #2563EB; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="960" height="360" rx="16" class="bg"/>
+  <text x="32" y="38" class="header">musicxml-instruments — Zero-Dependency Open-Source Python Library</text>
+  <text x="32" y="58" class="sub">Clean-Room MIT · PEP 561 py.typed · 99 Instruments · ~98% Coverage</text>
+
+  <rect x="32" y="92" width="194" height="114" class="card"/>
+  <text x="48" y="116" class="label">01 · SCORE LABEL</text>
+  <text x="48" y="142" class="title">Free-Form Text</text>
+  <text x="48" y="164" class="sub">"Horns in F 1 &amp; 2"</text>
+  <text x="48" y="184" class="sub">Multilingual &amp; Plurals</text>
+
+  <line x1="226" y1="149" x2="262" y2="149" class="line"/>
+
+  <rect x="266" y="92" width="214" height="114" class="card-accent"/>
+  <text x="282" y="116" class="label">02 · PARSER</text>
+  <text x="282" y="142" class="title">Semantic Resolver</text>
+  <text x="282" y="164" class="sub">Deterministic rules</text>
+  <text x="282" y="184" class="sub">Section Strings aware</text>
+
+  <line x1="480" y1="149" x2="516" y2="149" class="line"/>
+
+  <rect x="520" y="92" width="204" height="114" class="card-accent"/>
+  <text x="536" y="116" class="label">03 · CATALOG</text>
+  <text x="536" y="142" class="title">99 Instruments</text>
+  <text x="536" y="164" class="sub">8 Orchestral Families</text>
+  <text x="536" y="184" class="sub">W3C MusicXML 4.0</text>
+
+  <line x1="724" y1="149" x2="760" y2="149" class="line"/>
+
+  <rect x="764" y="92" width="164" height="114" class="card-green"/>
+  <text x="780" y="116" class="label" style="fill:#059669">04 · EMITTER</text>
+  <text x="780" y="142" class="title">MusicXML + MIDI</text>
+  <text x="780" y="164" class="sub">Sound ID &amp; Transpose</text>
+  <text x="780" y="184" class="sub">Keyless Timpani</text>
+
+  <rect x="32" y="242" width="896" height="82" class="card"/>
+  <text x="48" y="268" class="label" style="fill:#059669">CROSS-VERIFIED IN CI</text>
+  <text x="48" y="292" class="title">134+ Pytest Tests · Verified Directly Against MuseScore4.exe</text>
+  <text x="48" y="312" class="sub">Pure Python 3.11+ stdlib only · Powers PDF2MuseScore in production · GitHub Actions CI &amp; Wheel/SDist</text>
+</svg>

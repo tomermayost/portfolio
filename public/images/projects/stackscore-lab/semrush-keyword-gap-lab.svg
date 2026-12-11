@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Semrush Keyword Gap Sandbox Workflow Diagram and Lab Telemetry — StackScore 88 out of 100">
+  <defs>
+    <pattern id="grid-semrush" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="#0b1324" />
+  <rect width="960" height="540" fill="url(#grid-semrush)" />
+  <rect width="960" height="6" fill="#047857" />
+
+  <!-- Top Telemetry Header -->
+  <text x="48" y="48" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.4">SANDBOX WORKFLOW DIAGRAM &amp; LAB TELEMETRY · SEMRUSH</text>
+  <text x="48" y="84" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5">Keyword Gap "Missing" Tab Benchmark</text>
+
+  <!-- Top Right Badges -->
+  <rect x="572" y="28" width="194" height="32" rx="16" fill="#451a03" stroke="#f59e0b" stroke-width="1.2" />
+  <text x="669" y="49" text-anchor="middle" fill="#fde68a" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">Card Required Trial (7-Day)</text>
+
+  <rect x="778" y="28" width="134" height="32" rx="16" fill="#047857" />
+  <text x="845" y="49" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">Score 88/100</text>
+
+  <!-- 3-Step Schematic Workflow -->
+  <!-- Node 1 -->
+  <g transform="translate(48, 122)">
+    <rect width="260" height="196" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+    <text x="20" y="34" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">STEP 01 · SANDBOX INPUT</text>
+    <text x="20" y="64" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" font-weight="700">Domain Matrix Seed</text>
+    <line x1="20" y1="80" x2="240" y2="80" stroke="#1e293b" stroke-width="1.5" />
+    <rect x="20" y="96" width="220" height="28" rx="6" fill="#1e293b" />
+    <text x="32" y="115" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Primary: store-sandbox.test</text>
+    <rect x="20" y="132" width="220" height="28" rx="6" fill="#1e293b" />
+    <text x="32" y="151" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">+ 3 Organic Competitors</text>
+    <text x="20" y="180" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12">Clean Chrome profile · US DB</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="308" y1="220" x2="346" y2="220" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="346,214 358,220 346,226" fill="#34d399" />
+
+  <!-- Node 2 (Highlighted 8s Execution) -->
+  <g transform="translate(360, 122)">
+    <rect width="260" height="196" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+    <text x="20" y="34" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">STEP 02 · MISSING TAB</text>
+    <text x="20" y="64" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" font-weight="700">Commercial Gap Filter</text>
+    <line x1="20" y1="80" x2="240" y2="80" stroke="#1e293b" stroke-width="1.5" />
+    <rect x="20" y="96" width="132" height="32" rx="6" fill="#047857" />
+    <text x="86" y="117" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700">Stopwatch: 8s</text>
+    <rect x="20" y="138" width="220" height="26" rx="6" fill="#1e293b" />
+    <text x="32" y="156" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Intent: Commercial + Trans.</text>
+    <text x="20" y="182" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12">KD &lt;= 35% · Rank 0 on target</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="620" y1="220" x2="658" y2="220" stroke="#34d399" stroke-width="2.5" />
+  <polygon points="658,214 670,220 658,226" fill="#34d399" />
+
+  <!-- Node 3 -->
+  <g transform="translate(672, 122)">
+    <rect width="240" height="196" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+    <text x="20" y="34" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">STEP 03 · LAB OUTPUT</text>
+    <text x="20" y="64" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" font-weight="700">Prioritized Briefs</text>
+    <line x1="20" y1="80" x2="220" y2="80" stroke="#1e293b" stroke-width="1.5" />
+    <rect x="20" y="96" width="200" height="24" rx="5" fill="#1e293b" />
+    <text x="30" y="112" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">1. Site Audit Crawl Parity</text>
+    <rect x="20" y="126" width="200" height="24" rx="5" fill="#1e293b" />
+    <text x="30" y="142" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">2. CSV Export + Rank Track</text>
+    <text x="20" y="180" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12">Pro cap: 5 active projects</text>
+  </g>
+
+  <!-- 4-Pillar Lab Timing & Rubric Strip -->
+  <g transform="translate(48, 348)">
+    <rect width="864" height="122" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+    <text x="24" y="30" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">4-PILLAR TIMING &amp; RUBRIC TELEMETRY</text>
+
+    <g transform="translate(24, 46)">
+      <rect width="192" height="58" rx="8" fill="#1e293b" />
+      <text x="14" y="23" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600">Setup Speed</text>
+      <text x="14" y="46" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700">88 / 100 · 8s</text>
+    </g>
+
+    <g transform="translate(232, 46)">
+      <rect width="192" height="58" rx="8" fill="#1e293b" />
+      <text x="14" y="23" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600">Workflow Depth</text>
+      <text x="14" y="46" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700">96 / 100</text>
+    </g>
+
+    <g transform="translate(440, 46)">
+      <rect width="192" height="58" rx="8" fill="#1e293b" />
+      <text x="14" y="23" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600">Pricing Transparency</text>
+      <text x="14" y="46" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700">80 / 100 · Card</text>
+    </g>
+
+    <g transform="translate(648, 46)">
+      <rect width="192" height="58" rx="8" fill="#1e293b" />
+      <text x="14" y="23" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600">Solo &amp; SMB Fit</text>
+      <text x="14" y="46" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700">88 / 100</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="48" y="508" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">stackscorelab.com · Independent Sandbox Diagram (Not a Vendor UI Screenshot)</text>
+  <text x="912" y="508" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Card Required Trial · Free 10-Query Cap</text>
+</svg>

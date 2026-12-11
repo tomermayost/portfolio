@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">StackScore Lab Architecture</title>
+  <desc id="desc">Astro SSR on Cloudflare Workers and D1 with interactive AI Stack Finder Quiz, code-enforced compliance bucket routing, SVG visual proofs, and 30-spec Playwright E2E suite.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.8; rx: 12; }
+      .card-green { fill: #ECFDF5; stroke: #059669; stroke-width: 1.8; rx: 12; }
+      .title { font: 700 15px Inter, "Segoe UI", system-ui, sans-serif; fill: #0F172A; }
+      .sub { font: 500 12px "JetBrains Mono", Consolas, monospace; fill: #475569; }
+      .label { font: 600 11px Inter, "Segoe UI", system-ui, sans-serif; fill: #2563EB; letter-spacing: 0.05em; }
+      .header { font: 700 18px Inter, "Segoe UI", system-ui, sans-serif; fill: #0F172A; }
+      .line { stroke: #2563EB; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="960" height="360" rx="16" class="bg"/>
+  <text x="32" y="38" class="header">StackScore Lab — Edge SSR Platform &amp; Compliance-in-Code</text>
+  <text x="32" y="58" class="sub">Astro 7 SSR · Cloudflare Workers &amp; D1 · Zod 4 · 30-Spec Playwright E2E Suite</text>
+
+  <rect x="32" y="92" width="194" height="114" class="card"/>
+  <text x="48" y="116" class="label">ACQUISITION</text>
+  <text x="48" y="142" class="title">Editorial &amp; Video</text>
+  <text x="48" y="164" class="sub">Screen-First SVG Labs</text>
+  <text x="48" y="184" class="sub">Sub-second Edge TTFB</text>
+
+  <line x1="226" y1="149" x2="262" y2="149" class="line"/>
+
+  <rect x="266" y="92" width="218" height="114" class="card-accent"/>
+  <text x="282" y="116" class="label">INTERACTIVE FUNNEL</text>
+  <text x="282" y="142" class="title">30s Stack Finder Quiz</text>
+  <text x="282" y="164" class="sub">Comparison Matrices</text>
+  <text x="282" y="184" class="sub">Zod 4 Input Validation</text>
+
+  <line x1="484" y1="149" x2="520" y2="149" class="line"/>
+
+  <rect x="524" y="92" width="204" height="114" class="card-accent"/>
+  <text x="540" y="116" class="label">COMPLIANCE ROUTER</text>
+  <text x="540" y="142" class="title">Bucket 1 vs Bucket 2</text>
+  <text x="540" y="164" class="sub">FTC &amp; T&amp;C Gate in Code</text>
+  <text x="540" y="184" class="sub">Paid vs Organic Split</text>
+
+  <line x1="728" y1="149" x2="762" y2="149" class="line"/>
+
+  <rect x="766" y="92" width="162" height="114" class="card-green"/>
+  <text x="782" y="116" class="label" style="fill:#059669">EDGE DATA</text>
+  <text x="782" y="142" class="title">Cloudflare D1</text>
+  <text x="782" y="164" class="sub">SQL Migrations</text>
+  <text x="782" y="184" class="sub">Lead Capture</text>
+
+  <rect x="32" y="242" width="896" height="82" class="card"/>
+  <text x="48" y="268" class="label" style="fill:#059669">AUTOMATED VERIFICATION</text>
+  <text x="48" y="292" class="title">30 Playwright E2E Specs + Vitest Coverage Gate</text>
+  <text x="48" y="312" class="sub">End-to-end validation of quiz routing, disclosures, desktop &amp; mobile responsiveness</text>
+</svg>

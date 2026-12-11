@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">HandOverProtocol Architecture</title>
+  <desc id="desc">Next.js 16 and Supabase SaaS architecture for secure secret handovers, expiration policies, PDF proof certificates, Resend emails, and Lemon Squeezy billing.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.8; rx: 12; }
+      .card-green { fill: #ECFDF5; stroke: #059669; stroke-width: 1.8; rx: 12; }
+      .title { font: 700 15px Inter, "Segoe UI", system-ui, sans-serif; fill: #0F172A; }
+      .sub { font: 500 12px "JetBrains Mono", Consolas, monospace; fill: #475569; }
+      .label { font: 600 11px Inter, "Segoe UI", system-ui, sans-serif; fill: #2563EB; letter-spacing: 0.05em; }
+      .header { font: 700 18px Inter, "Segoe UI", system-ui, sans-serif; fill: #0F172A; }
+      .line { stroke: #2563EB; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="960" height="360" rx="16" class="bg"/>
+  <text x="32" y="38" class="header">HandOverProtocol — Secure Credential Handover Micro-SaaS</text>
+  <text x="32" y="58" class="sub">Next.js 16 · React 19 · Supabase · Lemon Squeezy · @react-pdf/renderer · WCAG 2.2 AA</text>
+
+  <rect x="32" y="92" width="194" height="114" class="card"/>
+  <text x="48" y="116" class="label">01 · SENDER</text>
+  <text x="48" y="142" class="title">Create HandOver</text>
+  <text x="48" y="164" class="sub">Google OAuth Sign-In</text>
+  <text x="48" y="184" class="sub">TTL &amp; Expiration Rules</text>
+
+  <line x1="226" y1="149" x2="262" y2="149" class="line"/>
+
+  <rect x="266" y="92" width="218" height="114" class="card-accent"/>
+  <text x="282" y="116" class="label">02 · SERVER ACTIONS</text>
+  <text x="282" y="142" class="title">Next.js + Zod + DB</text>
+  <text x="282" y="164" class="sub">Supabase PostgreSQL</text>
+  <text x="282" y="184" class="sub">Shared Admin Client</text>
+
+  <line x1="484" y1="149" x2="520" y2="149" class="line"/>
+
+  <rect x="524" y="92" width="186" height="114" class="card"/>
+  <text x="540" y="116" class="label">03 · RECIPIENT</text>
+  <text x="540" y="142" class="title">Claim Flow</text>
+  <text x="540" y="164" class="sub">Audited Secret Reveal</text>
+  <text x="540" y="184" class="sub">Dark / Light UI</text>
+
+  <line x1="710" y1="149" x2="746" y2="149" class="line"/>
+
+  <rect x="750" y="92" width="178" height="114" class="card-green"/>
+  <text x="766" y="116" class="label" style="fill:#059669">04 · PROOF</text>
+  <text x="766" y="142" class="title">PDF Certificate</text>
+  <text x="766" y="164" class="sub">@react-pdf/renderer</text>
+  <text x="766" y="184" class="sub">Resend Email Alert</text>
+
+  <rect x="32" y="242" width="432" height="84" class="card"/>
+  <text x="48" y="268" class="label">MONETIZATION &amp; WEBHOOKS</text>
+  <text x="48" y="292" class="title">Lemon Squeezy Subscriptions</text>
+  <text x="48" y="312" class="sub">subscription_created · updated · cancelled</text>
+
+  <rect x="492" y="242" width="436" height="84" class="card"/>
+  <text x="508" y="268" class="label" style="fill:#059669">QUALITY &amp; COMPLIANCE</text>
+  <text x="508" y="292" class="title">92 Git-Flow Commits · 31 Test Files</text>
+  <text x="508" y="312" class="sub">WCAG 2.2 AA Audit · Legal &amp; Subprocessors Pages</text>
+</svg>
