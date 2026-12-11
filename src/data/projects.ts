@@ -22,7 +22,7 @@ const rawProjects: Project[] = [
       en: 'Standalone Windows 10/11 desktop app published on the Microsoft Store that converts single parts, batch parts, and full conductor scores using local AI optical music recognition with zero cloud lock-in.',
     },
     problem: {
-      he: 'מוזיקאים, מנצחים ומורים נתקעים עם קובצי PDF סרוקים בלי דרך אמינה, חינמית ופרטית להמיר אותם לקובצי MuseScore 4 עריכים. פתרונות קיימים דורשים העלאה לענן, התקנות מסובכות של Python/Java או נכשלים בפרטיטורות רב-כליות.',
+      he: 'מוזיקאים, מנצחים ומורים נתקעים עם קובצי PDF סרוקים בלי דרך אמינה, חינמית ופרטית להמיר אותם לקובצי MuseScore 4 עריכים. פתרונות קיימים דורשים העלאה לענן, התקנות מסובכות של Python/Java או נכשלים בפרטיטורות מרובות כלים.',
       en: 'Musicians, conductors, and educators frequently need to edit scanned PDF scores in MuseScore 4, yet existing tools require cloud uploads, complex Python/Java runtimes, or break on multi-instrument full scores.',
     },
     architecture: {
