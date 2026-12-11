@@ -1,0 +1,41 @@
+---
+import { getTranslations } from '@/lib/i18n';
+import { switchAudiencePath } from '@/lib/url';
+import { siteContact } from '@/data/site';
+import type { Locale } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-white mt-16 no-print">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div>
+      <p class="font-semibold text-slate-900">{t.footer.rights} · {year}</p>
+      <p class="text-sm text-slate-500 mt-1">{t.footer.tagline}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-600">
+      <a href={switchAudiencePath(locale, 'freelance')} class="hover:text-blue-600 transition-colors">
+        {t.nav.freelance}
+      </a>
+      <a href={switchAudiencePath(locale, 'employers')} class="hover:text-blue-600 transition-colors">
+        {t.nav.employers}
+      </a>
+      <a href={`mailto:${siteContact.email}`} class="hover:text-blue-600 transition-colors">
+        {siteContact.email}
+      </a>
+      <a href={siteContact.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition-colors">
+        {t.actions.linkedin}
+      </a>
+      <a href={siteContact.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition-colors">
+        {t.actions.github}
+      </a>
+    </div>
+  </div>
+</footer>

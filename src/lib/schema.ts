@@ -35,9 +35,9 @@ export const ProjectMediaSchema = z.object({
 export type ProjectMedia = z.infer<typeof ProjectMediaSchema>;
 
 export const ProjectLinksSchema = z.object({
-  repoUrl: z.string().url().optional(),
-  storeUrl: z.string().url().optional(),
-  liveUrl: z.string().url().optional(),
+  repoUrl: z.url().optional(),
+  storeUrl: z.url().optional(),
+  liveUrl: z.url().optional(),
 });
 export type ProjectLinks = z.infer<typeof ProjectLinksSchema>;
 
@@ -76,14 +76,14 @@ export const ProjectSchema = z
   .superRefine((project, ctx) => {
     if (project.visibility === 'private' && project.links.repoUrl) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['links', 'repoUrl'],
         message: `Private project "${project.slug}" must not expose a public repoUrl.`,
       });
     }
     if (project.visibility === 'public' && !project.links.repoUrl) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         path: ['links', 'repoUrl'],
         message: `Public project "${project.slug}" must define a repoUrl.`,
       });
@@ -117,9 +117,9 @@ export type SkillGroup = z.infer<typeof SkillGroupSchema>;
 
 export const SiteContactSchema = z.object({
   name: LocalizedTextSchema,
-  email: z.string().email(),
-  linkedinUrl: z.string().url(),
-  githubUrl: z.string().url(),
+  email: z.email(),
+  linkedinUrl: z.url(),
+  githubUrl: z.url(),
   githubHandle: z.string().min(1),
   location: LocalizedTextSchema,
 });

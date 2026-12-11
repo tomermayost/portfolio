@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MetricsStrip from '@/components/MetricsStrip.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ContactBlock from '@/components/ContactBlock.astro';
+import PrintButton from '@/components/PrintButton.astro';
+import { getTranslations } from '@/lib/i18n';
+import { getProjectsForAudience } from '@/lib/projects';
+import type { Locale } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = getTranslations(locale);
+const freelanceProjects = getProjectsForAudience('freelance');
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.meta.freelanceTitle}
+  description={t.freelance.subheadline}
+  activeAudience="freelance"
+  currentPath={currentPath}
+>
+  <section class="py-2 sm:py-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-semibold">
+        {t.freelance.badge}
+      </span>
+      <PrintButton locale={locale} />
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-4 max-w-4xl leading-tight">
+      {t.freelance.headline}
+    </h1>
+    <p class="text-base sm:text-xl text-slate-600 mt-4 max-w-3xl leading-relaxed">
+      {t.freelance.subheadline}
+    </p>
+  </section>
+
+  <section class="mt-8" aria-label={t.freelance.credibilityHeading}>
+    <MetricsStrip items={t.freelance.credibilityItems} />
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{t.freelance.processHeading}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+      {t.freelance.processSteps.map((step) => (
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-break-avoid">
+          <div class="text-xs font-bold font-mono-tech text-blue-600">{step.step}</div>
+          <h3 class="text-lg font-bold text-slate-900 mt-1.5">{step.title}</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{t.freelance.projectsHeading}</h2>
+    <p class="text-slate-600 mt-2 max-w-3xl">{t.freelance.projectsSubheading}</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+      {freelanceProjects.map((project) => (
+        <ProjectCard project={project} locale={locale} audience="freelance" />
+      ))}
+    </div>
+  </section>
+
+  <ContactBlock
+    locale={locale}
+    title={t.freelance.contactTitle}
+    description={t.freelance.contactDescription}
+  />
+</BaseLayout>

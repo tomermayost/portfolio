@@ -1,0 +1,20 @@
+---
+import ProjectCaseStudy from '@/components/ProjectCaseStudy.astro';
+import { getAllProjects } from '@/lib/projects';
+import type { Project } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return getAllProjects().map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectCaseStudy project={project} locale="he" currentPath={Astro.url.pathname} />

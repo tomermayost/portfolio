@@ -1,0 +1,217 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MetricsStrip from '@/components/MetricsStrip.astro';
+import ContactBlock from '@/components/ContactBlock.astro';
+import PrintButton from '@/components/PrintButton.astro';
+import { getTranslations } from '@/lib/i18n';
+import { getAdjacentProjects } from '@/lib/projects';
+import { localizePath, switchAudiencePath, withBase } from '@/lib/url';
+import type { Locale, Project } from '@/lib/schema';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  currentPath: string;
+}
+
+const { project, locale, currentPath } = Astro.props;
+const t = getTranslations(locale);
+const { prev, next } = getAdjacentProjects(project.slug);
+const metricItems = project.metrics.map((m) => ({ value: m.value, label: m.label[locale] }));
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${project.name} — ${t.meta.siteTitle}`}
+  description={project.tagline[locale]}
+  currentPath={currentPath}
+>
+  <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 text-sm mb-6 no-print">
+    <div class="flex flex-wrap items-center gap-3 font-medium">
+      <a href={switchAudiencePath(locale, 'freelance')} class="text-blue-600 hover:underline">
+        {t.project.backToFreelance}
+      </a>
+      <span class="text-slate-300">/</span>
+      <a href={switchAudiencePath(locale, 'employers')} class="text-slate-700 hover:underline">
+        {t.project.backToEmployers}
+      </a>
+    </div>
+    <PrintButton locale={locale} />
+  </nav>
+
+  <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xs">
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <span
+        class:list={[
+          'px-3 py-1 rounded-full text-xs font-semibold border',
+          project.visibility === 'public'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : 'bg-slate-100 text-slate-700 border-slate-200',
+        ]}
+      >
+        {project.visibility === 'public' ? t.project.publicBadge : t.project.privateBadge}
+      </span>
+      <span class="text-xs sm:text-sm font-medium text-slate-500">{project.category[locale]}</span>
+      <span class="text-slate-300">·</span>
+      <span class="text-xs sm:text-sm font-semibold text-slate-700">{project.status[locale]}</span>
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">{project.name}</h1>
+    <p class="text-lg sm:text-xl text-slate-600 mt-3 max-w-4xl leading-relaxed">
+      {project.tagline[locale]}
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3 mt-6">
+      {project.links.storeUrl && (
+        <a
+          href={project.links.storeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors"
+        >
+          {t.project.storeCta}
+        </a>
+      )}
+      {project.links.repoUrl && (
+        <a
+          href={project.links.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors"
+        >
+          {t.project.githubCta}
+        </a>
+      )}
+      {project.links.liveUrl && (
+        <a
+          href={project.links.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors"
+        >
+          {t.project.liveCta}
+        </a>
+      )}
+    </div>
+
+    {project.visibility === 'private' && (
+      <p class="mt-4 text-xs sm:text-sm text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+        {t.project.privateNote}
+      </p>
+    )}
+  </header>
+
+  <section class="mt-6">
+    <MetricsStrip items={metricItems} />
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs print-break-avoid">
+      <h2 class="text-xl font-extrabold text-slate-900">{t.project.problemHeading}</h2>
+      <p class="text-slate-600 mt-3 leading-relaxed">{project.problem[locale]}</p>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs print-break-avoid">
+      <h2 class="text-xl font-extrabold text-slate-900">{t.project.architectureHeading}</h2>
+      <p class="text-slate-600 mt-3 leading-relaxed">{project.architecture[locale]}</p>
+    </div>
+  </section>
+
+  <section class="mt-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs print-break-avoid">
+    <h2 class="text-xl font-extrabold text-slate-900 mb-4">{t.project.diagramHeading}</h2>
+    <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 p-2">
+      <img
+        src={withBase(project.diagramSrc)}
+        alt={project.diagramAlt[locale]}
+        class="w-full h-auto block"
+      />
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs print-break-avoid">
+      <h2 class="text-xl font-extrabold text-slate-900">{t.project.decisionsHeading}</h2>
+      <ul class="mt-4 space-y-3 text-sm sm:text-base text-slate-700">
+        {project.decisions[locale].map((decision) => (
+          <li class="flex items-start gap-2.5">
+            <span class="text-blue-600 font-bold mt-0.5" aria-hidden="true">→</span>
+            <span>{decision}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs print-break-avoid">
+      <h2 class="text-xl font-extrabold text-slate-900">{t.project.outcomesHeading}</h2>
+      <ul class="mt-4 space-y-3 text-sm sm:text-base text-slate-700">
+        {project.outcomes[locale].map((outcome) => (
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-600 font-bold mt-0.5" aria-hidden="true">✓</span>
+            <span>{outcome}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 mt-6">
+        {t.project.stackHeading}
+      </h3>
+      <div class="flex flex-wrap gap-2 mt-3">
+        {project.stack.map((tech) => (
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono-tech">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {project.media.length > 0 && (
+    <section class="mt-10">
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-4">{t.project.galleryHeading}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {project.media.map((item) => (
+          <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs print-break-avoid">
+            <img
+              src={withBase(item.src)}
+              alt={item.alt[locale]}
+              loading="lazy"
+              class="w-full h-auto block border-b border-slate-200"
+            />
+            <figcaption class="p-4 text-sm text-slate-600">{item.caption[locale]}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <nav
+    aria-label="Project navigation"
+    class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 no-print"
+  >
+    {prev ? (
+      <a
+        href={localizePath(locale, `projects/${prev.slug}`)}
+        class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-sm font-semibold text-slate-700 transition-colors"
+      >
+        <span class="text-xs text-slate-400 block">{t.project.prevProject}</span>
+        <span>{prev.name}</span>
+      </a>
+    ) : (
+      <span />
+    )}
+    {next && (
+      <a
+        href={localizePath(locale, `projects/${next.slug}`)}
+        class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-sm font-semibold text-slate-700 transition-colors text-end"
+      >
+        <span class="text-xs text-slate-400 block">{t.project.nextProject}</span>
+        <span>{next.name}</span>
+      </a>
+    )}
+  </nav>
+
+  <ContactBlock
+    locale={locale}
+    title={t.employers.contactTitle}
+    description={t.employers.contactDescription}
+  />
+</BaseLayout>
