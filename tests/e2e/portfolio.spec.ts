@@ -49,8 +49,8 @@ async function assertNoHorizontalOverflow(page: Page): Promise<void> {
   expect(overflow, `Horizontal overflow detected: ${overflow}px`).toBeLessThanOrEqual(2);
 }
 
-test.describe('Bilingual Dual-Audience Portfolio E2E', () => {
-  test('default root loads Hebrew RTL hub with both audience tracks and zero errors', async ({ page }) => {
+test.describe('Client-facing bilingual portfolio E2E', () => {
+  test('root loads the Hebrew RTL landing page with every section and zero errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error') errors.push(msg.text());
@@ -61,8 +61,11 @@ test.describe('Bilingual Dual-Audience Portfolio E2E', () => {
     expect(response?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', 'he');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.getByTestId('hub-cta-freelance')).toBeVisible();
-    await expect(page.getByTestId('hub-cta-employers')).toBeVisible();
+    await expect(page.getByTestId('hero-cta')).toBeVisible();
+    for (const id of ['services', 'work', 'testimonial', 'process', 'about', 'contact']) {
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await expect(page.locator('[data-project-card]')).toHaveCount(PROJECT_SLUGS.length);
 
     await assertNoBrokenImages(page);
     await assertNoHorizontalOverflow(page);
@@ -73,19 +76,30 @@ test.describe('Bilingual Dual-Audience Portfolio E2E', () => {
     expect(errors).toEqual([]);
   });
 
-  test('language switcher preserves route across hub, freelance, employers, and case study', async ({ page }) => {
-    await page.goto('/he/freelance');
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await page.getByTestId('lang-switch').click();
-    await expect(page).toHaveURL(/\/en\/freelance\/?$/);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  test('landing pages expose working contact links in both locales', async ({ page }) => {
+    for (const route of ['/he', '/en']) {
+      const errors: string[] = [];
+      page.on('pageerror', (err) => errors.push(err.message));
 
-    await page.getByTestId('nav-employers').click();
-    await expect(page).toHaveURL(/\/en\/employers\/?$/);
+      const response = await page.goto(route);
+      expect(response?.status(), `Route ${route} failed`).toBe(200);
+      await expect(page.getByTestId('contact-email')).toHaveAttribute('href', 'mailto:tmayost@gmail.com');
+      await expect(page.getByTestId('contact-linkedin')).toHaveAttribute(
+        'href',
+        'https://www.linkedin.com/in/tomer-mayost/',
+      );
+
+      await assertNoBrokenImages(page);
+      await assertNoHorizontalOverflow(page);
+      expect(errors).toEqual([]);
+    }
+  });
+
+  test('language switcher preserves route on the landing page and case studies', async ({ page }) => {
+    await page.goto('/he');
     await page.getByTestId('lang-switch').click();
-    await expect(page).toHaveURL(/\/he\/employers\/?$/);
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page).toHaveURL(/\/en\/?$/);
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
 
     await page.goto('/he/projects/pdf2musescore');
     await page.getByTestId('lang-switch').click();
@@ -93,60 +107,18 @@ test.describe('Bilingual Dual-Audience Portfolio E2E', () => {
     await expect(page.locator('h1')).toContainText('PDF2MuseScore');
   });
 
-  test('freelance and employers pages render cleanly with verified contact links in both locales', async ({ page }) => {
-    for (const route of ['/he/freelance', '/en/freelance', '/he/employers', '/en/employers']) {
-      const errors: string[] = [];
-      page.on('pageerror', (err) => errors.push(err.message));
-
-      const response = await page.goto(route);
-      expect(response?.status(), `Route ${route} failed`).toBe(200);
-      await expect(page.getByTestId('contact-email')).toHaveAttribute(
-        'href',
-        'mailto:tmayost@gmail.com',
-      );
-      await expect(page.getByTestId('contact-linkedin')).toHaveAttribute(
-        'href',
-        'https://www.linkedin.com/in/tomer-mayost/',
-      );
-      await expect(page.getByTestId('contact-github')).toHaveAttribute(
-        'href',
-        'https://github.com/tomermayost',
-      );
-
-      await assertNoBrokenImages(page);
-      await assertNoHorizontalOverflow(page);
-
-      const badMetrics = await page.evaluate(() => {
-        const nodes = Array.from(document.querySelectorAll('[data-metric-value]'));
-        return nodes
-          .filter((el) => {
-            const txt = (el.textContent || '').trim();
-            const hasHebrew = /[\u0590-\u05FF]/.test(txt);
-            return !hasHebrew && el.getAttribute('dir') !== 'ltr';
-          })
-          .map((el) => el.textContent);
-      });
-      expect(badMetrics, `Non-Hebrew metric values missing dir="ltr" on ${route}`).toEqual([]);
-      expect(errors).toEqual([]);
+  test('old freelance and employers links redirect to the landing page', async ({ page }) => {
+    for (const [from, to] of [
+      ['/he/freelance', /\/he\/?$/],
+      ['/en/employers', /\/en\/?$/],
+    ] as const) {
+      await page.goto(from);
+      await expect(page).toHaveURL(to);
+      await expect(page.getByTestId('hero-cta')).toBeVisible();
     }
   });
 
-  test('employers page interactive tech-tag filter narrows and resets projects', async ({ page }) => {
-    await page.goto('/en/employers');
-    const visibleCards = page.locator('[data-project-card]:not(.hidden)');
-    await expect(visibleCards).toHaveCount(7);
-
-    await page.locator('[data-tag-filter="Python"]').click();
-    await expect(visibleCards).toHaveCount(2);
-
-    await page.locator('[data-tag-filter="Go & Infra"]').click();
-    await expect(visibleCards).toHaveCount(1);
-
-    await page.locator('[data-tag-filter="all"]').click();
-    await expect(visibleCards).toHaveCount(7);
-  });
-
-  test('all 14 bilingual project case study pages load cleanly with diagrams, images, and safe links', async ({ page }) => {
+  test('all 14 bilingual project case study pages load cleanly with images and safe links', async ({ page }) => {
     for (const locale of ['he', 'en'] as const) {
       for (const slug of PROJECT_SLUGS) {
         const route = `/${locale}/projects/${slug}`;

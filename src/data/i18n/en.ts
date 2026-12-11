@@ -1,125 +1,100 @@
+// Draft copy for the single client-facing landing page.
+// Final wording is written in step 2 from Tomer's own answers.
 export const en = {
   meta: {
-    siteTitle: 'Tomer Mayost — Software Engineering & Micro-SaaS Portfolio',
+    siteTitle: 'Tomer Mayost | Software for small businesses',
     siteDescription:
-      'Bilingual portfolio of Tomer Mayost — Senior Backend & Cloud Systems Engineer (6+ years production experience). Micro-SaaS, desktop apps, and cloud infrastructure.',
-    hubTitle: 'Tomer Mayost | Senior Backend Engineer & Micro-SaaS Builder',
-    freelanceTitle: 'Tomer Mayost | Custom Micro-SaaS & Software Development for Clients',
-    employersTitle: 'Tomer Mayost | Senior Backend & Systems Engineer — For Employers',
+      'Internal tools, web apps with accounts and payments, and automations for small businesses. You work directly with the developer.',
   },
   nav: {
-    home: 'Home',
-    freelance: 'Freelance / Micro-SaaS',
-    employers: 'For Employers',
+    work: 'Work',
+    process: 'How it works',
+    about: 'About',
+    contact: 'Get in touch',
     switchLangLabel: 'עברית',
     switchLangAria: 'החלף שפה לעברית',
     skipToContent: 'Skip to main content',
   },
-  hub: {
-    badge: '6+ Years Production Experience · Backend · Cloud · Micro-SaaS',
-    headline: 'Production software engineered end-to-end — from spec to tested deployment',
-    subheadline:
-      'Tomer Mayost, Senior Backend Engineer (formerly Waycare/Rekor, Bond, JFrog). Building custom Micro-SaaS web platforms for businesses and resilient backend, desktop, and cloud systems.',
-    chooseTrackHeading: 'Choose the view tailored to you',
-    freelanceCard: {
-      eyebrow: 'For Founders, SMBs & Organizations',
-      title: 'Freelance & Micro-SaaS Clients',
-      description:
-        'Need a custom business web app in Hebrew or English, a secure SaaS with billing and RBAC, or a production-grade MVP with zero surprises? See how I deliver reliable products.',
-      cta: 'Explore Freelance & Micro-SaaS',
-      bullets: [
-        'Clear specification, clean architecture, and transparent scope',
-        'Native Hebrew (RTL), English (LTR), and mobile-first support',
-        '85%+ automated test coverage and full ownership of your code',
+  landing: {
+    hero: {
+      headline: 'I build the software your business actually needs.',
+      subheadline:
+        'Internal tools, web apps with accounts and payments, and automations that cut out manual work. After years building software at companies like JFrog and Waycare, I now work directly with business owners.',
+      primaryCta: 'Tell me what you need',
+      secondaryCta: 'See my work',
+    },
+    services: {
+      heading: 'What we can build',
+      items: [
+        {
+          title: 'Internal management system',
+          description: 'One system your whole team uses, instead of spreadsheets and group chats.',
+        },
+        {
+          title: 'Web app with accounts and payments',
+          description: 'Sign-up, permissions and billing, ready for real customers from day one.',
+        },
+        {
+          title: 'Automations and integrations',
+          description: 'Data flows between the tools you already use, so nobody types it in twice.',
+        },
+        {
+          title: 'AI-powered tools',
+          description: 'Language models only where they genuinely save time, with costs kept in check.',
+        },
       ],
     },
-    employersCard: {
-      eyebrow: 'For Engineering Managers, CTOs & Tech Recruiters',
-      title: 'Employers & Systems Engineering',
-      description:
-        'Technical deep dive: 6+ years of distributed backend production experience, Summa Cum Laude CS degree, and 7 verified projects across Python, Go, TypeScript, Next.js, Astro, and Godot.',
-      cta: 'Explore Engineering Track',
-      bullets: [
-        'Production track record at Waycare/Rekor, Bond, JFrog & Mellanox',
-        'Architecture diagrams, trade-offs, and verified test metrics',
-        'Published Microsoft Store app, open-source Python lib & printable PDF',
+    work: {
+      heading: 'Work',
+      subheading: 'Some projects are private. I am happy to walk you through those on a call.',
+    },
+    process: {
+      heading: 'How it works',
+      steps: [
+        {
+          title: 'First call',
+          description: 'Tell me what is getting in the way and what you would like to happen. Free, no commitment.',
+        },
+        {
+          title: 'Written proposal',
+          description: 'What we build, what it costs and when it is ready. Open questions get settled before work starts.',
+        },
+        {
+          title: 'Built in stages',
+          description: 'Every week or two you see something working and can adjust the direction.',
+        },
+        {
+          title: 'Handover and support',
+          description: 'The code and the system are yours. I stay available for fixes and improvements.',
+        },
       ],
     },
-    featuredHeading: 'Flagship Projects Preview',
-    featuredSubheading: '7 verified projects grounded in real repositories, automated tests, and documented architecture.',
-  },
-  freelance: {
-    badge: 'Custom Software · Micro-SaaS · Architecture Consulting',
-    headline: 'Software built to run your business — not a fragile prototype',
-    subheadline:
-      'I partner with founders and organizations from specification through production launch: internal Hebrew/English operations platforms, Micro-SaaS products with auth and billing, and dependable automation backed by senior engineering rigor.',
-    processHeading: 'How We Work Together',
-    processSteps: [
-      {
-        step: '01',
-        title: 'Crisp Spec Before Writing Code',
-        description:
-          'We lock down user flows, permissions, edge cases, and deliverables upfront — eliminating guesswork and scope surprises.',
-      },
-      {
-        step: '02',
-        title: 'Clean Architecture, Zero Lock-In',
-        description:
-          'Proven modern stacks (Next.js, Astro, PostgreSQL, Cloudflare), strict tenant isolation, and maintainable structure.',
-      },
-      {
-        step: '03',
-        title: 'Phased Delivery With 85%+ Tests',
-        description:
-          'Every milestone ships with automated unit and E2E integration tests (Playwright / Vitest / Pytest) and verifiable progress.',
-      },
-      {
-        step: '04',
-        title: 'Production Launch & Full Ownership',
-        description:
-          'You own the repository, documentation, and data — complete with backups, monitoring, and smooth handover.',
-      },
-    ],
-    projectsHeading: 'Products & Systems Delivered',
-    projectsSubheading: 'Real-world systems demonstrating full lifecycle execution — from RTL/LTR UX and PDF generation to billing, OAuth, and reliability.',
-    credibilityHeading: 'Senior Engineering Rigor Behind Every Build',
-    credibilityItems: [
-      { value: '6+', label: 'Years production backend experience (Waycare, Bond, JFrog)' },
-      { value: '85%+', label: 'Core automated test coverage standard' },
-      { value: 'Store', label: 'Live desktop app on the Microsoft Store' },
-      { value: 'RTL/LTR', label: 'Native Hebrew, English & mobile-first execution' },
-    ],
-    contactTitle: 'Have a product or internal system you want built right?',
-    contactDescription:
-      'Send a brief note about your goal — I will reply with a direct assessment of feasibility, timeline, and recommended architecture.',
-  },
-  employers: {
-    badge: 'Senior Backend & Full-Stack Systems Engineer',
-    headline: 'Backend & Systems Engineering — Reliability, Architecture & Ownership',
-    subheadline:
-      'Over 6 years of hands-on production experience building distributed cloud services (Waycare/Rekor, Bond, JFrog), B.Sc. in Computer Science Summa Cum Laude (President’s Award), and end-to-end product execution.',
-    metrics: [
-      { value: '6+ Years', label: 'Production Backend & Cloud Experience' },
-      { value: '7', label: 'Verified Software Projects' },
-      { value: '300+', label: 'Automated Test Files Across Projects' },
-      { value: "President's Award", label: 'B.Sc. CS Summa Cum Laude (Tel-Hai)' },
-    ],
-    projectsHeading: 'Engineering Projects & Case Studies',
-    projectsSubheading: 'Filter by domain or technology and inspect each system’s architecture diagram, engineering trade-offs, and verified test metrics.',
-    filterAll: 'All',
-    experienceHeading: 'Work Experience',
-    educationHeading: 'Education',
-    skillsHeading: 'Technical Stack & Core Competencies',
-    contactTitle: 'Looking for a Senior Backend Engineer who owns systems end-to-end?',
-    contactDescription:
-      'Happy to walk through both public repositories and private production codebases during a technical interview.',
+    testimonial: {
+      heading: 'What people say',
+      quote:
+        'Tomer is a highly skilled engineer who can spin up any startup in a very fast pace. I would suggest anyone who is building a company to hire him!',
+      translation: '',
+      author: 'Yoni Davidson',
+      context: 'Worked with me on the same team · LinkedIn recommendation',
+    },
+    about: {
+      heading: 'About me',
+      paragraphs: [
+        'I am Tomer, a software developer with a CS degree and years of work at tech companies including JFrog, Bond and Waycare.',
+        'Today I build systems for small and mid-sized businesses, alongside products of my own like PDF2MuseScore on the Microsoft Store.',
+      ],
+      photoAlt: 'Tomer Mayost',
+    },
+    contact: {
+      heading: 'Have something that needs building?',
+      description: 'Send me a few lines about your business and what is missing. I reply within one business day.',
+    },
   },
   project: {
-    backToFreelance: 'Back to Freelance Track',
-    backToEmployers: 'Back to Employers Track',
-    viewCaseStudy: 'Read Case Study',
+    backHome: 'Back to home',
+    viewCaseStudy: 'Details',
     publicBadge: 'Open Source / Public',
-    privateBadge: 'Private Repo — Walkthrough Available',
+    privateBadge: 'Private project',
     flagshipBadge: 'Flagship',
     githubCta: 'View on GitHub',
     storeCta: 'Microsoft Store',
@@ -128,27 +103,23 @@ export const en = {
     architectureHeading: 'System Architecture',
     diagramHeading: 'Architecture Diagram',
     decisionsHeading: 'Key Engineering Decisions & Trade-offs',
-    outcomesHeading: 'Verified Outcomes & Metrics',
-    galleryHeading: 'Screenshots & Visual Proof',
+    outcomesHeading: 'Outcomes',
+    galleryHeading: 'Screenshots',
     stackHeading: 'Tech Stack',
-    privateNote:
-      'Source code for this project is hosted in a private GitHub repository. A live architecture and code walkthrough is available upon request during a call or technical interview.',
+    privateNote: 'The code for this project is private. I can walk you through it on a call.',
     prevProject: 'Previous Project',
     nextProject: 'Next Project',
     openDiagramFull: 'Open full size',
     diagramScrollHint: 'Scroll horizontally on mobile for full readability',
-    contactTitle: 'Interested in a similar system or a Senior Backend role?',
-    contactDescription:
-      'Happy to walk through architecture and code (including private repositories) or discuss scope and delivery for your next project.',
+    contactTitle: 'Want something like this for your business?',
+    contactDescription: 'Send me a few lines about what you need and we will set up a short call.',
   },
   actions: {
-    printPdf: 'Print / Save as PDF',
-    emailMe: 'Email Me',
+    emailMe: 'Email me',
     linkedin: 'LinkedIn',
     github: 'GitHub',
   },
   footer: {
-    tagline: 'Built with Astro, TypeScript & Tailwind CSS · Automated testing via Vitest & Playwright.',
     rights: 'Tomer Mayost',
   },
 } as const;

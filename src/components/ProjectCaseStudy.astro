@@ -2,10 +2,9 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import MetricsStrip from '@/components/MetricsStrip.astro';
 import ContactBlock from '@/components/ContactBlock.astro';
-import PrintButton from '@/components/PrintButton.astro';
 import { getTranslations } from '@/lib/i18n';
 import { getAdjacentProjects } from '@/lib/projects';
-import { localizePath, switchAudiencePath, withBase } from '@/lib/url';
+import { localizePath, withBase } from '@/lib/url';
 import type { Locale, Project } from '@/lib/schema';
 
 interface Props {
@@ -27,17 +26,10 @@ const diagramHref = withBase(project.diagramSrc);
   description={project.tagline[locale]}
   currentPath={currentPath}
 >
-  <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 text-sm mb-6 no-print">
-    <div class="flex flex-wrap items-center gap-3 font-medium">
-      <a href={switchAudiencePath(locale, 'freelance')} class="text-blue-600 hover:underline">
-        {t.project.backToFreelance}
-      </a>
-      <span class="text-slate-300">/</span>
-      <a href={switchAudiencePath(locale, 'employers')} class="text-slate-700 hover:underline">
-        {t.project.backToEmployers}
-      </a>
-    </div>
-    <PrintButton locale={locale} />
+  <nav aria-label="Breadcrumb" class="text-sm mb-6 no-print">
+    <a href={`${localizePath(locale)}#work`} class="font-medium text-blue-600 hover:underline">
+      {t.project.backHome}
+    </a>
   </nav>
 
   <header class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-xs">

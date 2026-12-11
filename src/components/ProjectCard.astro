@@ -1,17 +1,16 @@
 ---
 import { getTextDir, getTranslations } from '@/lib/i18n';
 import { localizePath, withBase } from '@/lib/url';
-import type { Audience, Locale, Project } from '@/lib/schema';
+import type { Locale, Project } from '@/lib/schema';
 
 interface Props {
   project: Project;
   locale: Locale;
-  audience: Audience;
 }
 
-const { project, locale, audience } = Astro.props;
+const { project, locale } = Astro.props;
 const t = getTranslations(locale);
-const audienceInfo = project.audiences[audience];
+const audienceInfo = project.audiences.freelance;
 const pitch = audienceInfo?.pitch[locale] ?? project.summary[locale];
 const isFlagship = audienceInfo?.tier === 'flagship';
 const previewSrc = project.media[0]?.src ?? project.diagramSrc;

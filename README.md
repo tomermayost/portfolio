@@ -1,17 +1,10 @@
-# Tomer Mayost — Bilingual Software Engineering Portfolio
+# Tomer Mayost — Freelance Portfolio
 
-Bilingual (**Hebrew RTL default** + **English LTR**) dual-audience software engineering portfolio built with **Astro 5**, **TypeScript**, and **Tailwind CSS v4**, featuring dedicated views for:
+Bilingual (**Hebrew RTL default** + **English LTR**) portfolio for small-business clients, built with **Astro 5**, **TypeScript**, and **Tailwind CSS v4**.
 
-- **Freelance / Micro-SaaS Clients** (`/he/freelance`, `/en/freelance`)
-- **Employers — Senior Backend & Systems Engineering** (`/he/employers`, `/en/employers`)
-- **7 Verified Project Case Studies** (`/he/projects/[slug]`, `/en/projects/[slug]`):
-  - `PDF2MuseScore` (Public · Microsoft Store)
-  - `AI Smart Router` (Private)
-  - `Core Surge` (Private)
-  - `HandOverProtocol` (Private)
-  - `Factory Incident Tracking` (Private)
-  - `StackScore Lab` (Private)
-  - `musicxml-instruments` (Public · Open-Source MIT)
+- **Landing page** (`/he`, `/en`): services, work, testimonial, process, about, contact.
+- **7 project pages** (`/he/projects/[slug]`, `/en/projects/[slug]`).
+- Old `/freelance` and `/employers` URLs redirect to the landing page.
 
 ## Local Development (Windows PowerShell)
 
@@ -37,9 +30,6 @@ npm.cmd run build
 
 # Playwright E2E integration tests (desktop + mobile, HE RTL + EN LTR, report in tmp/playwright-report)
 npm.cmd run test:e2e
-
-# Export clean printable PDFs into tmp/pdf/
-npm.cmd run export:pdf
 ```
 
 ## Deployment

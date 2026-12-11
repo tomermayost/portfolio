@@ -1,72 +1,55 @@
 ---
 import { getAlternateLocale, getTranslations } from '@/lib/i18n';
-import { localizePath, switchAudiencePath, switchLocalePath } from '@/lib/url';
+import { localizePath, switchLocalePath } from '@/lib/url';
 import { siteContact } from '@/data/site';
-import type { Audience, Locale } from '@/lib/schema';
+import type { Locale } from '@/lib/schema';
 
 interface Props {
   locale: Locale;
-  activeAudience?: Audience;
   currentPath: string;
 }
 
-const { locale, activeAudience, currentPath } = Astro.props;
+const { locale, currentPath } = Astro.props;
 const t = getTranslations(locale);
-const altLocale = getAlternateLocale(locale);
 const homeHref = localizePath(locale);
-const freelanceHref = switchAudiencePath(locale, 'freelance');
-const employersHref = switchAudiencePath(locale, 'employers');
-const switchLangHref = switchLocalePath(currentPath, altLocale);
+const switchLangHref = switchLocalePath(currentPath, getAlternateLocale(locale));
+const sections = [
+  { id: 'work', label: t.nav.work },
+  { id: 'process', label: t.nav.process },
+  { id: 'about', label: t.nav.about },
+];
 ---
 
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2">
-    <a
-      href={homeHref}
-      class="order-1 flex items-center gap-2 font-bold text-slate-900 hover:text-blue-600 transition-colors shrink-0"
-    >
-      <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-900 text-white text-xs font-mono-tech tracking-tight">
-        TM
-      </span>
-      <span class="text-sm sm:text-lg">{siteContact.name[locale]}</span>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+    <a href={homeHref} class="font-bold text-slate-900 hover:text-blue-600 transition-colors shrink-0 text-base sm:text-lg">
+      {siteContact.name[locale]}
     </a>
 
-    <a
-      href={switchLangHref}
-      data-testid="lang-switch"
-      aria-label={t.nav.switchLangAria}
-      class="order-2 sm:order-3 px-2.5 py-1 sm:py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:border-blue-500 hover:text-blue-600 transition-colors shrink-0"
-    >
-      {t.nav.switchLangLabel}
-    </a>
-
-    <nav
-      aria-label="Primary"
-      class="order-3 sm:order-2 w-full sm:w-auto sm:ms-auto grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2"
-    >
+    <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
+      {sections.map((section) => (
+        <a
+          href={`${homeHref}#${section.id}`}
+          data-testid={`nav-${section.id}`}
+          class="hidden md:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+        >
+          {section.label}
+        </a>
+      ))}
       <a
-        href={freelanceHref}
-        data-testid="nav-freelance"
-        class:list={[
-          'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-center transition-colors truncate',
-          activeAudience === 'freelance'
-            ? 'bg-blue-600 text-white shadow-xs'
-            : 'bg-slate-100 sm:bg-transparent text-slate-700 hover:bg-slate-100',
-        ]}
+        href={`${homeHref}#contact`}
+        data-testid="nav-contact"
+        class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-colors"
       >
-        {t.nav.freelance}
+        {t.nav.contact}
       </a>
       <a
-        href={employersHref}
-        data-testid="nav-employers"
-        class:list={[
-          'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-center transition-colors truncate',
-          activeAudience === 'employers'
-            ? 'bg-slate-900 text-white shadow-xs'
-            : 'bg-slate-100 sm:bg-transparent text-slate-700 hover:bg-slate-100',
-        ]}
+        href={switchLangHref}
+        data-testid="lang-switch"
+        aria-label={t.nav.switchLangAria}
+        class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:border-blue-500 hover:text-blue-600 transition-colors"
       >
-        {t.nav.employers}
+        {t.nav.switchLangLabel}
       </a>
     </nav>
   </div>

@@ -39,7 +39,7 @@ describe('i18n helpers & parity', () => {
     const heKeys = collectKeys(he).sort();
     const enKeys = collectKeys(en).sort();
     expect(heKeys).toEqual(enKeys);
-    expect(he.freelance.processSteps).toHaveLength(en.freelance.processSteps.length);
-    expect(he.employers.metrics).toHaveLength(en.employers.metrics.length);
+    expect(he.landing.process.steps).toHaveLength(en.landing.process.steps.length);
+    expect(he.landing.services.items).toHaveLength(en.landing.services.items.length);
   });
 });

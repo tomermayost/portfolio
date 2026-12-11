@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Bilingual (HE/EN) dual-audience software engineering portfolio — Freelance/Micro-SaaS & Senior Backend/Systems",
+  "description": "Bilingual (HE/EN) freelance portfolio for small-business clients",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,8 +12,7 @@
     "validate": "tsx scripts/validate-content.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test",
-    "export:pdf": "tsx scripts/export-pdfs.ts"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
