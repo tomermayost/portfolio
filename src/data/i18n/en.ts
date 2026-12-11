@@ -88,7 +88,7 @@ export const en = {
     about: {
       heading: 'About me',
       paragraphs: [
-        'I am Tomer Mayost, with a B.Sc. in Computer Science, summa cum laude. I worked as a backend developer at JFrog, Bond and Waycare, on systems that served real customers around the clock.',
+        'I am Tomer Mayost, with a B.Sc. in Computer Science from Tel-Hai College, summa cum laude and on the President’s Honor List. I worked as a backend developer at JFrog, Bond and Waycare, on systems that served real customers around the clock.',
         'Today I am independent and build systems for businesses. Alongside that I develop PDF2MuseScore, a free app for musicians on the Microsoft Store.',
       ],
       photoAlt: 'Tomer Mayost',

@@ -18,6 +18,9 @@ const dir = getDir(locale);
 const t = getTranslations(locale);
 const altLocale = getAlternateLocale(locale);
 const altPath = switchLocalePath(currentPath, altLocale);
+const site = Astro.site ?? new URL('https://tomermayost.github.io');
+const canonicalUrl = new URL(Astro.url.pathname, site).href;
+const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
 ---
 
 <!doctype html>
@@ -30,6 +33,13 @@ const altPath = switchLocalePath(currentPath, altLocale);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === 'he' ? 'he_IL' : 'en_US'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="alternate" hreflang={altLocale} href={altPath} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
