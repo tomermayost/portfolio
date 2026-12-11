@@ -113,6 +113,7 @@ export const he = {
     decisionsHeading: 'החלטות הנדסיות ו-Trade-offs',
     outcomesHeading: 'תוצאות',
     galleryHeading: 'צילומי מסך',
+    demoData: 'נתוני דמו',
     stackHeading: 'טכנולוגיות וכלים',
     privateNote: 'הקוד של הפרויקט הזה פרטי. אפשר לעבור עליו יחד בשיחה.',
     prevProject: 'הפרויקט הקודם',

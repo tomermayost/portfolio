@@ -14,8 +14,9 @@ const audienceInfo = project.audiences.freelance;
 const pitch = audienceInfo?.pitch[locale] ?? project.summary[locale];
 const previewSrc = project.media[0]?.src ?? project.diagramSrc;
 const previewAlt = project.media[0]?.alt[locale] ?? project.diagramAlt[locale];
-const isFullBleedScreenshot =
-  previewSrc.endsWith('ui-dark.png') || previewSrc.endsWith('ui-light.png');
+// Real screenshots fill the frame; diagrams and logos are shown whole.
+const isFullBleedScreenshot = /\.(webp|png)$/.test(previewSrc) && !previewSrc.endsWith('og-image.png');
+const isDemoPreview = project.media[0]?.demo ?? false;
 const caseStudyHref = localizePath(locale, `projects/${project.slug}`);
 ---
 
@@ -28,7 +29,7 @@ const caseStudyHref = localizePath(locale, `projects/${project.slug}`);
   <a
     href={caseStudyHref}
     class:list={[
-      'block border-b border-slate-200 aspect-[16/9] overflow-hidden',
+      'relative block border-b border-slate-200 aspect-[16/9] overflow-hidden',
       isFullBleedScreenshot ? 'bg-slate-900' : 'bg-slate-50 p-3',
     ]}
   >
@@ -41,6 +42,11 @@ const caseStudyHref = localizePath(locale, `projects/${project.slug}`);
         isFullBleedScreenshot ? 'object-cover object-top' : 'object-contain',
       ]}
     />
+    {isDemoPreview && (
+      <span class="absolute top-2 start-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+        {t.project.demoData}
+      </span>
+    )}
   </a>
 
   <div class="p-5 sm:p-6 flex flex-col flex-1">

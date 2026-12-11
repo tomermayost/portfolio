@@ -31,6 +31,8 @@ export const ProjectMediaSchema = z.object({
   src: z.string().startsWith('/images/'),
   alt: LocalizedTextSchema,
   caption: LocalizedTextSchema,
+  /** Screenshot taken with made-up demo data; shown with a "demo data" label. */
+  demo: z.boolean().optional(),
 });
 export type ProjectMedia = z.infer<typeof ProjectMediaSchema>;
 
