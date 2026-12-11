@@ -19,3 +19,7 @@ export function isValidLocale(value: string): value is Locale {
 export function getAlternateLocale(locale: Locale): Locale {
   return locale === 'he' ? 'en' : 'he';
 }
+
+export function getTextDir(text: string): 'rtl' | 'ltr' {
+  return /[\u0590-\u05FF]/.test(text) ? 'rtl' : 'ltr';
+}

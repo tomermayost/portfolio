@@ -9,6 +9,17 @@ import {
   getUniqueTechTags,
 } from '@/lib/projects';
 import { siteContact, careerTimeline, educationList, skillGroups } from '@/data/site';
+import { he } from '@/data/i18n/he';
+import { en } from '@/data/i18n/en';
+
+function collectAllStrings(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(collectAllStrings);
+  if (value && typeof value === 'object') {
+    return Object.values(value).flatMap(collectAllStrings);
+  }
+  return [];
+}
 
 describe('projects catalog & helpers', () => {
   it('contains exactly the 7 approved projects and excludes unapproved ones', () => {
@@ -71,8 +82,14 @@ describe('projects catalog & helpers', () => {
     expect(getProjectBySlug('does-not-exist')).toBeUndefined();
 
     const tags = getUniqueTechTags();
-    expect(tags).toContain('Python');
-    expect(tags).toContain('Go');
+    expect(tags).toEqual([
+      'Python',
+      'Backend & SaaS',
+      'Open Source',
+      'Go & Infra',
+      'Systems & Game Dev',
+      'TypeScript & Web',
+    ]);
 
     const pythonProjects = filterProjectsByTag(getAllProjects(), 'python');
     expect(pythonProjects.map((p) => p.slug)).toEqual(['pdf2musescore', 'musicxml-instruments']);
@@ -97,5 +114,15 @@ describe('projects catalog & helpers', () => {
     expect(careerTimeline.length).toBeGreaterThanOrEqual(5);
     expect(educationList).toHaveLength(2);
     expect(skillGroups).toHaveLength(4);
+  });
+
+  it('contains zero raw Markdown backticks in any project or i18n text', () => {
+    const allStrings = [
+      ...collectAllStrings(getAllProjects()),
+      ...collectAllStrings(he),
+      ...collectAllStrings(en),
+    ];
+    const offending = allStrings.filter((str) => str.includes('`'));
+    expect(offending).toEqual([]);
   });
 });

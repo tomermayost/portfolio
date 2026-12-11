@@ -18,6 +18,7 @@ const { project, locale, currentPath } = Astro.props;
 const t = getTranslations(locale);
 const { prev, next } = getAdjacentProjects(project.slug);
 const metricItems = project.metrics.map((m) => ({ value: m.value, label: m.label[locale] }));
+const diagramHref = withBase(project.diagramSrc);
 ---
 
 <BaseLayout
@@ -116,15 +117,26 @@ const metricItems = project.metrics.map((m) => ({ value: m.value, label: m.label
     </div>
   </section>
 
-  <section class="mt-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs print-break-avoid">
-    <h2 class="text-xl font-extrabold text-slate-900 mb-4">{t.project.diagramHeading}</h2>
-    <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 p-2">
+  <section class="mt-10 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs print-break-avoid">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <h2 class="text-xl font-extrabold text-slate-900">{t.project.diagramHeading}</h2>
+      <a
+        href={diagramHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-semibold text-blue-600 hover:underline no-print"
+      >
+        {t.project.openDiagramFull} ↗
+      </a>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-2">
       <img
-        src={withBase(project.diagramSrc)}
+        src={diagramHref}
         alt={project.diagramAlt[locale]}
-        class="w-full h-auto block"
+        class="min-w-[640px] sm:min-w-0 w-full h-auto block"
       />
     </div>
+    <p class="text-xs text-slate-500 mt-2 sm:hidden no-print">{t.project.diagramScrollHint}</p>
   </section>
 
   <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
@@ -133,7 +145,9 @@ const metricItems = project.metrics.map((m) => ({ value: m.value, label: m.label
       <ul class="mt-4 space-y-3 text-sm sm:text-base text-slate-700">
         {project.decisions[locale].map((decision) => (
           <li class="flex items-start gap-2.5">
-            <span class="text-blue-600 font-bold mt-0.5" aria-hidden="true">→</span>
+            <span class="text-blue-600 font-bold mt-0.5" aria-hidden="true">
+              {locale === 'he' ? '←' : '→'}
+            </span>
             <span>{decision}</span>
           </li>
         ))}
@@ -156,7 +170,7 @@ const metricItems = project.metrics.map((m) => ({ value: m.value, label: m.label
       </h3>
       <div class="flex flex-wrap gap-2 mt-3">
         {project.stack.map((tech) => (
-          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono-tech">
+          <span dir="ltr" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono-tech">
             {tech}
           </span>
         ))}
@@ -167,7 +181,13 @@ const metricItems = project.metrics.map((m) => ({ value: m.value, label: m.label
   {project.media.length > 0 && (
     <section class="mt-10">
       <h2 class="text-2xl font-extrabold text-slate-900 mb-4">{t.project.galleryHeading}</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div
+        class:list={[
+          project.media.length === 1
+            ? 'max-w-2xl'
+            : 'grid grid-cols-1 md:grid-cols-2 gap-6 items-start',
+        ]}
+      >
         {project.media.map((item) => (
           <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs print-break-avoid">
             <img
@@ -211,7 +231,7 @@ const metricItems = project.metrics.map((m) => ({ value: m.value, label: m.label
 
   <ContactBlock
     locale={locale}
-    title={t.employers.contactTitle}
-    description={t.employers.contactDescription}
+    title={t.project.contactTitle}
+    description={t.project.contactDescription}
   />
 </BaseLayout>

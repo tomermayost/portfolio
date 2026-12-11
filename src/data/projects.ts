@@ -56,7 +56,7 @@ const rawProjects: Project[] = [
       ],
     },
     stack: ['Python 3.11+', 'homr OMR', 'RapidOCR', 'pypdfium2', 'musicxml-instruments', 'Cloudflare Workers', 'Pytest', 'GitHub Actions'],
-    filterTags: ['Python', 'Desktop & AI', 'Open Source'],
+    filterTags: ['Python', 'Backend & SaaS', 'Open Source'],
     metrics: [
       { value: 'v0.7.2', label: { he: 'Microsoft Store', en: 'Microsoft Store' } },
       { value: '136', label: { he: 'קומיטים', en: 'Commits' } },
@@ -78,6 +78,17 @@ const rawProjects: Project[] = [
         caption: {
           he: 'ממשק דסקטופ נקי (Dark Mode) — גרירת PDF ובחירת מצב המרה בלי שורת פקודה',
           en: 'Clean desktop UI (Dark Mode) — drag-and-drop PDF conversion with zero CLI friction',
+        },
+      },
+      {
+        src: '/images/projects/pdf2musescore/ui-light.png',
+        alt: {
+          he: 'ממשק אפליקציית PDF2MuseScore במצב בהיר',
+          en: 'PDF2MuseScore desktop application interface in light mode',
+        },
+        caption: {
+          he: 'ממשק דסקטופ במצב בהיר (Light Mode) עם תצוגה מקדימה ובחירת תפקידים',
+          en: 'Light Mode desktop interface with live score preview and conversion presets',
         },
       },
       {
@@ -144,8 +155,8 @@ const rawProjects: Project[] = [
       en: 'Fault-tolerant Go LLM proxy routing inference across local GPUs (Ollama) and cloud providers (OpenAI, Groq) via live telemetry',
     },
     summary: {
-      he: 'שכבת ניתוב ארגונית ב-Go 1.22+ עם דשבורד React/Vite, ניטור GPU חי (`nvidia-smi`), מעבר אוטומטי לענן ללא השבתה (Failover), התאוששות באמצע Streaming ואינטגרציית Prometheus.',
-      en: 'Enterprise-grade Go 1.22+ inference router paired with a React/Vite operations dashboard featuring live `nvidia-smi` GPU telemetry, zero-downtime cloud failover, mid-stream context recovery, and Prometheus metrics.',
+      he: 'שכבת ניתוב ארגונית ב-Go 1.22+ עם דשבורד React/Vite, ניטור GPU חי (nvidia-smi), מעבר אוטומטי לענן ללא השבתה (Failover), התאוששות באמצע Streaming ואינטגרציית Prometheus.',
+      en: 'Enterprise-grade Go 1.22+ inference router paired with a React/Vite operations dashboard featuring live nvidia-smi GPU telemetry, zero-downtime cloud failover, mid-stream context recovery, and Prometheus metrics.',
     },
     problem: {
       he: 'ארגונים המריצים מודלי AI משלמים ביוקר על API בענן גם כשיש להם GPU מקומי פנוי, אך חומרה מקומית קורסת או מתמלאת בעומס — מה שגורם לשגיאות אצל המשתמשים באמצע תשובה.',
@@ -165,7 +176,7 @@ const rawProjects: Project[] = [
       en: [
         'Chose Go for the proxy core to achieve minimal memory overhead, native concurrency, and low streaming latency, paired with React/Vite for rich real-time controls.',
         'Engineered mid-stream recovery: detects provider drops mid-generation and transparently stitches context onto a cloud fallback.',
-        'Implemented deep provider health checks (`/api/tags`, `/v1/models`) rather than shallow socket pings.',
+        'Implemented deep provider health checks (/api/tags, /v1/models) rather than shallow socket pings.',
         'Built live hot-config validation and an interactive API Playground directly into the operations UI.',
       ],
     },
@@ -182,7 +193,7 @@ const rawProjects: Project[] = [
       ],
     },
     stack: ['Go 1.22+', 'React', 'Vite', 'Ollama', 'OpenAI / Groq APIs', 'Prometheus', 'Docker', 'nvidia-smi'],
-    filterTags: ['Go', 'Backend & Cloud', 'AI & Infra'],
+    filterTags: ['Go & Infra', 'Backend & SaaS'],
     metrics: [
       { value: 'Go 1.22+', label: { he: 'מנוע פרוקסי', en: 'Proxy Core' } },
       { value: '22', label: { he: 'קובצי טסט', en: 'Test Files' } },
@@ -240,8 +251,8 @@ const rawProjects: Project[] = [
       en: 'Indie games frequently suffer from tightly coupled state, fragile math balance, and untestable regressions. The goal was to build a polished commercial-grade roguelite using production software engineering discipline.',
     },
     architecture: {
-      he: 'הפרדה מלאה בין לוגיקת הדומיין (Core/Simulation) לבין שכבת התצוגה (Godot 4.7.2 `GL Compatibility`, שיידרים וקטוריים ו-VFX פרוצדורלי), מערכת לוגינג מובנית, סימולטור Headless שמריץ מאות ריצות אוטומטיות למדידת איזון, ומערך בדיקות GdUnit4 עם כיסוי מעל 85%.',
-      en: 'Clean separation between pure simulation/domain logic and presentation (Godot 4.7.2 `GL Compatibility`, custom shaders, procedural SVG/VFX), structured logging autoload, headless Monte-Carlo balance runner executing hundreds of simulated runs, and a GdUnit4 test suite enforcing >=85% coverage.',
+      he: 'הפרדה מלאה בין לוגיקת הדומיין (Core/Simulation) לבין שכבת התצוגה (Godot 4.7.2 GL Compatibility, שיידרים וקטוריים ו-VFX פרוצדורלי), מערכת לוגינג מובנית, סימולטור Headless שמריץ מאות ריצות אוטומטיות למדידת איזון, ומערך בדיקות GdUnit4 עם כיסוי מעל 85%.',
+      en: 'Clean separation between pure simulation/domain logic and presentation (Godot 4.7.2 GL Compatibility, custom shaders, procedural SVG/VFX), structured logging autoload, headless Monte-Carlo balance runner executing hundreds of simulated runs, and a GdUnit4 test suite enforcing >=85% coverage.',
     },
     decisions: {
       he: [
@@ -270,7 +281,7 @@ const rawProjects: Project[] = [
       ],
     },
     stack: ['Godot 4.7.2', 'GDScript', 'GLSL Shaders', 'GdUnit4', 'Procedural SVG/VFX', 'Headless Simulation', 'PowerShell CI'],
-    filterTags: ['Godot & Systems', 'Testing & Sim'],
+    filterTags: ['Systems & Game Dev'],
     metrics: [
       { value: '169', label: { he: 'קומיטים', en: 'Commits' } },
       { value: '414', label: { he: 'קובצי קוד', en: 'Code Files' } },
@@ -328,18 +339,18 @@ const rawProjects: Project[] = [
       en: 'Agencies, freelancers, and IT teams routinely pass critical credentials over email or chat with no expiration, audit trail, or formal proof of receipt.',
     },
     architecture: {
-      he: 'Next.js 16 (App Router + Server Actions) ו-React 19 מעל Supabase (PostgreSQL + Auth + Migrations), אימות קלט קשיח ב-Zod, הפקת תעודות PDF ב-`@react-pdf/renderer`, מיילים טרנזקציונליים ב-Resend, ניהול מנויים ו-Webhooks ב-Lemon Squeezy, ו-CI/CD מבוסס Git-Flow.',
-      en: 'Next.js 16 (App Router + Server Actions) and React 19 over Supabase (PostgreSQL + Auth + migrations), Zod validation, `@react-pdf/renderer` certificates, Resend transactional emails, Lemon Squeezy subscription webhooks, and Git-Flow CI/CD.',
+      he: 'Next.js 16 (App Router + Server Actions) ו-React 19 מעל Supabase (PostgreSQL + Auth + Migrations), אימות קלט קשיח ב-Zod, הפקת תעודות PDF ב-React-PDF, מיילים טרנזקציונליים ב-Resend, ניהול מנויים ו-Webhooks ב-Lemon Squeezy, ו-CI/CD מבוסס Git-Flow.',
+      en: 'Next.js 16 (App Router + Server Actions) and React 19 over Supabase (PostgreSQL + Auth + migrations), Zod validation, @react-pdf/renderer certificates, Resend transactional emails, Lemon Squeezy subscription webhooks, and Git-Flow CI/CD.',
     },
     decisions: {
       he: [
-        'ניהול Webhooks נקי ומאומת ב-Lemon Squeezy (`subscription_created`, `updated`, `cancelled`) תוך שימוש חוזר ב-Admin Client אחד בלי שכפול קוד.',
+        'ניהול Webhooks נקי ומאומת ב-Lemon Squeezy (subscription_created, updated, cancelled) תוך שימוש חוזר ב-Admin Client אחד בלי שכפול קוד.',
         'תכנון מסלול Claim מאובטח עם מדיניות תפוגה ברורה, הגנת פרטיות והפקת תעודת PDF רשמית לתיעוד המסירה.',
         'השלמת מעטפת מוצר מלאה: עמודי תמחור, מדיניות פרטיות, Subprocessors, מצב כהה/בהיר וביקורת נגישות WCAG 2.2 AA.',
-        'ארגון כל בדיקות היחידה והאינטגרציה תחת חבילת `test` ייעודית עם Jest + React Testing Library.',
+        'ארגון כל בדיקות היחידה והאינטגרציה תחת חבילת test ייעודית עם Jest + React Testing Library.',
       ],
       en: [
-        'Implemented lean, verified Lemon Squeezy webhooks (`subscription_created`, `updated`, `cancelled`) reusing a single shared admin client.',
+        'Implemented lean, verified Lemon Squeezy webhooks (subscription_created, updated, cancelled) reusing a single shared admin client.',
         'Designed a strict claim-and-expiration flow generating formal PDF proof certificates for client handover audits.',
         'Completed full SaaS readiness: pricing tiers, legal & subprocessors pages, dark/light theme support, and WCAG 2.2 AA accessibility audit.',
         'Structured unit and integration tests in a dedicated test package using Jest and React Testing Library.',
@@ -356,7 +367,7 @@ const rawProjects: Project[] = [
       ],
     },
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase', 'Lemon Squeezy', 'React-PDF', 'Resend', 'Zod', 'Jest'],
-    filterTags: ['TypeScript & Next.js', 'SaaS & Auth', 'Backend & Cloud'],
+    filterTags: ['TypeScript & Web', 'Backend & SaaS'],
     metrics: [
       { value: '92', label: { he: 'קומיטים', en: 'Commits' } },
       { value: '31', label: { he: 'קובצי טסט', en: 'Test Files' } },
@@ -419,28 +430,28 @@ const rawProjects: Project[] = [
     },
     summary: {
       he: 'מערכת ווב עסקית בעברית (עם תשתית i18n להרחבה לשפות נוספות) לעובדי רצפת ייצור ומנהלים: דיווח תקלה מהיר מאייפון/אנדרואיד, הפרדת ארגונים, אימות מבוסס Allowlist, התראות מייל, ייצוא אקסל וממשק Industrial Sleek.',
-      en: 'Hebrew/RTL-first (extensible `next-intl`) manufacturing fault-tracking platform supporting floor workers and managers on iPhone and Android, with multi-tenant organization isolation, allowlist OAuth/OTP auth, email notifications, Excel export, and an Industrial Sleek UI.',
+      en: 'Hebrew/RTL-first (extensible next-intl) manufacturing fault-tracking platform supporting floor workers and managers on iPhone and Android, with multi-tenant organization isolation, allowlist OAuth/OTP auth, email notifications, Excel export, and an Industrial Sleek UI.',
     },
     problem: {
       he: 'במפעלי ייצור תקלות מכונה מדווחות בעל-פה או בקבוצות וואטסאפ ונעלמות בלי היסטוריה, בלי אחריות ברורה ובלי יכולת לזהות תקלות חוזרות.',
       en: 'Manufacturing plants often log machine faults verbally or in chat groups, losing resolution history, ownership tracking, and visibility into recurring failures.',
     },
     architecture: {
-      he: 'Next.js 16 + React 19 + `next-intl` עם שכבת גישה לנתונים מופרדת מעל PostgreSQL/Supabase (הפרדת `org_id` קשיחה), אימות סגור (Allowlist) דרך Google OAuth / OTP ללא הרשמה חופשית, Resend להתראות, ייצוא `xlsx`, וביקורות QA + Clean Code עם Jest ו-Playwright.',
-      en: 'Next.js 16 + React 19 + `next-intl` over a refactored data-access layer backed by PostgreSQL/Supabase with strict `org_id` tenant boundaries, closed allowlist auth (Google OAuth / OTP), Resend notifications, `xlsx` reporting, and Jest + Playwright test suites.',
+      he: 'Next.js 16 + React 19 + next-intl עם שכבת גישה לנתונים מופרדת מעל PostgreSQL/Supabase (הפרדת org_id קשיחה), אימות סגור (Allowlist) דרך Google OAuth / OTP ללא הרשמה חופשית, Resend להתראות, ייצוא xlsx, וביקורות QA + Clean Code עם Jest ו-Playwright.',
+      en: 'Next.js 16 + React 19 + next-intl over a refactored data-access layer backed by PostgreSQL/Supabase with strict org_id tenant boundaries, closed allowlist auth (Google OAuth / OTP), Resend notifications, xlsx reporting, and Jest + Playwright test suites.',
     },
     decisions: {
       he: [
         'הפרדת שכבת ה-Data Access מהתשתית (Supabase) כדי לאפשר מעבר חלק ל-PostgreSQL עצמאי ללא נעילת ספק ולמנוע דליפת נתונים בין ארגונים.',
         'אימות מבוסס Allowlist (ללא Self-Signup) והפרדת הרשאות קשיחה בין עובד רצפת ייצור (דיווח בלבד) למנהל (ניהול, פעולות פתרון וסגירה).',
-        'תכנון Mobile-First נקי לתמיכה חלקה באייפון ובאנדרואיד בסביבת מפעל, יחד עם מנוע תרגומים (`next-intl`) מוכן להרחבה.',
-        'שילוב שער איכות ב-Build (`npm run test:all && next build`) כך שגרסה לא נבנית עם בדיקות נכשלות.',
+        'תכנון Mobile-First נקי לתמיכה חלקה באייפון ובאנדרואיד בסביבת מפעל, יחד עם מנוע תרגומים (next-intl) מוכן להרחבה.',
+        'שילוב שער איכות ב-Build (npm run test:all && next build) כך שגרסה לא נבנית עם בדיקות נכשלות.',
       ],
       en: [
-        'Refactored data access behind clean repository boundaries to decouple from Supabase and enforce strict server-side `org_id` tenant isolation.',
+        'Refactored data access behind clean repository boundaries to decouple from Supabase and enforce strict server-side org_id tenant isolation.',
         'Enforced closed allowlist authentication (zero self-signup) with clear RBAC separation between floor Workers and Managers.',
-        'Engineered mobile-first Industrial Sleek UX for both iOS and Android alongside extensible `next-intl` localization.',
-        'Gated production builds on passing automated tests (`npm run test:all && next build`).',
+        'Engineered mobile-first Industrial Sleek UX for both iOS and Android alongside extensible next-intl localization.',
+        'Gated production builds on passing automated tests (npm run test:all && next build).',
       ],
     },
     outcomes: {
@@ -454,7 +465,7 @@ const rawProjects: Project[] = [
       ],
     },
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'next-intl (RTL)', 'Supabase', 'PostgreSQL', 'Resend', 'Zod', 'XLSX', 'Jest', 'Playwright'],
-    filterTags: ['TypeScript & Next.js', 'SaaS & Auth', 'RTL / Hebrew'],
+    filterTags: ['TypeScript & Web', 'Backend & SaaS'],
     metrics: [
       { value: '81', label: { he: 'קומיטים', en: 'Commits' } },
       { value: '23', label: { he: 'קובצי טסט', en: 'Test Files' } },
@@ -481,8 +492,8 @@ const rawProjects: Project[] = [
         tier: 'featured',
         order: 5,
         pitch: {
-          he: 'מערכת Multi-Tenant ב-Next.js 16 + `next-intl` עם Allowlist Auth, בידוד שכבת נתונים ובדיקות Jest + Playwright.',
-          en: 'Multi-tenant Next.js 16 + `next-intl` application with allowlist auth, decoupled data access, and Jest + Playwright suites.',
+          he: 'מערכת Multi-Tenant ב-Next.js 16 + next-intl עם Allowlist Auth, בידוד שכבת נתונים ובדיקות Jest + Playwright.',
+          en: 'Multi-tenant Next.js 16 + next-intl application with allowlist auth, decoupled data access, and Jest + Playwright suites.',
         },
       },
     },
@@ -512,8 +523,8 @@ const rawProjects: Project[] = [
       en: 'Comparison and affiliate sites are often slow, bloated, and prone to ad-network or FTC compliance violations. The goal was an ultra-fast edge platform enforcing compliance rules directly in code.',
     },
     architecture: {
-      he: 'Astro SSR רץ על Cloudflare Workers עם מסד נתונים Cloudflare D1 (מיגרציות SQL), ולידציית Zod 4, נתב ציות קשיח המפריד בין `Bucket 1` (מאושר ממומן) ל-`Bucket 2` (אורגני וניוזלטר בלבד), נכסי SVG קלי משקל ומערך בדיקות Vitest + 30 מפרטי Playwright E2E.',
-      en: 'Astro SSR deployed on Cloudflare Workers backed by Cloudflare D1 SQL migrations, Zod 4 validation, a deterministic compliance router separating `Bucket 1` (Paid-Approved) from `Bucket 2` (Organic/Newsletter), lightweight SVG lab visuals, and Vitest + 30 Playwright E2E specs.',
+      he: 'Astro SSR רץ על Cloudflare Workers עם מסד נתונים Cloudflare D1 (מיגרציות SQL), ולידציית Zod 4, נתב ציות קשיח המפריד בין Bucket 1 (מאושר ממומן) ל-Bucket 2 (אורגני וניוזלטר בלבד), נכסי SVG קלי משקל ומערך בדיקות Vitest + 30 מפרטי Playwright E2E.',
+      en: 'Astro SSR deployed on Cloudflare Workers backed by Cloudflare D1 SQL migrations, Zod 4 validation, a deterministic compliance router separating Bucket 1 (Paid-Approved) from Bucket 2 (Organic/Newsletter), lightweight SVG lab visuals, and Vitest + 30 Playwright E2E specs.',
     },
     decisions: {
       he: [
@@ -538,7 +549,7 @@ const rawProjects: Project[] = [
       ],
     },
     stack: ['Astro SSR', 'TypeScript', 'Cloudflare Workers', 'Cloudflare D1', 'Zod 4', 'Playwright (30 specs)', 'Vitest', 'SVG Visuals'],
-    filterTags: ['Astro & Edge', 'Testing & Sim', 'SaaS & Auth'],
+    filterTags: ['TypeScript & Web', 'Backend & SaaS'],
     metrics: [
       { value: '30 Specs', label: { he: 'בדיקות Playwright E2E', en: 'Playwright E2E Specs' } },
       { value: 'Edge SSR', label: { he: 'Cloudflare Workers + D1', en: 'Cloudflare Workers + D1' } },
@@ -552,25 +563,25 @@ const rawProjects: Project[] = [
     },
     media: [
       {
-        src: '/images/projects/stackscore-lab/lab-demo-poster.svg',
-        alt: {
-          he: 'תצוגת מעבדת הבדיקות של StackScore Lab',
-          en: 'StackScore Lab editorial testing lab visual poster',
-        },
-        caption: {
-          he: 'נכס ויזואלי וקטורי ממעבדת StackScore Lab — עיצוב חד ומהיר לטעינה',
-          en: 'Vector visual asset from StackScore Lab — sharp, lightweight, zero-bloat presentation',
-        },
-      },
-      {
         src: '/images/projects/stackscore-lab/gohighlevel-workflow-lab.svg',
         alt: {
           he: 'דיאגרמת השוואת זרימת עבודה ב-StackScore Lab',
           en: 'Workflow lab comparison visual from StackScore Lab',
         },
         caption: {
-          he: 'הצגת הוכחה ויזואלית מובנית (Screen-First SVG Lab) להשוואת כלי SaaS',
+          he: 'הצגת הוכחה ויזואלית מובנית (Screen-First SVG Lab) להשוואת כלי אוטומציה',
           en: 'Screen-First SVG lab visualization comparing SaaS workflow automation',
+        },
+      },
+      {
+        src: '/images/projects/stackscore-lab/semrush-keyword-gap-lab.svg',
+        alt: {
+          he: 'השוואת מעבדת SEO ומחקר מילות מפתח ב-StackScore Lab',
+          en: 'Keyword gap testing lab comparison visual from StackScore Lab',
+        },
+        caption: {
+          he: 'מטריצת בדיקות מעבדה וקטורית — השוואה שקופה ומהירה לטעינה',
+          en: 'Vector lab telemetry breakdown — transparent, lightweight product comparison',
         },
       },
     ],
@@ -611,27 +622,27 @@ const rawProjects: Project[] = [
       en: 'Clean-room MIT Python 3.11+ library with zero runtime dependencies for W3C MusicXML 4.0 instrument resolution and transpositions',
     },
     summary: {
-      he: 'חבילת Python 3.11+ מודולרית (PEP 561 `py.typed`) המספקת קטלוג דקלרטיבי אחיד של 99 כלי נגינה ב-8 משפחות, פענוח סמנטי רב-לשוני כולל צורות רבים וסקציות, מאומתת מול `MuseScore4.exe` עם ~98% כיסוי בדיקות.',
-      en: 'Modular, strictly typed (PEP 561 `py.typed`) Python 3.11+ package providing a single-source-of-truth catalog of 99 instruments across 8 families, multilingual & plural semantic parsing, and ~98% test coverage verified against `MuseScore4.exe`.',
+      he: 'חבילת Python 3.11+ מודולרית (PEP 561 py.typed) המספקת קטלוג דקלרטיבי אחיד של 99 כלי נגינה ב-8 משפחות, פענוח סמנטי רב-לשוני כולל צורות רבים וסקציות, מאומתת מול MuseScore4.exe עם ~98% כיסוי בדיקות.',
+      en: 'Modular, strictly typed (PEP 561 py.typed) Python 3.11+ package providing a single-source-of-truth catalog of 99 instruments across 8 families, multilingual & plural semantic parsing, and ~98% test coverage verified against MuseScore4.exe.',
     },
     problem: {
       he: 'כלי עיבוד תווים ו-OMR מתקשים למפות תוויות חופשיות מהפרטיטורה (כמו "Horns in F 1 & 2" או "Violins I") למזהי W3C MusicXML 4.0, טרנספוזיציות ותוכניות MIDI בצורה דטרמיניסטית בלי תלויות כבדות.',
       en: 'OMR and score-processing pipelines struggle to deterministically map free-form score labels (e.g., "Horns in F 1 & 2", "Violins I") into W3C MusicXML 4.0 sound IDs, transpositions, and GM1 MIDI metadata without heavyweight dependencies.',
     },
     architecture: {
-      he: 'קטלוג דקלרטיבי אחיד (Single Source of Truth) מבוסס ספרייה סטנדרטית של Python בלבד (`dataclasses`, `xml.etree.ElementTree`, `re`, `logging`), מפענח סמנטי דטרמיניסטי ללא יוריסטיקות שבירות, וצינור CI/CD עם בניית Wheel/SDist ואימות מול MuseScore 4.',
-      en: 'Pure Python standard-library declarative catalog (`dataclasses`, `xml.etree.ElementTree`, `re`, `logging`), deterministic semantic parser with zero fragile heuristics, and GitHub Actions CI/CD building wheels/sdists validated against MuseScore 4.',
+      he: 'קטלוג דקלרטיבי אחיד (Single Source of Truth) מבוסס ספרייה סטנדרטית של Python בלבד (dataclasses, xml.etree.ElementTree, re, logging), מפענח סמנטי דטרמיניסטי ללא יוריסטיקות שבירות, וצינור CI/CD עם בניית Wheel/SDist ואימות מול MuseScore 4.',
+      en: 'Pure Python standard-library declarative catalog (dataclasses, xml.etree.ElementTree, re, logging), deterministic semantic parser with zero fragile heuristics, and GitHub Actions CI/CD building wheels/sdists validated against MuseScore 4.',
     },
     decisions: {
       he: [
         'אפס תלויות ריצה (Zero Runtime Dependencies) ורישיון MIT נקי (Clean-Room) המבוסס אך ורק על תקן W3C MusicXML 4.0 ו-General MIDI 1.',
-        'תמיכה מובנית בכלים ללא סימני היתק (`keyless_notation=True` ל-Timpani) ובכלי סקציה ורבים.',
-        'אימות פלט ה-MusicXML בפועל מול `MuseScore4.exe` כחלק מסוויטת הבדיקות (134+ בדיקות, ~98% כיסוי).',
+        'תמיכה מובנית בכלים ללא סימני היתק (keyless_notation=True ל-Timpani) ובכלי סקציה ורבים.',
+        'אימות פלט ה-MusicXML בפועל מול MuseScore4.exe כחלק מסוויטת הבדיקות (134+ בדיקות, ~98% כיסוי).',
       ],
       en: [
-        'Zero runtime dependencies and clean-room MIT licensing derived strictly from W3C MusicXML 4.0 (`sounds.xml`) and General MIDI Level 1.',
-        'First-class modeling of plural/section instruments and `keyless_notation=True` for Timpani.',
-        'Validated emitted MusicXML directly against `MuseScore4.exe` alongside 134+ automated tests at ~98% coverage.',
+        'Zero runtime dependencies and clean-room MIT licensing derived strictly from W3C MusicXML 4.0 (sounds.xml) and General MIDI Level 1.',
+        'First-class modeling of plural/section instruments and keyless_notation=True for Timpani.',
+        'Validated emitted MusicXML directly against MuseScore4.exe alongside 134+ automated tests at ~98% coverage.',
       ],
     },
     outcomes: {
@@ -645,7 +656,7 @@ const rawProjects: Project[] = [
       ],
     },
     stack: ['Python 3.11+', 'W3C MusicXML 4.0', 'PEP 561 Typing', 'Pytest (~98%)', 'MuseScore 4 Verification', 'GitHub Actions'],
-    filterTags: ['Python', 'Open Source', 'Testing & Sim'],
+    filterTags: ['Python', 'Open Source'],
     metrics: [
       { value: '99', label: { he: 'כלי נגינה בקטלוג', en: 'Catalog Instruments' } },
       { value: '~98%', label: { he: 'כיסוי בדיקות', en: 'Test Coverage' } },

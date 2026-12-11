@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getAlternateLocale, getDir, getTranslations, isValidLocale } from '@/lib/i18n';
+import { getAlternateLocale, getDir, getTextDir, getTranslations, isValidLocale } from '@/lib/i18n';
 import { he } from '@/data/i18n/he';
 import { en } from '@/data/i18n/en';
 
@@ -24,6 +24,10 @@ describe('i18n helpers & parity', () => {
     expect(isValidLocale('he')).toBe(true);
     expect(isValidLocale('en')).toBe(true);
     expect(isValidLocale('fr')).toBe(false);
+    expect(getTextDir('6+')).toBe('ltr');
+    expect(getTextDir('>90%')).toBe('ltr');
+    expect(getTextDir('0-Downtime')).toBe('ltr');
+    expect(getTextDir('מצטיין נשיא')).toBe('rtl');
   });
 
   it('returns the right dictionary per locale', () => {

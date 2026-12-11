@@ -135,6 +135,11 @@ export const en = {
       'Source code for this project is hosted in a private GitHub repository. A live architecture and code walkthrough is available upon request during a call or technical interview.',
     prevProject: 'Previous Project',
     nextProject: 'Next Project',
+    openDiagramFull: 'Open full size',
+    diagramScrollHint: 'Scroll horizontally on mobile for full readability',
+    contactTitle: 'Interested in a similar system or a Senior Backend role?',
+    contactDescription:
+      'Happy to walk through architecture and code (including private repositories) or discuss scope and delivery for your next project.',
   },
   actions: {
     printPdf: 'Print / Save as PDF',

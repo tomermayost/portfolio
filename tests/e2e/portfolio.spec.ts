@@ -66,6 +66,10 @@ test.describe('Bilingual Dual-Audience Portfolio E2E', () => {
 
     await assertNoBrokenImages(page);
     await assertNoHorizontalOverflow(page);
+
+    const headerHeight = await page.locator('header').evaluate((el) => el.getBoundingClientRect().height);
+    expect(headerHeight, `Sticky header too tall: ${headerHeight}px`).toBeLessThanOrEqual(100);
+
     expect(errors).toEqual([]);
   });
 
@@ -111,6 +115,18 @@ test.describe('Bilingual Dual-Audience Portfolio E2E', () => {
 
       await assertNoBrokenImages(page);
       await assertNoHorizontalOverflow(page);
+
+      const badMetrics = await page.evaluate(() => {
+        const nodes = Array.from(document.querySelectorAll('[data-metric-value]'));
+        return nodes
+          .filter((el) => {
+            const txt = (el.textContent || '').trim();
+            const hasHebrew = /[\u0590-\u05FF]/.test(txt);
+            return !hasHebrew && el.getAttribute('dir') !== 'ltr';
+          })
+          .map((el) => el.textContent);
+      });
+      expect(badMetrics, `Non-Hebrew metric values missing dir="ltr" on ${route}`).toEqual([]);
       expect(errors).toEqual([]);
     }
   });
@@ -123,7 +139,7 @@ test.describe('Bilingual Dual-Audience Portfolio E2E', () => {
     await page.locator('[data-tag-filter="Python"]').click();
     await expect(visibleCards).toHaveCount(2);
 
-    await page.locator('[data-tag-filter="Go"]').click();
+    await page.locator('[data-tag-filter="Go & Infra"]').click();
     await expect(visibleCards).toHaveCount(1);
 
     await page.locator('[data-tag-filter="all"]').click();

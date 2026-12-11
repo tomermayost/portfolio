@@ -17,6 +17,8 @@ interface Props {
 const { locale, currentPath } = Astro.props;
 const t = getTranslations(locale);
 const employerProjects = getProjectsForAudience('employers');
+const flagshipProjects = employerProjects.filter((p) => p.audiences.employers.tier === 'flagship');
+const additionalProjects = employerProjects.filter((p) => p.audiences.employers.tier !== 'flagship');
 const filterTags = getUniqueTechTags(employerProjects);
 ---
 
@@ -29,7 +31,7 @@ const filterTags = getUniqueTechTags(employerProjects);
 >
   <section class="py-2 sm:py-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold">
+      <span dir="ltr" class="inline-flex items-center px-3 py-1 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold">
         {t.employers.badge}
       </span>
       <PrintButton locale={locale} />
@@ -66,6 +68,7 @@ const filterTags = getUniqueTechTags(employerProjects);
       {filterTags.map((tag) => (
         <button
           type="button"
+          dir="ltr"
           data-tag-filter={tag}
           aria-pressed="false"
           class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:border-blue-500 hover:text-blue-600 cursor-pointer transition-colors"
@@ -75,8 +78,14 @@ const filterTags = getUniqueTechTags(employerProjects);
       ))}
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6" data-project-grid>
-      {employerProjects.map((project) => (
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6" data-project-group>
+      {flagshipProjects.map((project) => (
+        <ProjectCard project={project} locale={locale} audience="employers" />
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6" data-project-group>
+      {additionalProjects.map((project) => (
         <ProjectCard project={project} locale={locale} audience="employers" />
       ))}
     </div>
@@ -107,7 +116,7 @@ const filterTags = getUniqueTechTags(employerProjects);
           </ul>
           <div class="flex flex-wrap gap-1.5 mt-4">
             {item.tech.map((tech) => (
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-mono-tech">
+              <span dir="ltr" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-mono-tech">
                 {tech}
               </span>
             ))}
@@ -141,7 +150,7 @@ const filterTags = getUniqueTechTags(employerProjects);
             <h3 class="text-sm font-extrabold text-slate-900">{group.title[locale]}</h3>
             <div class="flex flex-wrap gap-1.5 mt-3">
               {group.items.map((skill) => (
-                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono-tech">
+                <span dir="ltr" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono-tech">
                   {skill}
                 </span>
               ))}
@@ -161,6 +170,7 @@ const filterTags = getUniqueTechTags(employerProjects);
 
 <script>
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-project-group]'));
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
 
   buttons.forEach((button) => {
@@ -181,6 +191,11 @@ const filterTags = getUniqueTechTags(employerProjects);
         const tags = (card.dataset.filterTags || '').split('|');
         const visible = selected === 'all' || tags.includes(selected);
         card.classList.toggle('hidden', !visible);
+      });
+
+      groups.forEach((group) => {
+        const hasVisible = group.querySelector('[data-project-card]:not(.hidden)') !== null;
+        group.classList.toggle('hidden', !hasVisible);
       });
     });
   });
