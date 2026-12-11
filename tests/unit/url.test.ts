@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest';
+import {
+  localizePath,
+  normalizeBase,
+  stripBase,
+  switchAudiencePath,
+  switchLocalePath,
+  withBase,
+} from '@/lib/url';
+
+describe('url helpers', () => {
+  it('normalizes base paths consistently', () => {
+    expect(normalizeBase('/')).toBe('/');
+    expect(normalizeBase('')).toBe('/');
+    expect(normalizeBase('/portfolio')).toBe('/portfolio/');
+    expect(normalizeBase('portfolio/')).toBe('/portfolio/');
+    expect(normalizeBase('/portfolio/')).toBe('/portfolio/');
+  });
+
+  it('prefixes internal paths with base and preserves external URLs', () => {
+    expect(withBase('/he/freelance', '/')).toBe('/he/freelance');
+    expect(withBase('/he/freelance', '/portfolio/')).toBe('/portfolio/he/freelance');
+    expect(withBase('/', '/portfolio/')).toBe('/portfolio/');
+    expect(withBase('https://github.com/tomermayost', '/portfolio/')).toBe(
+      'https://github.com/tomermayost',
+    );
+    expect(withBase('mailto:tmayost@gmail.com', '/portfolio/')).toBe('mailto:tmayost@gmail.com');
+  });
+
+  it('strips base path accurately', () => {
+    expect(stripBase('/he/employers', '/')).toBe('/he/employers');
+    expect(stripBase('he/employers', '/')).toBe('/he/employers');
+    expect(stripBase('/portfolio', '/portfolio/')).toBe('/');
+    expect(stripBase('/portfolio/', '/portfolio/')).toBe('/');
+    expect(stripBase('/portfolio/en/projects/pdf2musescore', '/portfolio/')).toBe(
+      '/en/projects/pdf2musescore',
+    );
+    expect(stripBase('/other/path', '/portfolio/')).toBe('/other/path');
+  });
+
+  it('localizes paths and switches locales while preserving route', () => {
+    expect(localizePath('he', '', '/')).toBe('/he');
+    expect(localizePath('en', 'freelance', '/portfolio/')).toBe('/portfolio/en/freelance');
+    expect(switchLocalePath('/', 'en', '/')).toBe('/en');
+    expect(switchLocalePath('/he', 'en', '/')).toBe('/en');
+    expect(switchLocalePath('/he/freelance', 'en', '/')).toBe('/en/freelance');
+    expect(switchLocalePath('/portfolio/en/projects/core-surge', 'he', '/portfolio/')).toBe(
+      '/portfolio/he/projects/core-surge',
+    );
+    expect(switchLocalePath('/custom', 'he', '/')).toBe('/he/custom');
+  });
+
+  it('switches audience paths cleanly', () => {
+    expect(switchAudiencePath('he', 'employers', '/')).toBe('/he/employers');
+    expect(switchAudiencePath('en', 'freelance', '/portfolio/')).toBe('/portfolio/en/freelance');
+  });
+});

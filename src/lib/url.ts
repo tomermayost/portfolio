@@ -1,0 +1,59 @@
+import type { Audience, Locale } from '@/lib/schema';
+
+export function normalizeBase(rawBase?: string): string {
+  const value = (rawBase ?? import.meta.env?.BASE_URL ?? '/').trim();
+  if (!value || value === '/') {
+    return '/';
+  }
+  const withLeading = value.startsWith('/') ? value : `/${value}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+export function withBase(path: string, rawBase?: string): string {
+  if (/^(https?:|mailto:|tel:|#)/i.test(path)) {
+    return path;
+  }
+  const base = normalizeBase(rawBase);
+  const cleaned = path.replace(/^\/+/, '');
+  if (!cleaned) {
+    return base;
+  }
+  return `${base}${cleaned}`;
+}
+
+export function stripBase(pathname: string, rawBase?: string): string {
+  const base = normalizeBase(rawBase);
+  if (base === '/') {
+    return pathname.startsWith('/') ? pathname : `/${pathname}`;
+  }
+  const baseNoTrailing = base.slice(0, -1);
+  if (pathname === baseNoTrailing || pathname === base) {
+    return '/';
+  }
+  if (pathname.startsWith(base)) {
+    return `/${pathname.slice(base.length)}`;
+  }
+  return pathname.startsWith('/') ? pathname : `/${pathname}`;
+}
+
+export function localizePath(locale: Locale, subPath = '', rawBase?: string): string {
+  const cleanSub = subPath.replace(/^\/+/, '').replace(/\/+$/, '');
+  const route = cleanSub ? `/${locale}/${cleanSub}` : `/${locale}`;
+  return withBase(route, rawBase);
+}
+
+export function switchLocalePath(currentPathname: string, targetLocale: Locale, rawBase?: string): string {
+  const relative = stripBase(currentPathname, rawBase).replace(/\/+$/, '') || '/';
+  if (relative === '/' || relative === '/he' || relative === '/en') {
+    return localizePath(targetLocale, '', rawBase);
+  }
+  const match = relative.match(/^\/(he|en)(\/.*)$/);
+  if (match) {
+    return withBase(`/${targetLocale}${match[2]}`, rawBase);
+  }
+  return localizePath(targetLocale, relative.replace(/^\/+/, ''), rawBase);
+}
+
+export function switchAudiencePath(locale: Locale, audience: Audience, rawBase?: string): string {
+  return localizePath(locale, audience, rawBase);
+}
