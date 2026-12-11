@@ -100,7 +100,7 @@ export const en = {
   },
   project: {
     backHome: 'Back to home',
-    viewCaseStudy: 'Details',
+    viewCaseStudy: 'How it is built',
     publicBadge: 'Open Source / Public',
     privateBadge: 'Private project',
     flagshipBadge: 'Flagship',

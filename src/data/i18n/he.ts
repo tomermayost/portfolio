@@ -100,7 +100,7 @@ export const he = {
   },
   project: {
     backHome: 'חזרה לעמוד הראשי',
-    viewCaseStudy: 'לפרטים',
+    viewCaseStudy: 'איך זה בנוי',
     publicBadge: 'קוד פתוח / ציבורי',
     privateBadge: 'פרויקט פרטי',
     flagshipBadge: 'פרויקט דגל',

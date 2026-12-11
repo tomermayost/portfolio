@@ -4,6 +4,7 @@ import ProjectCard from '@/components/ProjectCard.astro';
 import ContactBlock from '@/components/ContactBlock.astro';
 import { getTranslations } from '@/lib/i18n';
 import { getLandingProjects } from '@/lib/projects';
+import { withBase } from '@/lib/url';
 import type { Locale } from '@/lib/schema';
 
 interface Props {
@@ -15,94 +16,114 @@ const { locale, currentPath } = Astro.props;
 const t = getTranslations(locale);
 const l = t.landing;
 const projects = getLandingProjects();
+const [first, second, ...rest] = projects;
+
+// Two real screens in the hero, so the first thing a visitor sees is work, not decoration.
+const heroShots = [
+  { src: '/images/projects/factory-incident-tracking/dashboard-desktop.webp', slug: 'factory-incident-tracking' },
+  { src: '/images/projects/handover-protocol/new-handover-form-desktop.webp', slug: 'handover-protocol' },
+];
+const heroAlt = (slug: string) =>
+  projects.find((p) => p.slug === slug)?.media[0]?.alt[locale] ?? '';
 ---
 
 <BaseLayout locale={locale} title={t.meta.siteTitle} description={t.meta.siteDescription} currentPath={currentPath}>
-  <section class="py-6 sm:py-12" data-testid="hero">
-    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl leading-tight">
-      {l.hero.headline}
-    </h1>
-    <p class="text-base sm:text-xl text-slate-600 mt-5 max-w-2xl leading-relaxed">{l.hero.subheadline}</p>
-    <div class="flex flex-wrap gap-3 mt-8">
-      <a
-        href="#contact"
-        data-testid="hero-cta"
-        class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors"
-      >
-        {l.hero.primaryCta}
-      </a>
-      <a
-        href="#work"
-        class="px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-800 font-semibold text-sm transition-colors"
-      >
-        {l.hero.secondaryCta}
-      </a>
+  <section class="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center pt-6 sm:pt-14 pb-16" data-testid="hero">
+    <div>
+      <h1 class="font-serif font-bold text-[2.6rem] sm:text-6xl leading-[1.08] tracking-tight text-ink">
+        {l.hero.headline}
+      </h1>
+      <p class="text-lg sm:text-xl text-ink-soft mt-6 max-w-xl leading-relaxed">{l.hero.subheadline}</p>
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-4 mt-9">
+        <a
+          href="#contact"
+          data-testid="hero-cta"
+          class="px-6 py-3.5 bg-ink hover:bg-signal text-paper font-semibold transition-colors"
+        >
+          {l.hero.primaryCta}
+        </a>
+        <a href="#work" class="font-semibold text-ink link-underline">{l.hero.secondaryCta}</a>
+      </div>
+    </div>
+    <div class="relative hidden sm:block h-[340px] lg:h-[400px]" aria-hidden="true">
+      <img
+        src={withBase(heroShots[0].src)}
+        alt={heroAlt(heroShots[0].slug)}
+        class="absolute top-0 end-0 w-[88%] border border-ink/15 shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-20px_rgba(27,26,23,0.35)]"
+      />
+      <img
+        src={withBase(heroShots[1].src)}
+        alt={heroAlt(heroShots[1].slug)}
+        class="absolute bottom-0 start-0 w-[62%] border border-ink/15 shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-20px_rgba(27,26,23,0.35)]"
+      />
     </div>
   </section>
 
-  <section id="services" class="mt-10 scroll-mt-20">
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.services.heading}</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 mt-6">
+  <section id="services" class="border-t border-rule pt-10 scroll-mt-20">
+    <p class="label">{l.services.heading}</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-14 gap-y-10 mt-6">
       {l.services.items.map((item) => (
         <div>
-          <h3 class="text-lg font-bold text-slate-900">{item.title}</h3>
-          <p class="text-slate-600 mt-1 leading-relaxed">{item.description}</p>
+          <h3 class="font-serif font-bold text-2xl text-ink">{item.title}</h3>
+          <p class="text-ink-soft mt-2 leading-relaxed max-w-md">{item.description}</p>
         </div>
       ))}
     </div>
   </section>
 
-  <section id="engineering" class="mt-16 max-w-3xl">
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.engineering.heading}</h2>
-    {l.engineering.paragraphs.map((p) => <p class="text-slate-700 mt-3 text-lg leading-relaxed">{p}</p>)}
-  </section>
-
-  <section id="work" class="mt-16 scroll-mt-20">
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.work.heading}</h2>
-    <p class="text-slate-600 mt-2">{l.work.subheading}</p>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-      {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
+  <section id="engineering" class="mt-20 bg-paper-deep px-6 py-12 sm:px-12 sm:py-16">
+    <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink max-w-2xl">{l.engineering.heading}</h2>
+    <div class="grid md:grid-cols-2 gap-8 mt-6">
+      {l.engineering.paragraphs.map((p) => <p class="text-lg text-ink-soft leading-relaxed">{p}</p>)}
     </div>
   </section>
 
-  <section id="testimonial" class="mt-16" data-testid="testimonial">
+  <section id="work" class="mt-24 scroll-mt-20">
+    <div class="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4">
+      <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink">{l.work.heading}</h2>
+      <p class="text-ink-soft max-w-md">{l.work.subheading}</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 mt-10">
+      <ProjectCard project={first} locale={locale} featured />
+      <ProjectCard project={second} locale={locale} featured />
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 mt-14">
+      {rest.map((project) => <ProjectCard project={project} locale={locale} />)}
+    </div>
+  </section>
+
+  <section id="testimonial" class="mt-28 max-w-4xl" data-testid="testimonial">
     <h2 class="sr-only">{l.testimonial.heading}</h2>
-    <figure class="max-w-3xl">
-      <blockquote dir="ltr" lang="en" class="text-xl sm:text-2xl font-medium text-slate-900 leading-relaxed text-start">
-        “{l.testimonial.quote}”
+    <figure>
+      <span class="font-serif text-signal text-7xl leading-none select-none" aria-hidden="true">“</span>
+      <blockquote dir="ltr" lang="en" class="font-serif text-2xl sm:text-4xl text-ink leading-snug text-start -mt-6">
+        {l.testimonial.quote}
       </blockquote>
-      {l.testimonial.translation && <p class="text-slate-600 mt-3">{l.testimonial.translation}</p>}
-      <figcaption class="mt-4 text-sm text-slate-600">
-        <span class="font-bold text-slate-900">{l.testimonial.author}</span> · {l.testimonial.context}
+      {l.testimonial.translation && <p class="text-ink-soft mt-4 text-lg">{l.testimonial.translation}</p>}
+      <figcaption class="mt-6 text-ink-soft">
+        <span class="font-semibold text-ink">{l.testimonial.author}</span>
+        <span class="label ms-2">{l.testimonial.context}</span>
       </figcaption>
     </figure>
   </section>
 
-  <section id="process" class="mt-16 scroll-mt-20">
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.process.heading}</h2>
-    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+  <section id="process" class="mt-28 scroll-mt-20">
+    <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink">{l.process.heading}</h2>
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-10">
       {l.process.steps.map((step, index) => (
-        <li>
-          <span class="text-sm font-bold text-blue-600">{index + 1}</span>
-          <h3 class="text-lg font-bold text-slate-900 mt-1">{step.title}</h3>
-          <p class="text-slate-600 mt-1 leading-relaxed">{step.description}</p>
+        <li class="border-t-2 border-ink pt-4">
+          <span class="label">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="font-semibold text-lg text-ink mt-1">{step.title}</h3>
+          <p class="text-ink-soft mt-2 leading-relaxed">{step.description}</p>
         </li>
       ))}
     </ol>
   </section>
 
-  <section id="about" class="mt-16 scroll-mt-20 flex flex-col sm:flex-row gap-8 items-start">
-    <div
-      class="w-32 h-32 shrink-0 rounded-full bg-slate-200 flex items-center justify-center text-3xl font-bold text-slate-500"
-      role="img"
-      aria-label={l.about.photoAlt}
-      data-photo-placeholder
-    >
-      {locale === 'he' ? 'ת״מ' : 'TM'}
-    </div>
+  <section id="about" class="mt-28 scroll-mt-20 grid md:grid-cols-[1fr_2fr] gap-8 border-t border-rule pt-10">
+    <h2 class="font-serif font-bold text-4xl text-ink">{l.about.heading}</h2>
     <div class="max-w-2xl">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{l.about.heading}</h2>
-      {l.about.paragraphs.map((p) => <p class="text-slate-700 mt-3 leading-relaxed">{p}</p>)}
+      {l.about.paragraphs.map((p) => <p class="text-lg text-ink-soft leading-relaxed mt-3 first:mt-0">{p}</p>)}
     </div>
   </section>
 
