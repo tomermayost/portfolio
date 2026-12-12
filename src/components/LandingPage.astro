@@ -4,7 +4,9 @@ import ProjectCard from '@/components/ProjectCard.astro';
 import ContactBlock from '@/components/ContactBlock.astro';
 import { getTranslations } from '@/lib/i18n';
 import { getLandingProjects } from '@/lib/projects';
-import { withBase } from '@/lib/url';
+import { canonicalPath, withBase } from '@/lib/url';
+import { buildLandingStructuredData } from '@/lib/structured-data';
+import { siteContact } from '@/data/site';
 import type { Locale } from '@/lib/schema';
 
 interface Props {
@@ -25,12 +27,27 @@ const heroShots = [
 ];
 const heroAlt = (slug: string) =>
   projects.find((p) => p.slug === slug)?.media[0]?.alt[locale] ?? '';
+
+const site = Astro.site ?? new URL('https://tomermayost.github.io');
+const absolute = (path: string) => new URL(withBase(path), site).href;
+const structuredData = buildLandingStructuredData({
+  locale,
+  pageUrl: absolute(canonicalPath(currentPath)),
+  homeUrl: absolute('/he/'),
+  imageUrl: absolute('/images/about/tomer.webp'),
+  description: t.meta.siteDescription,
+});
+const otherLocale = locale === 'he' ? 'en' : 'he';
 ---
 
 <BaseLayout locale={locale} title={t.meta.siteTitle} description={t.meta.siteDescription} currentPath={currentPath}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
   <section class="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center pt-6 sm:pt-14 pb-16" data-testid="hero">
     <div>
       <h1 class="font-serif font-bold text-[2.6rem] sm:text-6xl leading-[1.08] tracking-tight text-ink">
+        <span class="label block mb-5" data-testid="hero-name">
+          {siteContact.name[locale]} <span lang={otherLocale}>· {siteContact.name[otherLocale]}</span>
+        </span>
         {l.hero.headline}
       </h1>
       <p class="text-lg sm:text-xl text-ink-soft mt-6 max-w-xl leading-relaxed">{l.hero.subheadline}</p>

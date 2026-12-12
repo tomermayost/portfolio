@@ -2,9 +2,9 @@
 // Final wording is written in step 2 from Tomer's own answers.
 export const en = {
   meta: {
-    siteTitle: 'Tomer Mayost | Software for businesses',
+    siteTitle: 'Tomer Mayost (תומר מיוסט) | Software for businesses',
     siteDescription:
-      'Management systems, web apps with accounts and payments, automations and AI tools for businesses. Built to high-tech standards, directly with the developer.',
+      'Tomer Mayost (תומר מיוסט), freelance software developer. Management systems, web apps with accounts and payments, automations and AI tools for businesses. Built to high-tech standards, directly with the developer.',
   },
   nav: {
     work: 'Work',

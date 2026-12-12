@@ -2,8 +2,8 @@
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import { getDir, getAlternateLocale, getTranslations } from '@/lib/i18n';
-import { switchLocalePath, withBase } from '@/lib/url';
+import { getDir, getTranslations } from '@/lib/i18n';
+import { alternateCanonicalPath, canonicalPath, withBase } from '@/lib/url';
 import type { Locale } from '@/lib/schema';
 
 interface Props {
@@ -16,10 +16,11 @@ interface Props {
 const { locale, title, description, currentPath } = Astro.props;
 const dir = getDir(locale);
 const t = getTranslations(locale);
-const altLocale = getAlternateLocale(locale);
-const altPath = switchLocalePath(currentPath, altLocale);
 const site = Astro.site ?? new URL('https://tomermayost.github.io');
-const canonicalUrl = new URL(Astro.url.pathname, site).href;
+const absolute = (path: string) => new URL(withBase(path), site).href;
+const canonicalUrl = absolute(canonicalPath(currentPath));
+const heUrl = absolute(alternateCanonicalPath(currentPath, 'he'));
+const enUrl = absolute(alternateCanonicalPath(currentPath, 'en'));
 const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
 ---
 
@@ -41,7 +42,11 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <link rel="alternate" hreflang={altLocale} href={altPath} />
+    <link rel="alternate" hreflang="he" href={heUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={heUrl} />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
+    <slot name="head" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

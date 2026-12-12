@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteContact } from '@/data/site';
 import ContactBlock from '@/components/ContactBlock.astro';
 import { getTextDir, getTranslations } from '@/lib/i18n';
 import { getAdjacentProjects } from '@/lib/projects';
@@ -27,7 +28,7 @@ const isMobileShot = (src: string) => src.includes('-mobile');
 
 <BaseLayout
   locale={locale}
-  title={`${project.name} | ${t.meta.siteTitle}`}
+  title={`${project.name} | ${siteContact.name[locale]} · ${siteContact.name[locale === 'he' ? 'en' : 'he']}`}
   description={project.tagline[locale]}
   currentPath={currentPath}
 >

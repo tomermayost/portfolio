@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  alternateCanonicalPath,
+  canonicalPath,
   localizePath,
   normalizeBase,
   stripBase,
@@ -47,5 +49,28 @@ describe('url helpers', () => {
       '/portfolio/he/projects/core-surge',
     );
     expect(switchLocalePath('/custom', 'he', '/')).toBe('/he/custom');
+  });
+});
+
+describe('canonical paths', () => {
+  it('points the root page at the Hebrew landing page', () => {
+    expect(canonicalPath('/portfolio/', '/portfolio/')).toBe('/he/');
+    expect(canonicalPath('/portfolio', '/portfolio/')).toBe('/he/');
+    expect(canonicalPath('/', '/')).toBe('/he/');
+  });
+
+  it('adds a trailing slash and strips the base', () => {
+    expect(canonicalPath('/portfolio/he', '/portfolio/')).toBe('/he/');
+    expect(canonicalPath('/portfolio/en/projects/pdf2musescore/', '/portfolio/')).toBe(
+      '/en/projects/pdf2musescore/',
+    );
+  });
+
+  it('maps a page to its other-language twin', () => {
+    expect(alternateCanonicalPath('/portfolio/', 'en', '/portfolio/')).toBe('/en/');
+    expect(alternateCanonicalPath('/portfolio/he/projects/core-surge/', 'en', '/portfolio/')).toBe(
+      '/en/projects/core-surge/',
+    );
+    expect(alternateCanonicalPath('/portfolio/en/', 'he', '/portfolio/')).toBe('/he/');
   });
 });

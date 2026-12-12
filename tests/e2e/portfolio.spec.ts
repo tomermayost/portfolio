@@ -152,3 +152,23 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
     }
   });
 });
+
+test.describe('search engine basics', () => {
+  test('landing page names Tomer in both languages and is indexable', async ({ page }) => {
+    await page.goto('/he/');
+    await expect(page).toHaveTitle(/תומר מיוסט.*Tomer Mayost/);
+    await expect(page.locator('h1')).toContainText('תומר מיוסט');
+    await expect(page.locator('h1')).toContainText('Tomer Mayost');
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', /\/en\/$/);
+    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(jsonLd).toContain('https://www.linkedin.com/in/tomer-mayost/');
+    expect(jsonLd).toContain('https://github.com/tomermayost');
+  });
+
+  test('sitemap lists both landing pages', async ({ request }) => {
+    const body = await (await request.get('/sitemap.xml')).text();
+    expect(body).toContain('/he/</loc>');
+    expect(body).toContain('/en/</loc>');
+  });
+});
