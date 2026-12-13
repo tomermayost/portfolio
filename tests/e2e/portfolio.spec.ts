@@ -173,6 +173,7 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
         }
         if (slug === 'musicxml-instruments') {
           expect(hrefs).toContain('https://github.com/tomermayost/musicxml-instruments');
+          expect(hrefs).toContain('https://pypi.org/project/musicxml-instruments/');
         }
       }
     }

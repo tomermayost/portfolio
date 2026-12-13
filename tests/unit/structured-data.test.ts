@@ -88,6 +88,7 @@ describe('project structured data', () => {
     const node = data['@graph'][0] as Record<string, unknown>;
     expect(node['@type']).toBe('CreativeWork');
     expect(node.codeRepository).toBe('https://github.com/tomermayost/musicxml-instruments');
+    expect(node.mainEntityOfPage).toBe('https://pypi.org/project/musicxml-instruments/');
     expect(node).not.toHaveProperty('installUrl');
   });
 
