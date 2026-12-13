@@ -57,12 +57,12 @@ export function switchLocalePath(currentPathname: string, targetLocale: Locale, 
 /**
  * Base-free path that search engines should treat as the page's canonical URL.
  * Always ends with a slash (GitHub Pages serves directories that way), and the
- * root page, which renders the Hebrew landing page, points at /he/.
+ * root page, which renders the English landing page, points at /en/.
  */
 export function canonicalPath(currentPathname: string, rawBase?: string): string {
   const relative = stripBase(currentPathname, rawBase).replace(/\/+$/, '');
   if (!relative) {
-    return '/he/';
+    return '/en/';
   }
   return `${relative}/`;
 }

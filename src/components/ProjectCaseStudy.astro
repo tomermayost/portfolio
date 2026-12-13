@@ -4,7 +4,8 @@ import { siteContact } from '@/data/site';
 import ContactBlock from '@/components/ContactBlock.astro';
 import { getTextDir, getTranslations } from '@/lib/i18n';
 import { getAdjacentProjects } from '@/lib/projects';
-import { localizePath, withBase } from '@/lib/url';
+import { canonicalPath, localizePath, withBase } from '@/lib/url';
+import { buildProjectStructuredData } from '@/lib/structured-data';
 import type { Locale, Project } from '@/lib/schema';
 
 interface Props {
@@ -24,6 +25,14 @@ const links = [
   project.links.repoUrl && { href: project.links.repoUrl, label: t.project.githubCta },
 ].filter(Boolean) as { href: string; label: string }[];
 const isMobileShot = (src: string) => src.includes('-mobile');
+const site = Astro.site ?? new URL('https://tomermayost.github.io');
+const absolute = (path: string) => new URL(withBase(path), site).href;
+const structuredData = buildProjectStructuredData({
+  project,
+  locale,
+  pageUrl: absolute(canonicalPath(currentPath)),
+  homeUrl: absolute('/'),
+});
 ---
 
 <BaseLayout
@@ -32,6 +41,7 @@ const isMobileShot = (src: string) => src.includes('-mobile');
   description={project.tagline[locale]}
   currentPath={currentPath}
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
   <nav aria-label="Breadcrumb" class="mb-10 no-print">
     <a href={`${localizePath(locale)}#work`} class="text-sm text-ink-soft hover:text-ink link-underline">
       {t.project.backHome}

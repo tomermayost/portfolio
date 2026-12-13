@@ -4,7 +4,7 @@ import { withBase } from '@/lib/url';
 
 // Every indexable page, with its Hebrew/English twin listed as an hreflang alternate.
 // The root page and the old freelance/employers redirects are left out on purpose:
-// the root's canonical is /he/, and the redirects are noindex.
+// the root's canonical is /en/, and the redirects are noindex.
 export const GET: APIRoute = ({ site }) => {
   const origin = site ?? new URL('https://tomermayost.github.io');
   const absolute = (path: string) => new URL(withBase(path), origin).href;
@@ -16,7 +16,7 @@ export const GET: APIRoute = ({ site }) => {
     const alternates = [
       `    <xhtml:link rel="alternate" hreflang="he" href="${he}"/>`,
       `    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${he}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`,
     ].join('\n');
     return [he, en].map((loc) => `  <url>\n    <loc>${loc}</loc>\n${alternates}\n  </url>`);
   });

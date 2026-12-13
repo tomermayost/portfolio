@@ -122,6 +122,7 @@ export const SiteContactSchema = z.object({
   email: z.email(),
   linkedinUrl: z.url(),
   githubUrl: z.url(),
+  stackoverflowUrl: z.url(),
   githubHandle: z.string().min(1),
   location: LocalizedTextSchema,
 });

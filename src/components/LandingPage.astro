@@ -33,7 +33,7 @@ const absolute = (path: string) => new URL(withBase(path), site).href;
 const structuredData = buildLandingStructuredData({
   locale,
   pageUrl: absolute(canonicalPath(currentPath)),
-  homeUrl: absolute('/he/'),
+  homeUrl: absolute('/'),
   imageUrl: absolute('/images/about/tomer.webp'),
   description: t.meta.siteDescription,
 });

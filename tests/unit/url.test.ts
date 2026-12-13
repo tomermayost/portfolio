@@ -53,10 +53,10 @@ describe('url helpers', () => {
 });
 
 describe('canonical paths', () => {
-  it('points the root page at the Hebrew landing page', () => {
-    expect(canonicalPath('/portfolio/', '/portfolio/')).toBe('/he/');
-    expect(canonicalPath('/portfolio', '/portfolio/')).toBe('/he/');
-    expect(canonicalPath('/', '/')).toBe('/he/');
+  it('points the root page at the English landing page', () => {
+    expect(canonicalPath('/portfolio/', '/portfolio/')).toBe('/en/');
+    expect(canonicalPath('/portfolio', '/portfolio/')).toBe('/en/');
+    expect(canonicalPath('/', '/')).toBe('/en/');
   });
 
   it('adds a trailing slash and strips the base', () => {
@@ -67,6 +67,7 @@ describe('canonical paths', () => {
   });
 
   it('maps a page to its other-language twin', () => {
+    expect(alternateCanonicalPath('/portfolio/', 'he', '/portfolio/')).toBe('/he/');
     expect(alternateCanonicalPath('/portfolio/', 'en', '/portfolio/')).toBe('/en/');
     expect(alternateCanonicalPath('/portfolio/he/projects/core-surge/', 'en', '/portfolio/')).toBe(
       '/en/projects/core-surge/',
