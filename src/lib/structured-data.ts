@@ -82,7 +82,7 @@ export function buildProjectStructuredData(input: ProjectStructuredDataInput) {
   const { project, locale, pageUrl, homeUrl } = input;
   const otherLocale: Locale = locale === 'he' ? 'en' : 'he';
   const personId = `${homeUrl}#person`;
-  const isApp = Boolean(project.links.storeUrl || project.links.liveUrl);
+  const isApp = Boolean(project.links.storeUrl);
 
   const entityNode: Record<string, unknown> = {
     '@type': isApp ? 'SoftwareApplication' : 'CreativeWork',

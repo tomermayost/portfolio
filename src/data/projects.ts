@@ -730,6 +730,7 @@ const rawProjects: Project[] = [
     media: [],
     links: {
       repoUrl: 'https://github.com/tomermayost/musicxml-instruments',
+      liveUrl: 'https://pypi.org/project/musicxml-instruments/',
     },
     audiences: {
       freelance: {
