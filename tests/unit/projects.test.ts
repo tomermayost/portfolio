@@ -125,6 +125,7 @@ describe('projects catalog & helpers', () => {
     expect(siteContact.email).toBe('tmayost@gmail.com');
     expect(siteContact.linkedinUrl).toContain('linkedin.com/in/tomer-mayost');
     expect(siteContact.githubUrl).toBe('https://github.com/tomermayost');
+    expect(siteContact.stackoverflowUrl).toBe('https://stackoverflow.com/users/tomer-mayost');
     expect(careerTimeline.length).toBeGreaterThanOrEqual(5);
     expect(educationList).toHaveLength(2);
     expect(skillGroups).toHaveLength(4);

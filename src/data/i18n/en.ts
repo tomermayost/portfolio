@@ -127,6 +127,7 @@ export const en = {
     emailMe: 'Email me',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    stackoverflow: 'Stack Overflow',
   },
   footer: {
     rights: 'Tomer Mayost',

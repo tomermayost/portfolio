@@ -1,6 +1,6 @@
 # Tomer Mayost — Freelance Portfolio
 
-Bilingual (**Hebrew RTL default** + **English LTR**) portfolio for small-business clients, built with **Astro 5**, **TypeScript**, and **Tailwind CSS v4**.
+Bilingual (**English LTR default** + **Hebrew RTL**) portfolio for small-business clients, built with **Astro 5**, **TypeScript**, and **Tailwind CSS v4**.
 
 - **Landing page** (`/he`, `/en`): services, work, testimonial, process, about, contact.
 - **7 project pages** (`/he/projects/[slug]`, `/en/projects/[slug]`).

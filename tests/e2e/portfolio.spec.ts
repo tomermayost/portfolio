@@ -50,7 +50,7 @@ async function assertNoHorizontalOverflow(page: Page): Promise<void> {
 }
 
 test.describe('Client-facing bilingual portfolio E2E', () => {
-  test('root loads the Hebrew RTL landing page with every section and zero errors', async ({ page }) => {
+  test('root loads the English LTR landing page by default with every section and zero errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error') errors.push(msg.text());
@@ -59,8 +59,8 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
 
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'he');
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.getByTestId('hero-cta')).toBeVisible();
     for (const id of ['services', 'engineering', 'work', 'testimonial', 'process', 'about', 'contact']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
@@ -73,6 +73,28 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
     const headerHeight = await page.locator('header').evaluate((el) => el.getBoundingClientRect().height);
     expect(headerHeight, `Sticky header too tall: ${headerHeight}px`).toBeLessThanOrEqual(100);
 
+    expect(errors).toEqual([]);
+  });
+
+  test('Hebrew landing page (/he) loads RTL with every section and zero errors', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    const response = await page.goto('/he');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'he');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.getByTestId('hero-cta')).toBeVisible();
+    for (const id of ['services', 'engineering', 'work', 'testimonial', 'process', 'about', 'contact']) {
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await expect(page.locator('[data-project-card]')).toHaveCount(PROJECT_SLUGS.length);
+
+    await assertNoBrokenImages(page);
+    await assertNoHorizontalOverflow(page);
     expect(errors).toEqual([]);
   });
 
@@ -96,7 +118,11 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
   });
 
   test('language switcher preserves route on the landing page and case studies', async ({ page }) => {
-    await page.goto('/he');
+    await page.goto('/');
+    await page.getByTestId('lang-switch').click();
+    await expect(page).toHaveURL(/\/he\/?$/);
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+
     await page.getByTestId('lang-switch').click();
     await expect(page).toHaveURL(/\/en\/?$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
@@ -154,21 +180,43 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
 });
 
 test.describe('search engine basics', () => {
-  test('landing page names Tomer in both languages and is indexable', async ({ page }) => {
+  test('root page exposes English canonical, x-default, og:site_name, and full entity sameAs', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/en\/$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', /\/en\/$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="he"]')).toHaveAttribute('href', /\/he\/$/);
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', /Tomer Mayost.*תומר מיוסט/);
+    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(jsonLd).toContain('https://www.linkedin.com/in/tomer-mayost/');
+    expect(jsonLd).toContain('https://github.com/tomermayost');
+    expect(jsonLd).toContain('https://stackoverflow.com/users/tomer-mayost');
+  });
+
+  test('Hebrew landing page names Tomer in both languages and is indexable', async ({ page }) => {
     await page.goto('/he/');
     await expect(page).toHaveTitle(/תומר מיוסט.*Tomer Mayost/);
     await expect(page.locator('h1')).toContainText('תומר מיוסט');
     await expect(page.locator('h1')).toContainText('Tomer Mayost');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/he\/$/);
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', /\/en\/$/);
     const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
     expect(jsonLd).toContain('https://www.linkedin.com/in/tomer-mayost/');
     expect(jsonLd).toContain('https://github.com/tomermayost');
+    expect(jsonLd).toContain('https://stackoverflow.com/users/tomer-mayost');
   });
 
-  test('sitemap lists both landing pages', async ({ request }) => {
+  test('project case study exposes structured data linking author and store listing', async ({ page }) => {
+    await page.goto('/he/projects/pdf2musescore');
+    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(jsonLd).toContain('https://apps.microsoft.com/detail/9N6NCBWM3BHT');
+    expect(jsonLd).toContain('תומר מיוסט');
+  });
+
+  test('sitemap lists both landing pages with English x-default', async ({ request }) => {
     const body = await (await request.get('/sitemap.xml')).text();
     expect(body).toContain('/he/</loc>');
     expect(body).toContain('/en/</loc>');
+    expect(body).toContain('hreflang="x-default" href="https://tomermayost.github.io/en/"');
   });
 });

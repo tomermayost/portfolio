@@ -17,6 +17,7 @@ export const siteContact: SiteContact = SiteContactSchema.parse({
   email: 'tmayost@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/tomer-mayost/',
   githubUrl: 'https://github.com/tomermayost',
+  stackoverflowUrl: 'https://stackoverflow.com/users/tomer-mayost',
   githubHandle: 'tomermayost',
   location: {
     he: 'ישראל (עבודה מרחוק ובינלאומית)',
