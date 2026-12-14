@@ -136,13 +136,56 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
           if (/^\D*([1-9]\d*)\D*$/.test(el.textContent ?? '')) counter.observe(el);
         });
 
-        // The process pipeline runs once when it comes into view.
+        // The process pipeline fills with scroll: each stage's bar follows its own position on screen
+        // (stages in one row split that row's scroll distance in reading order). Stages complete strictly
+        // one after another, at most one per 0.6s, and never go back, so a fast scroll, an anchor jump,
+        // a restored scroll position or a section already in view on load still plays from empty.
         document.querySelectorAll<HTMLElement>('[data-pipeline]').forEach((pipe) => {
+          const steps = [...pipe.querySelectorAll<HTMLElement>('.pipe-step')];
+          if (!steps.length) return;
           pipe.dataset.armed = '';
-          const io = new IntersectionObserver(([e]) => {
-            if (e.isIntersecting) { pipe.dataset.run = ''; io.disconnect(); }
-          }, { threshold: 0.45 });
-          io.observe(pipe);
+          const shown = steps.map(() => 0);
+          const target = steps.map(() => 0);
+          let last = 0;
+          let raf = 0;
+          const measure = () => {
+            const vh = innerHeight;
+            const tops = steps.map((s) => Math.round(s.getBoundingClientRect().top));
+            steps.forEach((_, i) => {
+              const row = tops.filter((t) => t === tops[i]).length;
+              const col = tops.slice(0, i).filter((t) => t === tops[i]).length;
+              const k = ((vh * 0.88 - tops[i]) / (vh * 0.3)) * row - col;
+              target[i] = Math.max(target[i], Math.min(1, k));
+            });
+          };
+          const paint = () => {
+            steps.forEach((s, i) => {
+              s.style.setProperty('--f', Math.max(0, shown[i]).toFixed(3));
+              if (shown[i] >= 1) s.dataset.done = '';
+            });
+          };
+          const behind = () => shown.some((v, i) => v < target[i]);
+          const frame = (t: number) => {
+            let budget = (last ? t - last : 16) / 600;
+            last = t;
+            for (let i = 0; i < steps.length && budget > 0; i++) {
+              if (i > 0 && shown[i - 1] < 1) break;
+              const step = Math.min(budget, target[i] - shown[i]);
+              if (step > 0) { shown[i] += step; budget -= step; }
+            }
+            paint();
+            raf = behind() ? requestAnimationFrame(frame) : 0;
+            if (!raf) last = 0;
+          };
+          const onScroll = () => {
+            measure();
+            if (!raf && behind()) raf = requestAnimationFrame(frame);
+          };
+          paint();
+          new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+            else removeEventListener('scroll', onScroll);
+          }).observe(pipe);
         });
       }
 

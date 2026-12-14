@@ -258,3 +258,41 @@ test.describe('search engine basics', () => {
     expect(body).toContain('hreflang="x-default" href="https://tomermayost.github.io/en/"');
   });
 });
+
+test.describe('motion', () => {
+  for (const locale of ['he', 'en'] as const) {
+    test(`process pipeline starts empty and fills step by step (${locale})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(`/${locale}/`);
+      const pipe = page.locator('[data-pipeline]');
+      await expect(pipe).toHaveAttribute('data-armed', '');
+      // Bring the pipeline's top just inside the bottom of the screen.
+      await page.evaluate(() => {
+        const el = document.querySelector('[data-pipeline]')!;
+        scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight * 0.8);
+      });
+      await page.waitForTimeout(400);
+      const atEntry = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.pipe-step')].map((s) => ({
+          f: Number(s.style.getPropertyValue('--f') || 0),
+          done: s.hasAttribute('data-done'),
+        })),
+      );
+      expect(atEntry[0].f).toBeLessThan(0.5);
+      expect(atEntry[2].done).toBe(false);
+      expect(atEntry[3].done).toBe(false);
+      // Once its last stage is well inside the screen, every stage completes.
+      await page.evaluate(() => {
+        const el = document.querySelector('[data-pipeline]')!;
+        scrollTo(0, el.getBoundingClientRect().bottom + scrollY - innerHeight * 0.3);
+      });
+      await expect(page.locator('.pipe-step[data-done]')).toHaveCount(4, { timeout: 6000 });
+    });
+  }
+
+  test('reduced motion shows the pipeline complete', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/he/');
+    await expect(page.locator('[data-pipeline]')).not.toHaveAttribute('data-armed', '');
+  });
+});

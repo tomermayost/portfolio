@@ -583,29 +583,29 @@ body::before {
 /* Metric count-up keeps a fixed width while digits change. */
 [data-metric-value] { font-variant-numeric: tabular-nums; }
 
-/* Process as a release pipeline: each stage's bar fills in turn, then its node turns green. */
+/* Process as a release pipeline. The bars fill with scroll progress (set by script as --f);
+   each stage's node at the end of its bar turns green when the fill reaches it. Without the script everything is complete. */
 .pipe-step { position: relative; padding-top: 30px; }
 .pipe-step::before,
 .pipe-step::after {
   content: '';
   position: absolute;
   top: 8px;
-  inset-inline: 0;
+  inset-inline: 0 26px;
   height: 2px;
   border-radius: 2px;
 }
 .pipe-step::before { background: var(--color-line-3); }
 .pipe-step::after {
-  background: linear-gradient(90deg, var(--color-accent), #b6f7c7);
+  background: linear-gradient(90deg, #b6f7c7, var(--color-accent));
+  transform: scaleX(var(--f, 1));
   transform-origin: left;
-  transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition-delay: calc(var(--i) * 520ms);
 }
-[dir='rtl'] .pipe-step::after { transform-origin: right; background: linear-gradient(270deg, var(--color-accent), #b6f7c7); }
+[dir='rtl'] .pipe-step::after { transform-origin: right; background: linear-gradient(270deg, #b6f7c7, var(--color-accent)); }
 .pipe-node {
   position: absolute;
   top: 0;
-  inset-inline-start: 0;
+  inset-inline-end: 0;
   z-index: 1;
   display: grid;
   place-items: center;
@@ -619,16 +619,28 @@ body::before {
   line-height: 1;
   box-shadow: 0 0 0 4px var(--color-bg), 0 0 18px rgba(124, 242, 154, 0.45);
   transition: background-color 250ms, color 250ms, box-shadow 250ms;
-  transition-delay: calc(var(--i) * 520ms);
 }
-.pipe-label { transition: color 250ms; transition-delay: calc(var(--i) * 520ms); }
-[data-pipeline][data-armed]:not([data-run]) .pipe-step::after { transform: scaleX(0); }
-[data-pipeline][data-armed]:not([data-run]) .pipe-node {
+.pipe-label, .pipe-step h3 { transition: color 300ms; }
+.pipe-node::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  border: 2px solid var(--color-accent);
+  opacity: 0;
+}
+[data-pipeline][data-armed] .pipe-step[data-done] .pipe-node::after { animation: pipe-pulse 650ms ease-out 1; }
+@keyframes pipe-pulse {
+  0% { opacity: 0.9; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+[data-pipeline][data-armed] .pipe-step:not([data-done]) .pipe-node {
   background: var(--color-surface);
   color: transparent;
   box-shadow: 0 0 0 4px var(--color-bg), inset 0 0 0 2px var(--color-line-3);
 }
-[data-pipeline][data-armed]:not([data-run]) .pipe-label { color: var(--color-faint); }
+[data-pipeline][data-armed] .pipe-step:not([data-done]) .pipe-label { color: var(--color-faint); }
+[data-pipeline][data-armed] .pipe-step:not([data-done]) h3 { color: var(--color-fg-2); }
 
 /* Contact finale. */
 .finale {
@@ -713,7 +725,7 @@ body::before {
   .browser-shot { transition: none; }
   .group:hover .browser-shot { transform: none !important; }
   [data-rv] { opacity: 1 !important; transform: none !important; }
-  .finale-glow, .finale-cta::after { animation: none; }
+  .finale-glow, .finale-cta::after, .pipe-node::after { animation: none !important; }
   .link-underline::after { display: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   *, *::before, *::after {
