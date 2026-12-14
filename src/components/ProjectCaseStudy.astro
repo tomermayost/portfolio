@@ -24,6 +24,11 @@ const links = [
   project.links.liveUrl && { href: project.links.liveUrl, label: t.project.liveCta },
   project.links.repoUrl && { href: project.links.repoUrl, label: t.project.githubCta },
 ].filter(Boolean) as { href: string; label: string }[];
+// Kicker parts, skipping any that repeat words already shown (e.g. an open-source library with an open-source badge).
+const norm = (text: string) => text.toLowerCase().replace(/[-‐]/g, ' ');
+const badge = project.visibility === 'public' ? t.project.publicBadge : t.project.privateBadge;
+const kickerParts = [project.category[locale], project.status[locale]];
+if (!kickerParts.some((part) => norm(part).includes(norm(badge)))) kickerParts.push(badge);
 const isMobileShot = (src: string) => src.includes('-mobile');
 const site = Astro.site ?? new URL('https://tomermayost.github.io');
 const absolute = (path: string) => new URL(withBase(path), site).href;
@@ -51,8 +56,7 @@ const structuredData = buildProjectStructuredData({
 
   <header class="max-w-4xl">
     <p class="kicker">
-      {project.category[locale]} · {project.status[locale]} ·{' '}
-      {project.visibility === 'public' ? t.project.publicBadge : t.project.privateBadge}
+      {kickerParts.join(' · ')}
     </p>
     <h1 class="font-bold text-[clamp(38px,5.4vw,68px)] leading-[1.06] text-fg tracking-tight mt-4">{project.name}</h1>
     <p class="text-xl sm:text-2xl text-muted mt-5 leading-relaxed">{project.tagline[locale]}</p>
@@ -86,7 +90,7 @@ const structuredData = buildProjectStructuredData({
     <aside class="lg:sticky lg:top-24 self-start">
       <dl class="grid grid-cols-2 lg:grid-cols-1 gap-px bg-line-2 border border-line-2 rounded-[14px] overflow-hidden">
         {project.metrics.map((m) => (
-          <div class="bg-surface p-4 sm:p-5">
+          <div class="bg-surface p-4 sm:p-5 last:odd:col-span-2 lg:last:odd:col-span-1">
             <dt class="label">{m.label[locale]}</dt>
             <dd class="font-mono font-medium text-2xl text-accent mt-1">
               <span dir={getTextDir(m.value)} data-metric-value class="inline-block">{m.value}</span>
@@ -96,13 +100,15 @@ const structuredData = buildProjectStructuredData({
       </dl>
       <div class="bg-surface border border-line-2 rounded-[14px] mt-4 p-4 sm:p-5">
         <p class="label">{t.project.stackHeading}</p>
-        <p dir="ltr" class="font-mono text-sm text-fg-2 mt-2 leading-relaxed text-start">
-          {project.stack.join(' · ')}
-        </p>
+        <ul class="flex flex-wrap gap-1.5 mt-3">
+          {project.stack.map((tech) => (
+            <li dir="ltr" class="font-mono text-[13px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
+          ))}
+        </ul>
       </div>
     </aside>
 
-    <article class="max-w-2xl">
+    <article class="min-w-0">
       <section>
         <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.problemHeading}</h2>
         <p class="text-lg text-fg-2 mt-3 leading-relaxed">{project.problem[locale]}</p>
@@ -140,7 +146,7 @@ const structuredData = buildProjectStructuredData({
         {t.project.openDiagramFull} ↗
       </a>
     </div>
-    <div class="overflow-x-auto bg-[#f4f6f8] border border-line-2 rounded-[14px] p-3 sm:p-5 mt-6">
+    <div dir="ltr" class="overflow-x-auto bg-[#f4f6f8] border border-line-2 rounded-[14px] p-3 sm:p-5 mt-6">
       <img src={diagramHref} alt={project.diagramAlt[locale]} class="min-w-[640px] sm:min-w-0 w-full h-auto block" />
     </div>
     <p class="label mt-2 sm:hidden no-print">{t.project.diagramScrollHint}</p>
