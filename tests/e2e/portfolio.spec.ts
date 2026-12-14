@@ -326,3 +326,38 @@ test.describe('engineering x-ray', () => {
     });
   }
 });
+
+test.describe('navigation without redirects', () => {
+  for (const [from, to] of [
+    ['/en/', 'he'],
+    ['/he/', 'en'],
+    ['/en/projects/core-surge/', 'he'],
+    ['/he/projects/core-surge/', 'en'],
+  ] as const) {
+    test(`language switch on ${from} links straight to the ${to} page`, async ({ page }) => {
+      await page.goto(from);
+      const link = page.locator(`header a[href*="/${to}/"]`).first();
+      const href = (await link.getAttribute('href'))!;
+      expect(href.endsWith('/')).toBe(true);
+      // The link itself answers 200 with an HTML page, no redirect on the way.
+      const response = await page.request.get(href, { maxRedirects: 0 });
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toContain('text/html');
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`/${to}/${from.split('/').slice(2).join('/')}$`));
+      await expect(page.locator('html')).toHaveAttribute('lang', to);
+    });
+  }
+
+  test('every internal page link ends with a slash', async ({ page }) => {
+    for (const route of ['/he/', '/en/', '/he/projects/pdf2musescore/']) {
+      await page.goto(route);
+      const hrefs = await page.$$eval('a[href^="/"]', (as) => as.map((a) => a.getAttribute('href')!));
+      for (const href of hrefs) {
+        const path = href.split('#')[0];
+        if (!path || /\.\w+$/.test(path)) continue;
+        expect(path, `${href} on ${route}`).toMatch(/\/$/);
+      }
+    }
+  });
+});
