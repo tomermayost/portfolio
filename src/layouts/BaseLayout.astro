@@ -55,19 +55,19 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-paper text-ink flex flex-col min-h-screen text-[17px]">
+  <body class="text-fg flex flex-col min-h-screen text-[17px]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded-lg no-print"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:bg-accent focus:text-on-accent focus:px-4 focus:py-2 focus:rounded-lg no-print"
     >
       {t.nav.skipToContent}
     </a>
     <Header locale={locale} currentPath={currentPath} />
-    <main id="main-content" class="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+    <main id="main-content" class="flex-1 w-full">
       <slot />
     </main>
     <Footer locale={locale} />

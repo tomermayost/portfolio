@@ -24,6 +24,11 @@ const links = [
   project.links.liveUrl && { href: project.links.liveUrl, label: t.project.liveCta },
   project.links.repoUrl && { href: project.links.repoUrl, label: t.project.githubCta },
 ].filter(Boolean) as { href: string; label: string }[];
+// Kicker parts, skipping any that repeat words already shown (e.g. an open-source library with an open-source badge).
+const norm = (text: string) => text.toLowerCase().replace(/[-‐]/g, ' ');
+const badge = project.visibility === 'public' ? t.project.publicBadge : t.project.privateBadge;
+const kickerParts = [project.category[locale], project.status[locale]];
+if (!kickerParts.some((part) => norm(part).includes(norm(badge)))) kickerParts.push(badge);
 const isMobileShot = (src: string) => src.includes('-mobile');
 const site = Astro.site ?? new URL('https://tomermayost.github.io');
 const absolute = (path: string) => new URL(withBase(path), site).href;
@@ -42,29 +47,29 @@ const structuredData = buildProjectStructuredData({
   currentPath={currentPath}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
+  <div class="wrap pt-10 sm:pt-14 pb-20">
   <nav aria-label="Breadcrumb" class="mb-10 no-print">
-    <a href={`${localizePath(locale)}#work`} class="text-sm text-ink-soft hover:text-ink link-underline">
-      {t.project.backHome}
+    <a href={`${localizePath(locale)}#work`} class="inline-flex items-center min-h-11 font-mono text-sm text-muted hover:text-accent transition-colors">
+      <span class="me-2 rtl:-scale-x-100 inline-block" aria-hidden="true">←</span>{t.project.backHome}
     </a>
   </nav>
 
   <header class="max-w-4xl">
-    <p class="label">
-      {project.category[locale]} · {project.status[locale]} ·{' '}
-      {project.visibility === 'public' ? t.project.publicBadge : t.project.privateBadge}
+    <p class="kicker">
+      {kickerParts.join(' · ')}
     </p>
-    <h1 class="font-serif font-bold text-4xl sm:text-6xl text-ink tracking-tight mt-3">{project.name}</h1>
-    <p class="text-xl sm:text-2xl text-ink-soft mt-4 leading-relaxed">{project.tagline[locale]}</p>
+    <h1 class="font-bold text-[clamp(38px,5.4vw,68px)] leading-[1.06] text-fg tracking-tight mt-4">{project.name}</h1>
+    <p class="text-xl sm:text-2xl text-muted mt-5 leading-relaxed">{project.tagline[locale]}</p>
     {links.length > 0 && (
-      <div class="flex flex-wrap gap-x-6 gap-y-2 mt-6">
-        {links.map((link) => (
-          <a href={link.href} target="_blank" rel="noopener noreferrer" class="font-semibold text-ink link-underline">
-            {link.label} ↗
+      <div class="flex flex-wrap gap-3 mt-8">
+        {links.map((link, i) => (
+          <a href={link.href} target="_blank" rel="noopener noreferrer" class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline']}>
+            <bdi>{link.label}</bdi><span aria-hidden="true">↗</span>
           </a>
         ))}
       </div>
     )}
-    {project.visibility === 'private' && <p class="text-ink-soft mt-5">{t.project.privateNote}</p>}
+    {project.visibility === 'private' && <p class="text-muted mt-6">{t.project.privateNote}</p>}
   </header>
 
   {lead && (
@@ -72,60 +77,62 @@ const structuredData = buildProjectStructuredData({
       <img
         src={withBase(lead.src)}
         alt={lead.alt[locale]}
-        class="w-full h-auto block border border-rule"
+        class="w-full h-auto block rounded-[14px] border border-line-2"
       />
       <figcaption class="label mt-3">
         {lead.caption[locale]}
-        {lead.demo && <span class="ms-2 text-signal">· {t.project.demoData}</span>}
+        {lead.demo && <span class="ms-2 text-accent">· {t.project.demoData}</span>}
       </figcaption>
     </figure>
   )}
 
   <div class="grid lg:grid-cols-[1fr_2.2fr] gap-12 lg:gap-16 mt-16">
     <aside class="lg:sticky lg:top-24 self-start">
-      <dl class="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-5 border-t-2 border-ink pt-5">
+      <dl class="grid grid-cols-2 lg:grid-cols-1 gap-px bg-line-2 border border-line-2 rounded-[14px] overflow-hidden elev-shadow">
         {project.metrics.map((m) => (
-          <div>
+          <div class="bg-surface p-4 sm:p-5 last:odd:col-span-2 lg:last:odd:col-span-1">
             <dt class="label">{m.label[locale]}</dt>
-            <dd class="font-serif font-bold text-2xl text-ink mt-0.5">
+            <dd class="font-mono font-medium text-2xl text-accent mt-1">
               <span dir={getTextDir(m.value)} data-metric-value class="inline-block">{m.value}</span>
             </dd>
           </div>
         ))}
       </dl>
-      <div class="border-t border-rule mt-6 pt-5">
+      <div class="elev-1 rounded-[14px] mt-4 p-4 sm:p-5">
         <p class="label">{t.project.stackHeading}</p>
-        <p dir="ltr" class="font-mono text-sm text-ink-soft mt-2 leading-relaxed text-start">
-          {project.stack.join(' · ')}
-        </p>
+        <ul class="flex flex-wrap gap-1.5 mt-3">
+          {project.stack.map((tech) => (
+            <li dir="ltr" class="font-mono text-[13px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
+          ))}
+        </ul>
       </div>
     </aside>
 
-    <article class="max-w-2xl">
+    <article class="min-w-0">
       <section>
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink">{t.project.problemHeading}</h2>
-        <p class="text-lg text-ink-soft mt-3 leading-relaxed">{project.problem[locale]}</p>
+        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.problemHeading}</h2>
+        <p class="text-lg text-fg-2 mt-3 leading-relaxed">{project.problem[locale]}</p>
       </section>
 
       <section class="mt-12">
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink">{t.project.architectureHeading}</h2>
-        <p class="text-lg text-ink-soft mt-3 leading-relaxed">{project.architecture[locale]}</p>
+        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.architectureHeading}</h2>
+        <p class="text-lg text-fg-2 mt-3 leading-relaxed">{project.architecture[locale]}</p>
       </section>
 
       <section class="mt-12">
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink">{t.project.decisionsHeading}</h2>
+        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.decisionsHeading}</h2>
         <ul class="mt-4 space-y-4">
           {project.decisions[locale].map((decision) => (
-            <li class="text-ink-soft leading-relaxed border-s-2 border-rule ps-4">{decision}</li>
+            <li class="text-fg-2 leading-relaxed border-s-2 border-line-3 ps-4">{decision}</li>
           ))}
         </ul>
       </section>
 
       <section class="mt-12">
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink">{t.project.outcomesHeading}</h2>
+        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.outcomesHeading}</h2>
         <ul class="mt-4 space-y-4">
           {project.outcomes[locale].map((outcome) => (
-            <li class="text-ink-soft leading-relaxed border-s-2 border-signal ps-4">{outcome}</li>
+            <li class="text-fg-2 leading-relaxed border-s-2 border-accent ps-4">{outcome}</li>
           ))}
         </ul>
       </section>
@@ -133,13 +140,13 @@ const structuredData = buildProjectStructuredData({
   </div>
 
   <section class="mt-20 print-break-avoid">
-    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
-      <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink">{t.project.diagramHeading}</h2>
-      <a href={diagramHref} target="_blank" rel="noopener noreferrer" class="text-sm text-ink-soft link-underline no-print">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line-2 pb-3">
+      <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.diagramHeading}</h2>
+      <a href={diagramHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 font-mono text-sm text-muted hover:text-accent link-underline no-print">
         {t.project.openDiagramFull} ↗
       </a>
     </div>
-    <div class="overflow-x-auto bg-white border border-rule p-3 mt-6">
+    <div dir="ltr" class="overflow-x-auto bg-[#f4f6f8] border border-line-2 rounded-[14px] p-3 sm:p-5 mt-6">
       <img src={diagramHref} alt={project.diagramAlt[locale]} class="min-w-[640px] sm:min-w-0 w-full h-auto block" />
     </div>
     <p class="label mt-2 sm:hidden no-print">{t.project.diagramScrollHint}</p>
@@ -147,7 +154,7 @@ const structuredData = buildProjectStructuredData({
 
   {gallery.length > 0 && (
     <section class="mt-20">
-      <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink border-b border-rule pb-3">
+      <h2 class="font-bold text-2xl sm:text-3xl text-fg border-b border-line-2 pb-3">
         {t.project.galleryHeading}
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 mt-8 items-start">
@@ -158,13 +165,13 @@ const structuredData = buildProjectStructuredData({
               alt={item.alt[locale]}
               loading="lazy"
               class:list={[
-                'h-auto block border border-rule',
+                'h-auto block rounded-[12px] border border-line-2',
                 isMobileShot(item.src) ? 'w-full max-w-[280px] mx-auto' : 'w-full',
               ]}
             />
             <figcaption class="label mt-3">
               {item.caption[locale]}
-              {item.demo && <span class="ms-2 text-signal">· {t.project.demoData}</span>}
+              {item.demo && <span class="ms-2 text-accent">· {t.project.demoData}</span>}
             </figcaption>
           </figure>
         ))}
@@ -174,23 +181,23 @@ const structuredData = buildProjectStructuredData({
 
   <nav
     aria-label="Project navigation"
-    class="mt-20 pt-6 border-t border-rule flex flex-wrap items-start justify-between gap-6 no-print"
+    class="mt-20 pt-6 border-t border-line-2 grid sm:grid-cols-2 gap-4 no-print"
   >
     {prev ? (
-      <a href={localizePath(locale, `projects/${prev.slug}`)} class="group">
+      <a href={localizePath(locale, `projects/${prev.slug}`)} class="group block elev-1 card-lift rounded-[14px] p-5">
         <span class="label block">{t.project.prevProject}</span>
-        <span class="font-serif font-bold text-xl text-ink group-hover:text-signal transition-colors">{prev.name}</span>
+        <span class="font-bold text-xl text-fg group-hover:text-accent transition-colors">{prev.name}</span>
       </a>
-    ) : (
-      <span />
-    )}
+    ) : null}
     {next && (
-      <a href={localizePath(locale, `projects/${next.slug}`)} class="group text-end">
+      <a href={localizePath(locale, `projects/${next.slug}`)} class="group block elev-1 card-lift rounded-[14px] p-5 text-end sm:col-start-2">
         <span class="label block">{t.project.nextProject}</span>
-        <span class="font-serif font-bold text-xl text-ink group-hover:text-signal transition-colors">{next.name}</span>
+        <span class="font-bold text-xl text-fg group-hover:text-accent transition-colors">{next.name}</span>
       </a>
     )}
   </nav>
+
+  </div>
 
   <ContactBlock
     locale={locale}

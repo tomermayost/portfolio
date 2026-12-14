@@ -14,24 +14,26 @@ const t = getTranslations(locale);
 const homeHref = localizePath(locale);
 const switchLangHref = switchLocalePath(currentPath, getAlternateLocale(locale));
 const sections = [
+  { id: 'services', label: t.nav.services },
   { id: 'work', label: t.nav.work },
   { id: 'process', label: t.nav.process },
   { id: 'about', label: t.nav.about },
 ];
 ---
 
-<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-sm border-b border-rule no-print">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-    <a href={homeHref} class="font-serif font-bold text-xl text-ink shrink-0">
-      {siteContact.name[locale]}
+<header class="sticky top-0 z-40 bg-[rgba(10,12,15,0.85)] backdrop-blur-md border-b border-line no-print">
+  <div class="wrap h-16 flex items-center justify-between gap-3">
+    <a href={homeHref} class="flex items-center gap-2.5 min-h-11 shrink-0 text-fg font-semibold">
+      <span class="font-mono text-accent font-medium" dir="ltr" aria-hidden="true">&gt;_</span>
+      <span>{siteContact.name[locale]}</span>
     </a>
 
-    <nav aria-label="Primary" class="flex items-center gap-5 sm:gap-7 text-[15px]">
+    <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2 text-[15px]">
       {sections.map((section) => (
         <a
           href={`${homeHref}#${section.id}`}
           data-testid={`nav-${section.id}`}
-          class="hidden md:inline text-ink-soft hover:text-ink transition-colors"
+          class="hidden lg:inline-flex items-center whitespace-nowrap min-h-11 px-3 text-muted hover:text-fg transition-colors"
         >
           {section.label}
         </a>
@@ -40,14 +42,14 @@ const sections = [
         href={switchLangHref}
         data-testid="lang-switch"
         aria-label={t.nav.switchLangAria}
-        class="text-ink-soft hover:text-ink transition-colors"
+        class="inline-flex items-center whitespace-nowrap min-h-11 px-2 sm:px-3 text-muted hover:text-fg transition-colors"
       >
         {t.nav.switchLangLabel}
       </a>
       <a
         href={`${homeHref}#contact`}
         data-testid="nav-contact"
-        class="font-semibold text-signal hover:text-signal-dark transition-colors"
+        class="btn btn-primary whitespace-nowrap !py-2 !px-4 text-[14px] sm:text-[15px] ms-1"
       >
         {t.nav.contact}
       </a>

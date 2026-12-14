@@ -7,34 +7,54 @@ interface Props {
   locale: Locale;
   title: string;
   description: string;
+  label?: string;
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, label } = Astro.props;
 const t = getTranslations(locale);
 ---
 
-<section class="bg-ink text-paper px-6 py-12 sm:px-12 sm:py-16 mt-20 print-break-avoid">
-  <h2 class="font-serif font-bold text-3xl sm:text-5xl leading-tight max-w-2xl">{title}</h2>
-  <p class="text-paper/75 mt-4 text-lg max-w-xl leading-relaxed">{description}</p>
-  <div class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-10">
+<section
+  class="relative overflow-hidden border-t border-line py-20 sm:py-28 print-break-avoid bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(124,242,154,0.10),transparent_70%)]"
+>
+  <div class="wrap text-center flex flex-col items-center">
+    {label && <p class="kicker mb-4">// {label}</p>}
+    <h2 class="font-bold text-fg text-[clamp(32px,4.6vw,56px)] leading-[1.1] tracking-tight max-w-3xl">{title}</h2>
+    <p class="text-muted mt-5 text-lg max-w-xl leading-relaxed">{description}</p>
     <a
       href={`mailto:${siteContact.email}`}
       data-testid="contact-email"
-      class="inline-flex items-center px-6 py-3.5 bg-signal hover:bg-signal-dark text-paper font-semibold transition-colors"
+      class="btn btn-primary mt-10 text-[17px] !px-7"
     >
       {t.actions.emailMe}
     </a>
-    <a href={`mailto:${siteContact.email}`} dir="ltr" class="font-mono text-sm text-paper/80 hover:text-paper link-underline">
+    <a
+      href={`mailto:${siteContact.email}`}
+      dir="ltr"
+      class="inline-flex items-center min-h-11 mt-3 font-mono text-sm text-muted hover:text-fg link-underline"
+    >
       {siteContact.email}
     </a>
-    <a
-      href={siteContact.linkedinUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-testid="contact-linkedin"
-      class="text-sm text-paper/80 hover:text-paper link-underline"
-    >
-      {t.actions.linkedin}
-    </a>
+    <div class="flex flex-wrap justify-center items-center gap-x-6 mt-2 text-[15px]">
+      <a
+        href={siteContact.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="contact-linkedin"
+        dir="ltr"
+        class="inline-flex items-center min-h-11 text-fg-2 hover:text-accent link-underline"
+      >
+        {t.actions.linkedin} ↗
+      </a>
+      <a
+        href={siteContact.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        dir="ltr"
+        class="inline-flex items-center min-h-11 text-fg-2 hover:text-accent link-underline"
+      >
+        {t.actions.github} ↗
+      </a>
+    </div>
   </div>
 </section>

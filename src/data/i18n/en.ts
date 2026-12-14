@@ -7,6 +7,7 @@ export const en = {
       'Tomer Mayost (תומר מיוסט), freelance software developer. Management systems, web apps with accounts and payments, automations and AI tools for businesses. Built to high-tech standards, directly with the developer.',
   },
   nav: {
+    services: 'What I build',
     work: 'Work',
     process: 'How we work',
     about: 'About',
@@ -18,10 +19,30 @@ export const en = {
   landing: {
     hero: {
       headline: 'Software for your business, built to high-tech standards.',
+      headlineAccent: 'high-tech standards.',
       subheadline:
         'I spent years as a developer at companies like JFrog and Waycare. Now I build management systems, web apps with accounts and payments, automations and AI tools for businesses. You work directly with me, from the spec until the system is live.',
       primaryCta: 'Book a first call',
       secondaryCta: 'See the work',
+      terminal: {
+        title: 'release / your-business-system',
+        command: '$ deploy --env production',
+        checks: ['Automated tests passed', 'Security check', 'Backups configured', 'Error monitoring active', 'Clean, documented code'],
+        live: 'System is live',
+      },
+    },
+    experience: {
+      label: 'High-tech experience',
+      companies: ['JFrog', 'Waycare', 'Bond', 'Mellanox'],
+    },
+    sectionLabels: {
+      services: 'services',
+      engineering: 'engineering',
+      work: 'projects',
+      testimonial: 'testimonial',
+      process: 'process',
+      about: 'about',
+      contact: 'contact',
     },
     services: {
       heading: 'What I build',
@@ -35,8 +56,16 @@ export const en = {
           description: 'Sign-up, permissions, subscriptions and billing, ready for real customers.',
         },
         {
-          title: 'Automations and integrations',
-          description: 'Data moves on its own between the tools you already use, so nobody types it in twice.',
+          title: 'Connecting systems and automation',
+          description: 'The tools you already use start talking to each other: data flows on its own, and nobody types it twice.',
+        },
+        {
+          title: 'Data migrations',
+          description: 'Moving from an old system to a new one, even when the data is messy: mapping, cleaning, and checking that every record landed in the right place.',
+        },
+        {
+          title: 'Upgrading and fixing existing systems',
+          description: 'A system that half works, is slow, or that nobody dares to touch anymore? I get into the code, fix it, improve it and add what’s missing.',
         },
         {
           title: 'AI tools',
@@ -50,13 +79,30 @@ export const en = {
         'Almost any system looks good in a demo. The difference shows six months later: when something breaks on a Friday night, when you need a new feature, when you have ten times the users.',
         'I build the part you do not see to the same standard I built systems at high-tech companies: automated tests, security, backups, error monitoring, and clean, documented code that is easy to maintain and extend.',
       ],
+      toolboxLabel: 'My toolbox',
+      toolbox: [
+        { group: 'Backend', items: ['Kotlin', 'Java', 'Python', 'Go', 'TypeScript'] },
+        { group: 'Web', items: ['React', 'Next.js', 'Astro'] },
+        { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'Redis', 'MySQL'] },
+        { group: 'Cloud & infra', items: ['AWS', 'Docker', 'Kubernetes', 'Cloudflare', 'GitHub Actions'] },
+        { group: 'AI', items: ['Claude', 'Gemini', 'OpenAI', 'Ollama', 'Antigravity'] },
+      ],
     },
     work: {
       heading: 'Work',
       subheading: 'Products and systems I have built. Some are private, and I am happy to walk you through those on a call.',
+      filtersLabel: 'Filter work',
+      filters: {
+        all: 'All',
+        business: 'For businesses',
+        ai: 'AI',
+        products: 'My products',
+      },
+      underTheHood: 'Under the hood',
     },
     process: {
       heading: 'How we work',
+      stepLabel: 'Step',
       steps: [
         {
           title: 'First call',
@@ -88,8 +134,14 @@ export const en = {
     about: {
       heading: 'About me',
       paragraphs: [
-        'I am Tomer Mayost, with a B.Sc. in Computer Science from Tel-Hai College, summa cum laude and on the President’s Honor List. I worked as a backend developer at JFrog, Bond and Waycare, on systems that served real customers around the clock.',
+        'I am Tomer Mayost, with a B.Sc. in Computer Science from Tel-Hai College, summa cum laude and on the President’s Honor List, and a practical engineering diploma in electronics from Braude College, also with highest honors. Before going independent I worked at high-tech companies:',
+        'During my degree I built Python automation tools in a student position at Mellanox, and lectured on electrical theory and electronics in Tel-Hai’s practical engineering program. A habit stayed with me from there: explaining complex things in plain language.',
         'Today I am independent and build systems for businesses. Alongside that I develop PDF2MuseScore, a free app for musicians on the Microsoft Store.',
+      ],
+      experience: [
+        { company: 'Waycare', text: 'Senior backend engineer. I built systems from design to production, owned their reliability and monitoring, and mentored developers.' },
+        { company: 'Bond', text: 'One of the first engineers at the startup. I built the server infrastructure from scratch, including integrations with services like Auth0 and Twilio.' },
+        { company: 'JFrog', text: 'Development on a large-scale platform that many companies rely on, held to high security and reliability standards.' },
       ],
       photoAlt: 'Tomer Mayost',
     },
