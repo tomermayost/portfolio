@@ -30,6 +30,7 @@ export const en = {
         checks: ['Automated tests passed', 'Security check', 'Backups configured', 'Error monitoring active', 'Clean, documented code'],
         live: 'System is live',
       },
+      system: { users: 'Customers', app: 'App', data: 'Data', backup: 'Backup', monitoring: 'Monitoring', ok: 'OK' },
     },
     experience: {
       label: 'High-tech experience',
@@ -79,6 +80,9 @@ export const en = {
         'Almost any system looks good in a demo. The difference shows six months later: when something breaks on a Friday night, when you need a new feature, when you have ten times the users.',
         'I build the part you do not see to the same standard I built systems at high-tech companies: automated tests, security, backups, error monitoring, and clean, documented code that is easy to maintain and extend.',
       ],
+      xray: {
+        layers: { interface: 'Interface', logic: 'Logic & validation', data: 'Data', services: 'Services', testing: 'Testing' },
+      },
       toolboxLabel: 'My toolbox',
       toolbox: [
         { group: 'Backend', items: ['Kotlin', 'Java', 'Python', 'Go', 'TypeScript'] },

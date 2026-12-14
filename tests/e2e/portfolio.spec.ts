@@ -258,3 +258,71 @@ test.describe('search engine basics', () => {
     expect(body).toContain('hreflang="x-default" href="https://tomermayost.github.io/en/"');
   });
 });
+
+test.describe('motion', () => {
+  for (const locale of ['he', 'en'] as const) {
+    test(`process pipeline starts empty and fills step by step (${locale})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(`/${locale}/`);
+      const pipe = page.locator('[data-pipeline]');
+      await expect(pipe).toHaveAttribute('data-armed', '');
+      // Bring the pipeline's top just inside the bottom of the screen.
+      await page.evaluate(() => {
+        const el = document.querySelector('[data-pipeline]')!;
+        scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight * 0.8);
+      });
+      await page.waitForTimeout(400);
+      const atEntry = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.pipe-step')].map((s) => ({
+          f: Number(s.style.getPropertyValue('--f') || 0),
+          done: s.hasAttribute('data-done'),
+        })),
+      );
+      expect(atEntry[0].f).toBeLessThan(0.5);
+      expect(atEntry[2].done).toBe(false);
+      expect(atEntry[3].done).toBe(false);
+      // Once its last stage is well inside the screen, every stage completes.
+      await page.evaluate(() => {
+        const el = document.querySelector('[data-pipeline]')!;
+        scrollTo(0, el.getBoundingClientRect().bottom + scrollY - innerHeight * 0.3);
+      });
+      await expect(page.locator('.pipe-step[data-done]')).toHaveCount(4, { timeout: 6000 });
+    });
+  }
+
+  test('reduced motion shows the pipeline complete', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/he/');
+    await expect(page.locator('[data-pipeline]')).not.toHaveAttribute('data-armed', '');
+  });
+});
+
+test.describe('engineering x-ray', () => {
+  for (const locale of ['he', 'en'] as const) {
+    test(`switching project replays the separation from a single screenshot (${locale})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(`/${locale}/`);
+      const root = page.locator('[data-xray]');
+      await expect(root).toHaveAttribute('data-armed', '');
+      await root.scrollIntoViewIfNeeded();
+      // The scene plays on its own: the first project separates.
+      await expect(page.locator('[data-xray-scene="0"]')).toHaveAttribute('data-open', '', { timeout: 4000 });
+      for (const k of [1, 2, 2]) {
+        await page.locator(`[data-xray-tab="${k}"]`).click();
+        await expect(page.locator(`[data-xray-tab="${k}"]`)).toHaveAttribute('aria-selected', 'true');
+        // Right after the switch the layers are together...
+        const collapsed = await page.evaluate((i) => {
+          const scene = document.querySelector(`[data-xray-scene="${i}"]`)!;
+          const shot = scene.querySelector('.xray-plate-shot')!;
+          return { open: scene.hasAttribute('data-open'), z: getComputedStyle(shot).getPropertyValue('--z').trim() };
+        }, k);
+        expect(collapsed.open).toBe(false);
+        expect(collapsed.z).toBe('4px');
+        // ...then they separate again.
+        await expect(page.locator(`[data-xray-scene="${k}"]`)).toHaveAttribute('data-open', '', { timeout: 2000 });
+      }
+      await expect(page.locator('[data-xray-scene][data-active]')).toHaveCount(1);
+      await expect(page.locator('[data-xray-panel="2"]')).toBeVisible();
+    });
+  }
+});

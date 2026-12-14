@@ -1,0 +1,56 @@
+---
+// A few circuit traces at the edges of a section, with small mint signals that now and then run along them.
+// Decorative only. The signals pause off-screen and are hidden with reduced motion; the traces stay.
+interface Props {
+  variant?: 'hero' | 'finale';
+}
+const { variant = 'hero' } = Astro.props;
+// Authored on a 1600×700 board; the text column sits roughly between x=260 and x=1340.
+const routes: Record<string, string[]> = {
+  hero: [
+    'M0 120 L96 120 L150 174 L150 330 L206 386 L240 386',
+    'M0 136 L90 136 L138 184 L138 520',
+    'M40 690 L40 600 L110 530 L230 530 L270 490',
+    'M1600 210 L1500 210 L1440 270 L1440 420 L1396 464 L1360 464',
+    'M1600 226 L1508 226 L1456 278 L1456 640',
+    'M1180 700 L1180 650 L1236 594 L1420 594 L1470 544',
+  ],
+  finale: [
+    'M0 90 L120 90 L180 150 L180 300',
+    'M0 106 L114 106 L166 158 L166 420 L216 470 L260 470',
+    'M1600 120 L1470 120 L1420 170 L1420 360',
+    'M1600 136 L1478 136 L1436 178 L1436 520 L1386 570 L1340 570',
+    'M300 700 L300 660 L340 620 L620 620',
+    'M1300 700 L1300 664 L1262 626 L980 626',
+  ],
+};
+const paths = routes[variant];
+// Different lengths and offsets so the signals never line up into a visible rhythm.
+const timing = [
+  [7.5, 0.4],
+  [11, 3.1],
+  [9, 5.6],
+  [8.5, 1.8],
+  [12.5, 6.9],
+  [10, 4.2],
+];
+---
+
+<div class="circuit" aria-hidden="true" data-pause-offscreen>
+  <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+    <g class="circuit-traces">
+      {paths.map((d) => <path d={d} />)}
+    </g>
+    <g class="circuit-vias">
+      {paths.map((d) => {
+        const end = d.trim().split(/[ML]/).filter(Boolean).pop()!.trim().split(' ');
+        return <circle cx={end[0]} cy={end[1]} r="4" />;
+      })}
+    </g>
+    <g class="circuit-signals">
+      {paths.map((d, i) => (
+        <path d={d} pathLength="1000" style={`--dur:${timing[i][0]}s;--delay:${timing[i][1]}s`} />
+      ))}
+    </g>
+  </svg>
+</div>

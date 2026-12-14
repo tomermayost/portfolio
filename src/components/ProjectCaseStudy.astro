@@ -64,7 +64,7 @@ const structuredData = buildProjectStructuredData({
       <div class="flex flex-wrap gap-3 mt-8">
         {links.map((link, i) => (
           <a href={link.href} target="_blank" rel="noopener noreferrer" class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline']}>
-            <bdi>{link.label}</bdi><span aria-hidden="true">↗</span>
+            <bdi>{link.label.split(/(GitHub)/).map((part) => (part === 'GitHub' ? <bdi dir="ltr">GitHub</bdi> : part))}</bdi><span aria-hidden="true">↗</span>
           </a>
         ))}
       </div>
@@ -78,6 +78,7 @@ const structuredData = buildProjectStructuredData({
         src={withBase(lead.src)}
         alt={lead.alt[locale]}
         class="w-full h-auto block rounded-[14px] border border-line-2"
+        style={`view-transition-name:shot-${project.slug}`}
       />
       <figcaption class="label mt-3">
         {lead.caption[locale]}

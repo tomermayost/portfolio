@@ -18,8 +18,8 @@ const rawProjects: Project[] = [
       en: 'Turns sheet music from a PDF or a photo into a file you can edit in MuseScore. Free, and works offline.',
     },
     summary: {
-      he: 'תוכנה לווינדוס 10/11 שזמינה בחנות של מיקרוסופט. היא ממירה תווים מ־PDF לקובץ MuseScore עריך: תפקיד בודד, כמה תפקידים יחד או פרטיטורת מנצח מלאה. הזיהוי רץ על המחשב של המשתמש, בלי ענן ובלי חשבון.',
-      en: 'Standalone Windows 10/11 desktop app published on the Microsoft Store that converts single parts, batch parts, and full conductor scores using local AI optical music recognition with zero cloud lock-in.',
+      he: 'תוכנה לווינדוס 10/11 שזמינה בחנות של מיקרוסופט. היא ממירה תווים מ־PDF לקובץ MuseScore עריך: תפקיד בודד, כמה תפקידים יחד או פרטיטורת מנצח מלאה. את הזיהוי עושה מודל AI שאומן לקריאת תווים ורץ על המעבד של המחשב עצמו, בלי ענן ובלי חשבון.',
+      en: 'Standalone Windows 10/11 desktop app published on the Microsoft Store that converts single parts, batch parts, and full conductor scores using an AI model trained for optical music recognition that runs locally on the CPU, with zero cloud lock-in.',
     },
     problem: {
       he: 'למוזיקאים, למנצחים ולמורים יש הרבה תווים סרוקים ב־PDF, ואין דרך חינמית, פרטית ואמינה להפוך אותם לקובץ שאפשר לערוך ב־MuseScore 4. הכלים הקיימים מעלים את הקבצים לענן, דורשים התקנה מסובכת של Python או Java, או נכשלים בפרטיטורות מרובות כלים.',
@@ -123,8 +123,8 @@ const rawProjects: Project[] = [
         tier: 'flagship',
         order: 1,
         pitch: {
-          he: 'הפרויקט שלי לקהילת המוזיקאים. מורידים מהחנות, מכניסים תווים סרוקים ומקבלים קובץ עריך. כל העיבוד קורה על המחשב של המשתמש, בלי להעלות כלום לענן.',
-          en: 'My project for the music community. Download it from the store, drop in scanned sheet music and get an editable file. Everything runs on the user’s own computer, nothing is uploaded.',
+          he: 'הפרויקט שלי לקהילת המוזיקאים. מורידים מהחנות, מכניסים תווים סרוקים ומקבלים קובץ עריך. בלב התוכנה מנוע AI שאומן לקריאת תווים, והוא רץ על המעבד של המחשב עצמו, בלי ענן ובלי להעלות כלום.',
+          en: 'My project for the music community. Download it from the store, drop in scanned sheet music and get an editable file. At its core is an AI engine trained to read sheet music, running on the computer’s own CPU, with no cloud and nothing uploaded.',
         },
       },
       employers: {

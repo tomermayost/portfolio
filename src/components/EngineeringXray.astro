@@ -1,0 +1,249 @@
+---
+// "X-ray": a real project screenshot separates into the layers of its actual stack.
+// Plays on its own when in view and cycles through four projects; tabs pick one by hand.
+// Only the first scene is in the HTML; the other three load as JSON when the scene nears the screen.
+// Reduced motion shows the chosen project's layers apart, without movement.
+import { getXrayScenes } from '@/lib/xray';
+import { withBase } from '@/lib/url';
+import type { Locale } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+  kicker: string;
+}
+
+const { locale, kicker } = Astro.props;
+const scenes = getXrayScenes(locale);
+const first = scenes[0];
+---
+
+<div class="xray mt-14 lg:mt-20 pt-12 lg:pt-16 border-t border-line-2" data-xray data-src={withBase(`/xray-${locale}.json`)}>
+  <div class="flex flex-col items-start gap-4">
+    <p class="kicker">
+      // {kicker}:{' '}
+      {scenes.map((s, k) => (
+        <a href={s.href} class="link-underline text-fg" data-xray-link={k} hidden={k !== 0}><bdi>{s.name}</bdi></a>
+      ))}
+    </p>
+    <div role="tablist" aria-label={kicker} class="xray-tabs inline-flex max-w-full overflow-x-auto sm:flex-wrap gap-1 p-1 rounded-[10px] elev-0" data-xray-tabs hidden>
+      {scenes.map((s, k) => (
+        <button
+          type="button"
+          role="tab"
+          id={`xray-tab-${k}`}
+          aria-controls={`xray-panel-${k}`}
+          aria-selected={k === 0 ? 'true' : 'false'}
+          tabindex={k === 0 ? 0 : -1}
+          class="xray-tab"
+          data-xray-tab={k}
+        >
+          <bdi dir="ltr">{s.name}</bdi>
+          <span class="xray-tab-progress" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-8 lg:gap-14 items-center mt-8 lg:mt-10">
+    <div class="xray-stage" aria-hidden="true">
+      <div class="xray-scene" data-light={first.light ? '' : undefined} data-xray-scene="0" data-active data-open style={`--n:${first.plates.length + 1}`}>
+        <div class="xray-stack">
+          <div class="xray-plate xray-plate-shot" style="--i:0">
+            {first.shot && <img src={first.shot} alt="" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />}
+          </div>
+          {first.plates.map((plate, i) => (
+            <div class="xray-plate" style={`--i:${i + 1}`}>
+              <span class="xray-plate-label font-mono" dir="ltr">{plate.tech.slice(0, 3).join(' · ')}{plate.tech.length > 3 ? ' …' : ''}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="xray-panels">
+      <ol class="xray-legend space-y-1.5" role="tabpanel" id="xray-panel-0" aria-labelledby="xray-tab-0" data-xray-panel="0" data-active data-open>
+        {first.plates.map((plate, i) => (
+          <li class="xray-item" style={`--i:${i + 1}`}>
+            <span class="font-mono text-[13px] text-accent pt-0.5">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <p class="font-semibold text-fg">{plate.name}</p>
+              <ul class="flex flex-wrap gap-1.5 mt-1.5">
+                {plate.tech.map((tech) => (
+                  <li dir="ltr" class="font-mono text-[12.5px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Timeline per project: assembled → layers separate one by one (rows light in step) → hold → collapse → next.
+  // The clock only runs while the scene is on screen, the tab is visible and nobody is hovering or focused inside.
+  const root = document.querySelector<HTMLElement>('[data-xray]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-xray-tab]')];
+    const scenes = [...root.querySelectorAll<HTMLElement>('[data-xray-scene]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-xray-panel]')];
+    const links = [...root.querySelectorAll<HTMLElement>('[data-xray-link]')];
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const STEP = 380; // per layer
+    const HOLD = 3000;
+    const CLOSE = 900;
+    const OPEN_AT = 350;
+    let current = 0;
+    let manual = !motion.matches;
+    let t = 0; // ms into the current project's cycle
+    let last = 0;
+    let raf = 0;
+    let onScreen = false;
+    let hovered = false;
+    let focused = false;
+
+    // Scenes 2–4 arrive as JSON and are built with the same markup as the first.
+    interface Scene { slug: string; name: string; href: string; shot: string | null; light: boolean; plates: { name: string; tech: string[] }[] }
+    const stage = root.querySelector<HTMLElement>('.xray-stage')!;
+    const panelBox = root.querySelector<HTMLElement>('.xray-panels')!;
+    const el = (tag: string, cls = '', attrs: Record<string, string> = {}, text = '') => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      if (text) e.textContent = text;
+      return e;
+    };
+    const build = (d: Scene, k: number) => {
+      const scene = el('div', 'xray-scene', { 'data-xray-scene': String(k), style: `--n:${d.plates.length + 1}` });
+      if (d.light) scene.dataset.light = '';
+      const stack = el('div', 'xray-stack');
+      const shot = el('div', 'xray-plate xray-plate-shot', { style: '--i:0' });
+      if (d.shot) shot.append(el('img', 'w-full h-full object-cover object-top', { src: d.shot, alt: '', width: '1600', height: '1000', decoding: 'async' }));
+      stack.append(shot);
+      d.plates.forEach((pl, i) => {
+        const plate = el('div', 'xray-plate', { style: `--i:${i + 1}` });
+        plate.append(el('span', 'xray-plate-label font-mono', { dir: 'ltr' }, pl.tech.slice(0, 3).join(' · ') + (pl.tech.length > 3 ? ' …' : '')));
+        stack.append(plate);
+      });
+      scene.append(stack);
+      const panel = el('ol', 'xray-legend space-y-1.5', { role: 'tabpanel', id: `xray-panel-${k}`, 'aria-labelledby': `xray-tab-${k}`, 'data-xray-panel': String(k) });
+      d.plates.forEach((pl, i) => {
+        const li = el('li', 'xray-item', { style: `--i:${i + 1}` });
+        li.append(el('span', 'font-mono text-[13px] text-accent pt-0.5', {}, String(i + 1).padStart(2, '0')));
+        const body = el('div');
+        body.append(el('p', 'font-semibold text-fg', {}, pl.name));
+        const ul = el('ul', 'flex flex-wrap gap-1.5 mt-1.5');
+        pl.tech.forEach((tech) => ul.append(el('li', 'font-mono text-[12.5px] text-fg-2 px-2 py-0.5 rounded border border-line-3', { dir: 'ltr' }, tech)));
+        body.append(ul);
+        li.append(body);
+        panel.append(li);
+      });
+      stage.append(scene);
+      panelBox.append(panel);
+      scenes[k] = scene;
+      panels[k] = panel;
+    };
+    let loading: Promise<void> | null = null;
+    const load = () =>
+      (loading ??= fetch(root.dataset.src!)
+        .then((r) => r.json() as Promise<Scene[]>)
+        .then((list) => list.forEach((d, i) => build(d, i + 1)))
+        .catch(() => {}));
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '600px 0px' }).observe(root);
+    root.querySelector<HTMLElement>('[data-xray-tabs]')!.hidden = false;
+
+    const length = (k: number) => {
+      const n = Number(scenes[k].style.getPropertyValue('--n')) || 4;
+      return OPEN_AT + n * STEP + 500 + HOLD + CLOSE;
+    };
+    const setOpen = (open: boolean) => {
+      scenes[current].toggleAttribute('data-open', open);
+      panels[current].toggleAttribute('data-open', open);
+    };
+    // Switch project. Every scene except a manual pick under reduced motion starts collapsed,
+    // with transitions skipped for that jump, so the separation always replays from a single screenshot.
+    const select = (k: number, open: boolean) => {
+      root.dataset.instant = '';
+      scenes.forEach((sc, i) => { if (i !== k) { sc.removeAttribute('data-open'); panels[i]?.removeAttribute('data-open'); } });
+      current = k;
+      tabs.forEach((tab, i) => {
+        const on = i === k;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        tab.style.setProperty('--t', '0');
+      });
+      scenes.forEach((s, i) => s.toggleAttribute('data-active', i === k));
+      panels.forEach((p, i) => p.toggleAttribute('data-active', i === k));
+      links.forEach((a, i) => (a.hidden = i !== k));
+      // Keep the active tab in view when the bar scrolls sideways on phones.
+      const bar = tabs[k].parentElement!;
+      if (bar.scrollWidth > bar.clientWidth) {
+        const tb = tabs[k].getBoundingClientRect();
+        const bb = bar.getBoundingClientRect();
+        if (tb.left < bb.left || tb.right > bb.right) bar.scrollBy({ left: tb.left - bb.left - 8, behavior: 'smooth' });
+      }
+      setOpen(open);
+      void root.offsetWidth; // apply the collapsed state before transitions come back
+      delete root.dataset.instant;
+      t = 0;
+    };
+    const frame = (now: number) => {
+      raf = 0;
+      if (manual || !running()) { last = 0; return; }
+      t += last ? Math.min(100, now - last) : 0;
+      last = now;
+      const total = length(current);
+      const shouldOpen = t >= OPEN_AT && t < total - CLOSE;
+      if (scenes[current].hasAttribute('data-open') !== shouldOpen) setOpen(shouldOpen);
+      tabs[current].style.setProperty('--t', Math.min(1, t / total).toFixed(3));
+      if (t >= total) {
+        // Move on once the next scene has arrived; until then the current one simply plays again.
+        const next = (current + 1) % tabs.length;
+        if (scenes[next]) select(next, false);
+        else select(current, false);
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    const running = () => onScreen && !hovered && !focused && !document.hidden;
+    const kick = () => {
+      root.toggleAttribute('data-paused', !running() && !manual);
+      if (!raf && !manual && running()) raf = requestAnimationFrame(frame);
+    };
+
+    // Starts collapsed, then plays; without the script every scene stays open.
+    if (!manual) { root.dataset.armed = ''; select(0, false); }
+    let replay = 0;
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', async () => {
+        tabs.forEach((x) => x.style.setProperty('--t', '0'));
+        clearTimeout(replay);
+        if (!scenes[i]) await load();
+        if (!scenes[i]) return;
+        if (!motion.matches) { manual = true; select(i, true); return; }
+        // A pick stops the auto-cycle for this visit and replays the separation, also on the active tab.
+        manual = true;
+        root.dataset.manual = '';
+        select(i, false);
+        replay = window.setTimeout(() => setOpen(true), OPEN_AT);
+      });
+      tab.addEventListener('keydown', (e) => {
+        const fwd = document.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+        const back = document.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+        const d = e.key === fwd ? 1 : e.key === back ? -1 : 0;
+        const to = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + d + tabs.length) % tabs.length;
+        if (!d && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        tabs[to].focus();
+        tabs[to].click();
+      });
+    });
+    if (matchMedia('(hover: hover)').matches) {
+      root.addEventListener('pointerenter', () => { hovered = true; kick(); });
+      root.addEventListener('pointerleave', () => { hovered = false; kick(); });
+    }
+    root.addEventListener('focusin', () => { focused = true; kick(); });
+    root.addEventListener('focusout', (e) => { focused = root.contains(e.relatedTarget as Node | null); kick(); });
+    document.addEventListener('visibilitychange', kick);
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; kick(); }, { threshold: 0.35 }).observe(root);
+  }
+</script>

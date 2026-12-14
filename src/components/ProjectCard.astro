@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { getTranslations } from '@/lib/i18n';
 import { localizePath, withBase } from '@/lib/url';
 import type { Locale, Project } from '@/lib/schema';
@@ -11,73 +12,112 @@ interface Props {
   wide?: boolean;
   /** Landing-page filter groups (business / ai / products). Presentation only. */
   groups?: string[];
+  /** Bento width at lg, in sixths of the row. Overrides `wide`. */
+  span?: 2 | 3 | 4 | 6;
+  /** Image beside the text instead of above it (lg only). */
+  row?: boolean;
+  /** With `row`, put the image on the other side. */
+  reverse?: boolean;
+  /** Full width in the two-column tablet grid. */
+  mdFull?: boolean;
 }
 
-const { project, locale, featured = false, groups = [] } = Astro.props;
+const { project, locale, featured = false, groups = [], span, row = false, reverse = false, mdFull = false } = Astro.props;
 const wide = Astro.props.wide ?? featured;
 const t = getTranslations(locale);
 const pitch = project.audiences.freelance?.pitch[locale] ?? project.summary[locale];
-const previewSrc = project.media[0]?.src ?? project.diagramSrc;
+// Diagram SVGs full of text are costly to lay out on phones; use the pre-rendered WebP next to one when it exists.
+const diagramRaster = project.diagramSrc.replace(/\.svg$/, '.webp');
+const previewSrc =
+  project.media[0]?.src ??
+  (diagramRaster !== project.diagramSrc && existsSync(`public${diagramRaster}`) ? diagramRaster : project.diagramSrc);
 const previewAlt = project.media[0]?.alt[locale] ?? project.diagramAlt[locale];
 // Real screenshots fill the frame; diagrams and logos are shown whole on a light panel.
-const isFullBleedScreenshot = /\.(webp|png)$/.test(previewSrc) && !previewSrc.endsWith('og-image.png');
+const isFullBleedScreenshot = /\.(webp|png)$/.test(previewSrc) && !previewSrc.endsWith('og-image.png') && !previewSrc.startsWith('/images/diagrams/');
 const isDemoPreview = project.media[0]?.demo ?? false;
+// How far the screenshot can scroll inside its 16:9 window on hover (read from the real image size).
+let shotScroll = 0;
+if (isFullBleedScreenshot) {
+  try {
+    const { default: sharp } = await import('sharp');
+    const meta = await sharp(`public${previewSrc}`).metadata();
+    if (meta.width && meta.height) shotScroll = Math.max(0, 1 - (9 / 16) / (meta.height / meta.width));
+  } catch {
+    shotScroll = 0;
+  }
+}
 const caseStudyHref = localizePath(locale, `projects/${project.slug}`);
 const stackLine = project.stack.join(' · ');
+const spanClass = span
+  ? { 2: 'lg:col-span-2', 3: 'lg:col-span-3', 4: 'lg:col-span-4', 6: 'lg:col-span-6' }[span]
+  : wide
+    ? 'lg:col-span-3'
+    : 'lg:col-span-2';
 ---
 
 <article
   data-project-card
   data-spotlight
+  data-tilt
   data-project-slug={project.slug}
   data-filter-tags={project.filterTags.join('|')}
   data-groups={groups.join(' ')}
   class:list={[
-    'group relative flex flex-col cursor-pointer elev-1 card-lift spotlight rounded-[14px] overflow-hidden print-break-avoid',
+    'group relative flex flex-col cursor-pointer elev-1 card-lift tilt spotlight rounded-[16px] overflow-hidden print-break-avoid',
+    row && 'card-row lg:flex-row',
+    reverse && 'lg:flex-row-reverse',
+    mdFull && 'md:col-span-2',
     // The whole card is one link (the stretched title link); show its focus ring around the card.
     'has-[.card-link:focus-visible]:outline-2 has-[.card-link:focus-visible]:outline-accent has-[.card-link:focus-visible]:outline-offset-4',
-    wide ? 'lg:col-span-3' : 'lg:col-span-2',
+    spanClass,
     // Two-column tablet grid: a trailing odd card sits centred instead of leaving an empty slot.
-    'md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:justify-self-center md:max-lg:last:odd:w-[calc(50%-12px)]',
+    !span && 'md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:justify-self-center md:max-lg:last:odd:w-[calc(50%-12px)]',
   ]}
 >
-  <div
-    class:list={[
-      'relative block overflow-hidden aspect-[16/10] border-b border-line-2',
-      'after:absolute after:inset-0 after:pointer-events-none after:ring-1 after:ring-inset after:ring-white/10',
-      isFullBleedScreenshot ? 'bg-band' : 'bg-[#e8ecef] p-5',
-    ]}
-  >
-    <img
-      src={withBase(previewSrc)}
-      alt={previewAlt}
-      width="1600"
-      height="1000"
-      loading="lazy"
-      decoding="async"
-      class:list={[
-        'w-full h-full transition-transform duration-500 group-hover:scale-[1.04]',
-        isFullBleedScreenshot ? 'object-cover object-top' : 'object-contain',
-      ]}
-    />
-    <div
-      class="card-overlay pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end gap-2 p-5 bg-[rgba(8,10,12,0.9)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-    >
-      <span class="font-mono text-[12px] text-faint">// {t.landing.work.underTheHood}</span>
-      <span class="font-mono text-[13px] leading-relaxed text-accent"><bdi dir="ltr">{stackLine}</bdi></span>
+  <div class:list={['card-media relative p-3 sm:p-4 border-b border-line-2', row && 'lg:w-[58%] lg:shrink-0 lg:border-b-0 lg:p-6', row && (reverse ? 'lg:border-s' : 'lg:border-e')]}>
+    <div class="browser rounded-[10px] overflow-hidden border border-line-3">
+      <div class="flex items-center gap-2 h-7 px-3 bg-[#161b22] border-b border-line-2">
+        <span class="flex gap-1.5" aria-hidden="true">
+          <span class="size-2 rounded-full bg-line-3"></span>
+          <span class="size-2 rounded-full bg-line-3"></span>
+          <span class="size-2 rounded-full bg-line-3"></span>
+        </span>
+        <span class="mx-auto max-w-[70%] truncate rounded-[5px] bg-bg/70 px-3 py-px font-mono text-[10.5px] text-faint" dir="ltr" aria-hidden="true">{project.name}</span>
+        <span class="w-[34px]" aria-hidden="true"></span>
+      </div>
+      <div class:list={['browser-body relative overflow-hidden', 'aspect-[16/9]', isFullBleedScreenshot ? 'bg-band' : 'bg-[#e8ecef] p-5']}>
+        <img
+          src={withBase(previewSrc)}
+          alt={previewAlt}
+          width="1600"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+          class:list={[isFullBleedScreenshot ? 'browser-shot w-full h-auto' : 'w-full h-full object-contain']}
+          style={`view-transition-name:shot-${project.slug};${isFullBleedScreenshot ? `--scroll:${(-shotScroll * 100).toFixed(2)}%` : ''}`}
+        />
+        <div
+          class="card-overlay pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end p-4 bg-[linear-gradient(to_top,rgba(8,10,12,0.96),rgba(8,10,12,0.82)_55%,rgba(8,10,12,0.55))] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        >
+          <span class="flex flex-col gap-1.5 rounded-[10px] border border-line-3 bg-[#0a0d10] px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+            <span class="font-mono text-[12px] text-faint">// {t.landing.work.underTheHood}</span>
+            <span class="font-mono text-[13px] leading-relaxed text-accent"><bdi dir="ltr">{stackLine}</bdi></span>
+          </span>
+        </div>
+        {isDemoPreview && (
+          <span class="absolute top-3 start-3 px-2 py-0.5 rounded bg-bg/90 border border-line-3 text-fg-2 text-xs font-mono">
+            {t.project.demoData}
+          </span>
+        )}
+      </div>
     </div>
-    {isDemoPreview && (
-      <span class="absolute top-3 start-3 px-2 py-0.5 rounded bg-bg/90 border border-line-3 text-fg-2 text-xs font-mono">
-        {t.project.demoData}
-      </span>
-    )}
   </div>
 
-  <div class="flex flex-col flex-1 p-5 sm:p-6">
+  <div class:list={['flex flex-col flex-1 p-5 sm:p-6', row && 'lg:justify-center lg:p-10']}>
     <p class="label">
       {project.category[locale]} <span class="text-faint-2" aria-hidden="true">/</span> {project.status[locale]}
     </p>
-    <h3 class:list={['card-title font-bold text-fg mt-2 leading-snug', featured ? 'card-title-featured text-2xl sm:text-[28px]' : 'text-xl sm:text-2xl']}>
+    <h3 class:list={['card-title font-bold text-fg mt-2 leading-snug', row ? 'card-title-featured text-2xl sm:text-[28px] lg:text-[36px] lg:tracking-tight' : featured ? 'card-title-featured text-2xl sm:text-[28px]' : 'text-xl sm:text-2xl']}>
       <a
         href={caseStudyHref}
         class="card-link group-hover:text-accent transition-colors focus-visible:outline-none after:absolute after:inset-0 after:z-[2] after:content-['']"
@@ -105,8 +145,8 @@ const stackLine = project.stack.join(' · ');
         </a>
       )}
       {project.links.repoUrl && (
-        <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" class="relative z-[3] inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
-          {t.project.githubCta}
+        <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" dir={locale === 'he' ? 'rtl' : 'ltr'} class="relative z-[3] inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
+          {t.project.githubCta.split(/(GitHub)/).map((part) => (part === 'GitHub' ? <bdi dir="ltr">GitHub</bdi> : part))}
         </a>
       )}
     </div>
