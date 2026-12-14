@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { getTranslations } from '@/lib/i18n';
 import { localizePath, withBase } from '@/lib/url';
 import type { Locale, Project } from '@/lib/schema';
@@ -25,10 +26,14 @@ const { project, locale, featured = false, groups = [], span, row = false, rever
 const wide = Astro.props.wide ?? featured;
 const t = getTranslations(locale);
 const pitch = project.audiences.freelance?.pitch[locale] ?? project.summary[locale];
-const previewSrc = project.media[0]?.src ?? project.diagramSrc;
+// Diagram SVGs full of text are costly to lay out on phones; use the pre-rendered WebP next to one when it exists.
+const diagramRaster = project.diagramSrc.replace(/\.svg$/, '.webp');
+const previewSrc =
+  project.media[0]?.src ??
+  (diagramRaster !== project.diagramSrc && existsSync(`public${diagramRaster}`) ? diagramRaster : project.diagramSrc);
 const previewAlt = project.media[0]?.alt[locale] ?? project.diagramAlt[locale];
 // Real screenshots fill the frame; diagrams and logos are shown whole on a light panel.
-const isFullBleedScreenshot = /\.(webp|png)$/.test(previewSrc) && !previewSrc.endsWith('og-image.png');
+const isFullBleedScreenshot = /\.(webp|png)$/.test(previewSrc) && !previewSrc.endsWith('og-image.png') && !previewSrc.startsWith('/images/diagrams/');
 const isDemoPreview = project.media[0]?.demo ?? false;
 // How far the screenshot can scroll inside its 16:9 window on hover (read from the real image size).
 let shotScroll = 0;

@@ -1,6 +1,7 @@
 ---
 import { getTranslations } from '@/lib/i18n';
 import { siteContact } from '@/data/site';
+import CircuitSignals from '@/components/CircuitSignals.astro';
 import type { Locale } from '@/lib/schema';
 
 interface Props {
@@ -15,6 +16,7 @@ const t = getTranslations(locale);
 ---
 
 <section class="finale border-t border-line py-24 sm:py-36 print-break-avoid" data-finale data-no-rv>
+  <CircuitSignals variant="finale" />
   <div class="finale-glow" aria-hidden="true"></div>
   <div class="wrap text-center flex flex-col items-center">
     {label && <p class="kicker mb-4">// {label}</p>}

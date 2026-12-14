@@ -18,5 +18,8 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // Ship page scripts as cached files instead of inlining them: it keeps the landing HTML
+    // inside the first TCP round trip (about 14KB compressed), which matters on slow mobile networks.
+    build: { assetsInlineLimit: 0 },
   },
 });

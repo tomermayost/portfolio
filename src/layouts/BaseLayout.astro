@@ -28,7 +28,7 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
 ---
 
 <!doctype html>
-<html lang={locale} dir={dir}>
+<html lang={locale} dir={dir} style={`--pcb:url(${withBase('/images/bg/pcb.svg')})`}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -189,9 +189,9 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
         });
       }
 
-      // Pause the finale's looping glow when it is off-screen.
+      // Pause looping decoration (finale glow, circuit signals) when it is off-screen.
       if ('IntersectionObserver' in window) {
-        document.querySelectorAll<HTMLElement>('[data-finale]').forEach((el) => {
+        document.querySelectorAll<HTMLElement>('[data-finale], [data-pause-offscreen]').forEach((el) => {
           el.dataset.paused = '';
           new IntersectionObserver(([e]) => {
             if (e.isIntersecting) delete el.dataset.paused;

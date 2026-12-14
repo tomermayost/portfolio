@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import ContactBlock from '@/components/ContactBlock.astro';
 import HeroSystem from '@/components/HeroSystem.astro';
+import CircuitSignals from '@/components/CircuitSignals.astro';
 import EngineeringXray from '@/components/EngineeringXray.astro';
 import { getTranslations } from '@/lib/i18n';
 import { getLandingProjects } from '@/lib/projects';
@@ -68,7 +69,8 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
 
   <!-- Hero -->
-  <section class="wrap pt-[clamp(28px,4vw,56px)] pb-[clamp(72px,8vw,120px)]" data-testid="hero">
+  <section class="wrap relative isolate pt-[clamp(28px,4vw,56px)] pb-[clamp(72px,8vw,120px)]" data-testid="hero">
+    <CircuitSignals variant="hero" />
     <h1 class="font-bold text-fg text-[clamp(40px,6.1vw,88px)] leading-[1.02] tracking-[-0.03em]">
       <span
         class="inline-flex items-center gap-2.5 mb-7 px-4 py-2 rounded-full elev-1 text-[15px] font-medium tracking-normal leading-normal text-fg-2"
@@ -199,7 +201,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
       </div>
     </div>
     <div class="wrap pb-16 sm:pb-20">
-      <EngineeringXray locale={locale} layers={{ ...l.engineering.xray.layers, monitoring: l.hero.system.monitoring }} kicker={l.work.underTheHood} />
+      <EngineeringXray locale={locale} kicker={l.work.underTheHood} />
     </div>
   </section>
 

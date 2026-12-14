@@ -25,12 +25,18 @@ const nodes = [
 ];
 const flow = [
   { id: 'sys-p1', d: 'M70 150 L236 150', delay: 0.2 },
-  { id: 'sys-p2', d: 'M236 150 C 320 150 320 78 404 78', delay: 0.6 },
+  { id: 'sys-p2', d: 'M236 150 L300 150 L372 78 L404 78', delay: 0.6 },
   { id: 'sys-p3', d: 'M404 78 L404 236', delay: 1.0 },
+];
+// Vias where traces bend, as on a board.
+const vias = [
+  [300, 150],
+  [372, 78],
+  [362, 36],
 ];
 const watch = [
   { id: 'sys-w1', d: 'M236 36 L236 150', delay: 1.3 },
-  { id: 'sys-w2', d: 'M236 36 C 320 36 360 50 404 78', delay: 1.5 },
+  { id: 'sys-w2', d: 'M236 36 L362 36 L404 78', delay: 1.5 },
 ];
 ---
 
@@ -50,6 +56,9 @@ const watch = [
         ))}
         {watch.map((p) => (
           <path id={p.id} d={p.d} pathLength="1" class="sys-line sys-line-watch" style={`--d:${p.delay}s`} />
+        ))}
+        {vias.map(([cx, cy], i) => (
+          <circle cx={cx} cy={cy} r="3.5" class="sys-via" style={`--d:${0.9 + i * 0.3}s`} />
         ))}
         {flow.map((p, i) => (
           <g class="sys-packet">
