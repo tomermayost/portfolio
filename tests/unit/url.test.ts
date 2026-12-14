@@ -40,15 +40,20 @@ describe('url helpers', () => {
   });
 
   it('localizes paths and switches locales while preserving route', () => {
-    expect(localizePath('he', '', '/')).toBe('/he');
-    expect(localizePath('en', 'freelance', '/portfolio/')).toBe('/portfolio/en/freelance');
-    expect(switchLocalePath('/', 'en', '/')).toBe('/en');
-    expect(switchLocalePath('/he', 'en', '/')).toBe('/en');
-    expect(switchLocalePath('/he/freelance', 'en', '/')).toBe('/en/freelance');
+    expect(localizePath('he', '', '/')).toBe('/he/');
+    expect(localizePath('en', 'freelance', '/portfolio/')).toBe('/portfolio/en/freelance/');
+    expect(localizePath('he', 'projects/core-surge/', '/portfolio/')).toBe('/portfolio/he/projects/core-surge/');
+    expect(switchLocalePath('/', 'en', '/')).toBe('/en/');
+    expect(switchLocalePath('/he', 'en', '/')).toBe('/en/');
+    expect(switchLocalePath('/portfolio/en/', 'he', '/portfolio/')).toBe('/portfolio/he/');
+    expect(switchLocalePath('/he/freelance', 'en', '/')).toBe('/en/freelance/');
     expect(switchLocalePath('/portfolio/en/projects/core-surge', 'he', '/portfolio/')).toBe(
-      '/portfolio/he/projects/core-surge',
+      '/portfolio/he/projects/core-surge/',
     );
-    expect(switchLocalePath('/custom', 'he', '/')).toBe('/he/custom');
+    expect(switchLocalePath('/portfolio/he/projects/core-surge/', 'en', '/portfolio/')).toBe(
+      '/portfolio/en/projects/core-surge/',
+    );
+    expect(switchLocalePath('/custom', 'he', '/')).toBe('/he/custom/');
   });
 });
 

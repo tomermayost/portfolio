@@ -36,12 +36,17 @@ export function stripBase(pathname: string, rawBase?: string): string {
   return pathname.startsWith('/') ? pathname : `/${pathname}`;
 }
 
+/**
+ * Link to a page in a locale. Always ends with a slash: GitHub Pages answers the slash-less form
+ * with a 301 redirect, which costs a round trip on every tap (and is where iPhones misbehaved).
+ */
 export function localizePath(locale: Locale, subPath = '', rawBase?: string): string {
   const cleanSub = subPath.replace(/^\/+/, '').replace(/\/+$/, '');
-  const route = cleanSub ? `/${locale}/${cleanSub}` : `/${locale}`;
+  const route = cleanSub ? `/${locale}/${cleanSub}/` : `/${locale}/`;
   return withBase(route, rawBase);
 }
 
+/** Same page in the other locale, as a link (with base and trailing slash). */
 export function switchLocalePath(currentPathname: string, targetLocale: Locale, rawBase?: string): string {
   const relative = stripBase(currentPathname, rawBase).replace(/\/+$/, '') || '/';
   if (relative === '/' || relative === '/he' || relative === '/en') {
@@ -49,7 +54,7 @@ export function switchLocalePath(currentPathname: string, targetLocale: Locale, 
   }
   const match = relative.match(/^\/(he|en)(\/.*)$/);
   if (match) {
-    return withBase(`/${targetLocale}${match[2]}`, rawBase);
+    return withBase(`/${targetLocale}${match[2]}/`, rawBase);
   }
   return localizePath(targetLocale, relative.replace(/^\/+/, ''), rawBase);
 }
