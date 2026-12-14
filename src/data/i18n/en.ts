@@ -19,6 +19,7 @@ export const en = {
   landing: {
     hero: {
       headline: 'Software for your business, built to high-tech standards.',
+      headlineAccent: 'high-tech standards.',
       subheadline:
         'I spent years as a developer at companies like JFrog and Waycare. Now I build management systems, web apps with accounts and payments, automations and AI tools for businesses. You work directly with me, from the spec until the system is live.',
       primaryCta: 'Book a first call',

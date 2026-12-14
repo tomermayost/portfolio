@@ -7,11 +7,14 @@ interface Props {
   project: Project;
   locale: Locale;
   featured?: boolean;
+  /** Takes half a row instead of a third at lg. Defaults to `featured`. */
+  wide?: boolean;
   /** Landing-page filter groups (business / ai / products). Presentation only. */
   groups?: string[];
 }
 
 const { project, locale, featured = false, groups = [] } = Astro.props;
+const wide = Astro.props.wide ?? featured;
 const t = getTranslations(locale);
 const pitch = project.audiences.freelance?.pitch[locale] ?? project.summary[locale];
 const previewSrc = project.media[0]?.src ?? project.diagramSrc;
@@ -31,7 +34,9 @@ const stackLine = project.stack.join(' · ');
   class:list={[
     'group relative flex flex-col bg-surface border border-line-2 rounded-[14px] overflow-hidden print-break-avoid',
     'transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent focus-within:border-accent',
-    featured ? 'lg:col-span-3' : 'lg:col-span-2',
+    wide ? 'lg:col-span-3' : 'lg:col-span-2',
+    // Two-column tablet grid: a trailing odd card sits centred instead of leaving an empty slot.
+    'md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:justify-self-center md:max-lg:last:odd:w-[calc(50%-12px)]',
   ]}
 >
   <a
