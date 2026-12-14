@@ -89,7 +89,7 @@ const spanClass = span
           loading="lazy"
           decoding="async"
           class:list={[isFullBleedScreenshot ? 'browser-shot w-full h-auto' : 'w-full h-full object-contain']}
-          style={isFullBleedScreenshot ? `--scroll:${(-shotScroll * 100).toFixed(2)}%` : undefined}
+          style={`view-transition-name:shot-${project.slug};${isFullBleedScreenshot ? `--scroll:${(-shotScroll * 100).toFixed(2)}%` : ''}`}
         />
         <div
           class="card-overlay pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end gap-2 p-5 bg-[rgba(8,10,12,0.9)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"

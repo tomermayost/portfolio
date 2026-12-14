@@ -71,5 +71,91 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
       <slot />
     </main>
     <Footer locale={locale} />
+    <script>
+      // Scroll reveals, case-study count-ups, the process pipeline and pausing the finale off-screen.
+      // Everything is fully shown without this script or with reduced motion.
+      const motionOk = matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window;
+      if (motionOk) {
+        const vh = innerHeight;
+        const targets = new Set<HTMLElement>();
+        const add = (el: Element) => el instanceof HTMLElement && targets.add(el);
+        document.querySelectorAll('main section > *, main article > section, main > div > header, main > div > figure').forEach((el) => {
+          if (el.matches('[data-rv-group]')) [...el.children].forEach(add);
+          else if (!el.closest('[data-no-rv]') && !el.querySelector('[data-xray], [data-no-rv]')) add(el);
+        });
+        document.querySelectorAll('[data-rv-group]').forEach((g) => [...g.children].forEach(add));
+        const list = [...targets].filter((el) => {
+          let p = el.parentElement;
+          while (p) { if (targets.has(p)) return false; p = p.parentElement; }
+          return el.getBoundingClientRect().top > vh * 0.92;
+        });
+        const reveal = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const el = e.target as HTMLElement;
+            reveal.unobserve(el);
+            el.dataset.rv = 'in';
+            const delay = parseFloat(el.style.getPropertyValue('--rv-d')) || 0;
+            setTimeout(() => { el.removeAttribute('data-rv'); el.style.removeProperty('--rv-d'); }, 760 + delay);
+          }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        for (const el of list) {
+          const parent = el.parentElement;
+          if (parent?.matches('[data-rv-group]')) {
+            const visible = [...parent.children].filter((c) => targets.has(c as HTMLElement));
+            const col = visible.indexOf(el) % 3;
+            el.style.setProperty('--rv-d', `${col * 90}ms`);
+          }
+          el.dataset.rv = 'wait';
+          reveal.observe(el);
+        }
+
+        // Count up plain whole-number metrics on case-study pages ("55", ">90%", "30 Specs"); the end text is the original.
+        const counter = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            counter.unobserve(e.target);
+            const el = e.target as HTMLElement;
+            const original = el.textContent ?? '';
+            const m = /^(\D*)(\d+)(\D*)$/.exec(original);
+            if (!m) continue;
+            const [, pre, num, post] = m;
+            const end = Number(num);
+            el.style.minWidth = `${el.getBoundingClientRect().width}px`;
+            const t0 = performance.now();
+            const step = (t: number) => {
+              const k = Math.min(1, (t - t0) / 1100);
+              const eased = 1 - Math.pow(1 - k, 3);
+              el.textContent = k < 1 ? `${pre}${Math.round(end * eased)}${post}` : original;
+              if (k < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          }
+        }, { threshold: 0.6 });
+        document.querySelectorAll('[data-metric-value]').forEach((el) => {
+          if (/^\D*([1-9]\d*)\D*$/.test(el.textContent ?? '')) counter.observe(el);
+        });
+
+        // The process pipeline runs once when it comes into view.
+        document.querySelectorAll<HTMLElement>('[data-pipeline]').forEach((pipe) => {
+          pipe.dataset.armed = '';
+          const io = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) { pipe.dataset.run = ''; io.disconnect(); }
+          }, { threshold: 0.45 });
+          io.observe(pipe);
+        });
+      }
+
+      // Pause the finale's looping glow when it is off-screen.
+      if ('IntersectionObserver' in window) {
+        document.querySelectorAll<HTMLElement>('[data-finale]').forEach((el) => {
+          el.dataset.paused = '';
+          new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) delete el.dataset.paused;
+            else el.dataset.paused = '';
+          }).observe(el);
+        });
+      }
+    </script>
   </body>
 </html>

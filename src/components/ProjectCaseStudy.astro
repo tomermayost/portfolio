@@ -78,6 +78,7 @@ const structuredData = buildProjectStructuredData({
         src={withBase(lead.src)}
         alt={lead.alt[locale]}
         class="w-full h-auto block rounded-[14px] border border-line-2"
+        style={`view-transition-name:shot-${project.slug}`}
       />
       <figcaption class="label mt-3">
         {lead.caption[locale]}

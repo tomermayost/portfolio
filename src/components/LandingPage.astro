@@ -125,7 +125,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
   <section id="services" class="wrap pt-24 sm:pt-28 scroll-mt-20">
     <p class="kicker">// {labels.services}</p>
     <h2 class="h2 mt-3">{l.services.heading}</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10" data-rv-group>
       {l.services.items.map((item, i) => (
         <div class="elev-1 card-lift spotlight rounded-[14px] p-6 sm:p-7 [&>*]:relative [&>*]:z-[2]" data-spotlight>
           <span class="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
@@ -163,7 +163,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
         ))}
       </div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>*]:col-span-3 data-[filtered]:md:[&>*]:col-span-1" data-work-grid>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>*]:col-span-3 data-[filtered]:md:[&>*]:col-span-1" data-work-grid data-rv-group>
       {projects.map((project, i) => (
         <ProjectCard project={project} locale={locale} featured={i < 2} wide={isWide(i)} span={bento?.[i]} row={bento ? i === 0 || i === projects.length - 1 : false} reverse={bento ? i === projects.length - 1 : false} mdFull={i === 0} groups={projectGroups[project.slug] ?? []} />
       ))}
@@ -207,10 +207,11 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
   <section id="process" class="wrap pt-24 sm:pt-28 scroll-mt-20">
     <p class="kicker">// {labels.process}</p>
     <h2 class="h2 mt-3">{l.process.heading}</h2>
-    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-10">
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-10" data-pipeline data-no-rv>
       {l.process.steps.map((step, index) => (
-        <li class:list={['border-t-2 pt-5', index === 0 ? 'border-accent' : 'border-line-3']}>
-          <span class="font-mono text-sm text-accent">{l.process.stepLabel} {index + 1}</span>
+        <li class="pipe-step" style={`--i:${index}`}>
+          <span class="pipe-node" aria-hidden="true">✓</span>
+          <span class="pipe-label font-mono text-sm text-accent">{l.process.stepLabel} {index + 1}</span>
           <h3 class="font-semibold text-lg text-fg mt-2">{step.title}</h3>
           <p class="text-muted mt-2 leading-relaxed text-[15.5px]">{step.description}</p>
         </li>
