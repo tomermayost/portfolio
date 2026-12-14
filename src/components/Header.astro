@@ -14,6 +14,7 @@ const t = getTranslations(locale);
 const homeHref = localizePath(locale);
 const switchLangHref = switchLocalePath(currentPath, getAlternateLocale(locale));
 const sections = [
+  { id: 'services', label: t.nav.services },
   { id: 'work', label: t.nav.work },
   { id: 'process', label: t.nav.process },
   { id: 'about', label: t.nav.about },

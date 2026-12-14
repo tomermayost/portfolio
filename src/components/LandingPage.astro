@@ -30,7 +30,7 @@ const projectGroups: Record<string, string[]> = {
   'factory-incident-tracking': ['business'],
   'handover-protocol': ['business', 'products'],
   'stackscore-lab': ['business'],
-  'ai-smart-router': ['ai'],
+  'ai-smart-router': ['ai', 'business'],
   pdf2musescore: ['ai', 'products'],
   'core-surge': ['products'],
   'musicxml-instruments': ['products'],
@@ -93,7 +93,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
       </div>
       <div class="terminal-scan"></div>
       <div class="px-5 sm:px-7 py-6 sm:py-7 font-mono text-[14px] sm:text-[15px] leading-[2.1] min-h-[330px]">
-        <p class="term-line text-faint text-start" dir="ltr" style="--i:0">{l.hero.terminal.command}</p>
+        <p class="term-line text-faint" style="--i:0"><bdi dir="ltr">{l.hero.terminal.command}</bdi></p>
         {l.hero.terminal.checks.map((check, i) => (
           <p class="term-line text-fg-2" style={`--i:${i + 1}`}>
             <span class="text-accent me-2">✓</span>{check}
@@ -163,7 +163,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
         ))}
       </div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>*]:col-span-2" data-work-grid>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>*]:col-span-3" data-work-grid>
       {projects.map((project, i) => (
         <ProjectCard project={project} locale={locale} featured={i < 2} groups={projectGroups[project.slug] ?? []} />
       ))}
@@ -203,11 +203,25 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
     <p class="kicker" aria-hidden="true">// {labels.testimonial}</p>
     <h2 class="sr-only">{l.testimonial.heading}</h2>
     <figure class="mt-6 bg-surface border border-line-2 rounded-[14px] p-7 sm:p-12 max-w-4xl">
-      <span class="font-mono text-accent text-5xl leading-none select-none" aria-hidden="true">“</span>
-      <blockquote dir="ltr" lang="en" class="text-2xl sm:text-[32px] text-fg leading-snug text-start mt-2 font-medium">
-        {l.testimonial.quote}
-      </blockquote>
-      {l.testimonial.translation && <p class="text-muted mt-5 text-lg leading-relaxed">{l.testimonial.translation}</p>}
+      {l.testimonial.translation ? (
+        <>
+          <span class="font-mono text-accent text-5xl leading-none select-none" aria-hidden="true">”</span>
+          <blockquote class="text-2xl sm:text-[32px] text-fg leading-snug mt-2 font-medium">
+            {l.testimonial.translation}
+          </blockquote>
+          <div dir="ltr" lang="en" class="mt-6 flex gap-2 text-start text-muted">
+            <span class="font-mono text-accent/70 text-2xl leading-none select-none" aria-hidden="true">“</span>
+            <p class="text-base sm:text-lg leading-relaxed">{l.testimonial.quote}</p>
+          </div>
+        </>
+      ) : (
+        <>
+          <span class="font-mono text-accent text-5xl leading-none select-none" aria-hidden="true">“</span>
+          <blockquote dir="ltr" lang="en" class="text-2xl sm:text-[32px] text-fg leading-snug text-start mt-2 font-medium">
+            {l.testimonial.quote}
+          </blockquote>
+        </>
+      )}
       <figcaption class="mt-7 pt-5 border-t border-line-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span class="font-semibold text-fg">{l.testimonial.author}</span>
         <span class="label">{l.testimonial.context}</span>

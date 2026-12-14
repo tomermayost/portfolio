@@ -7,6 +7,7 @@ export const en = {
       'Tomer Mayost (תומר מיוסט), freelance software developer. Management systems, web apps with accounts and payments, automations and AI tools for businesses. Built to high-tech standards, directly with the developer.',
   },
   nav: {
+    services: 'What I build',
     work: 'Work',
     process: 'How we work',
     about: 'About',

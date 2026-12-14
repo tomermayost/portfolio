@@ -194,6 +194,21 @@
   50% { opacity: 0; }
 }
 
+/* Mono text falls back to Plex Sans Hebrew for Hebrew letters but keeps the wide mono space;
+   tighten word spacing for Hebrew runs only, never for LTR code. */
+:lang(he) :is(.font-mono, .label, .kicker) {
+  word-spacing: -0.2em;
+}
+:lang(he) :is(.font-mono, .label, .kicker) :is([dir="ltr"], [lang="en"]),
+:lang(he) :is(.font-mono, .label, .kicker)[dir="ltr"] {
+  word-spacing: normal;
+}
+
+/* While a filter is active every card is the same size, so drop the featured title size. */
+[data-work-grid][data-filtered] .card-title-featured {
+  font-size: 1.5rem;
+}
+
 /* Work cards: stack overlay on hover devices, stack line on touch devices. */
 .card-stack-touch { display: none; }
 @media (hover: none) {
