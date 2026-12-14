@@ -564,8 +564,8 @@ const rawProjects: Project[] = [
     name: 'StackScore Lab',
     visibility: 'private',
     status: {
-      he: 'באוויר',
-      en: 'Live',
+      he: 'בפיתוח',
+      en: 'In development',
     },
     category: {
       he: 'אתר תוכן ולידים',
@@ -669,8 +669,8 @@ const rawProjects: Project[] = [
     name: 'musicxml-instruments',
     visibility: 'public',
     status: {
-      he: 'קוד פתוח (MIT)',
-      en: 'Open source (MIT)',
+      he: 'רישיון MIT',
+      en: 'MIT license',
     },
     category: {
       he: 'ספריית קוד פתוח',
