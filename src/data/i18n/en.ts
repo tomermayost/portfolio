@@ -79,6 +79,14 @@ export const en = {
         'Almost any system looks good in a demo. The difference shows six months later: when something breaks on a Friday night, when you need a new feature, when you have ten times the users.',
         'I build the part you do not see to the same standard I built systems at high-tech companies: automated tests, security, backups, error monitoring, and clean, documented code that is easy to maintain and extend.',
       ],
+      toolboxLabel: 'My toolbox',
+      toolbox: [
+        { group: 'Backend', items: ['Kotlin', 'Java', 'Python', 'Go', 'TypeScript'] },
+        { group: 'Web', items: ['React', 'Next.js', 'Astro'] },
+        { group: 'Data', items: ['PostgreSQL', 'Supabase', 'Redis', 'MySQL'] },
+        { group: 'Cloud & infra', items: ['AWS', 'Docker', 'Kubernetes', 'Cloudflare', 'GitHub Actions'] },
+        { group: 'AI', items: ['Claude', 'Gemini', 'OpenAI', 'Ollama', 'Antigravity'] },
+      ],
     },
     work: {
       heading: 'Work',
@@ -126,9 +134,14 @@ export const en = {
     about: {
       heading: 'About me',
       paragraphs: [
-        'I am Tomer Mayost, with a B.Sc. in Computer Science from Tel-Hai College, summa cum laude and on the President’s Honor List. I worked as a backend developer at JFrog, Bond and Waycare, on systems that served real customers around the clock.',
+        'I am Tomer Mayost, with a B.Sc. in Computer Science from Tel-Hai College, summa cum laude and on the President’s Honor List, and a practical engineering diploma in electronics from Braude College, also with highest honors. Before going independent I worked at high-tech companies:',
         'During my degree I built Python automation tools in a student position at Mellanox, and lectured on electrical theory and electronics in Tel-Hai’s practical engineering program. A habit stayed with me from there: explaining complex things in plain language.',
         'Today I am independent and build systems for businesses. Alongside that I develop PDF2MuseScore, a free app for musicians on the Microsoft Store.',
+      ],
+      experience: [
+        { company: 'Waycare', text: 'Senior backend engineer. I built systems from design to production, owned their reliability and monitoring, and mentored developers.' },
+        { company: 'Bond', text: 'One of the first engineers at the startup. I built the server infrastructure from scratch, including integrations with services like Auth0 and Twilio.' },
+        { company: 'JFrog', text: 'Development on a large-scale platform that many companies rely on, held to high security and reliability standards.' },
       ],
       photoAlt: 'Tomer Mayost',
     },

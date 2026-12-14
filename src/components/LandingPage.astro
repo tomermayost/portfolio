@@ -195,6 +195,23 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
       </div>
       <div class="space-y-5">
         {l.engineering.paragraphs.map((p) => <p class="text-lg text-fg-2 leading-relaxed">{p}</p>)}
+        <div class="pt-6 mt-2 border-t border-line-2" data-toolbox>
+          <p class="label">{l.engineering.toolboxLabel}</p>
+          <dl class="mt-4 grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-6 gap-y-3 items-baseline">
+            {l.engineering.toolbox.map((g) => (
+              <>
+                <dt class="font-mono text-[13px] text-accent">{g.group}</dt>
+                <dd class="-mt-1.5 sm:mt-0">
+                  <ul class="flex flex-wrap gap-1.5">
+                    {g.items.map((tech) => (
+                      <li dir="ltr" class="font-mono text-[13px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </>
+            ))}
+          </dl>
+        </div>
       </div>
     </div>
   </section>
@@ -260,7 +277,15 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
       <div class="max-w-2xl">
         <p class="kicker">// {labels.about}</p>
         <h2 class="h2 mt-3">{l.about.heading}</h2>
-        {l.about.paragraphs.map((p) => <p class="text-lg text-fg-2 leading-relaxed mt-4">{p}</p>)}
+        <p class="text-lg text-fg-2 leading-relaxed mt-4">{l.about.paragraphs[0]}</p>
+        <ul class="mt-4 space-y-3 border-s-2 border-line-3 ps-5" data-about-experience>
+          {l.about.experience.map((e) => (
+            <li class="text-lg text-fg-2 leading-relaxed">
+              <bdi dir="ltr" class="font-semibold text-fg">{e.company}</bdi><span class="text-faint" aria-hidden="true"> · </span>{e.text}
+            </li>
+          ))}
+        </ul>
+        {l.about.paragraphs.slice(1).map((p) => <p class="text-lg text-fg-2 leading-relaxed mt-4">{p}</p>)}
       </div>
     </div>
   </section>
