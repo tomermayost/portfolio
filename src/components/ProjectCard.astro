@@ -7,30 +7,38 @@ interface Props {
   project: Project;
   locale: Locale;
   featured?: boolean;
+  /** Landing-page filter groups (business / ai / products). Presentation only. */
+  groups?: string[];
 }
 
-const { project, locale, featured = false } = Astro.props;
+const { project, locale, featured = false, groups = [] } = Astro.props;
 const t = getTranslations(locale);
 const pitch = project.audiences.freelance?.pitch[locale] ?? project.summary[locale];
 const previewSrc = project.media[0]?.src ?? project.diagramSrc;
 const previewAlt = project.media[0]?.alt[locale] ?? project.diagramAlt[locale];
-// Real screenshots fill the frame; diagrams and logos are shown whole.
+// Real screenshots fill the frame; diagrams and logos are shown whole on a light panel.
 const isFullBleedScreenshot = /\.(webp|png)$/.test(previewSrc) && !previewSrc.endsWith('og-image.png');
 const isDemoPreview = project.media[0]?.demo ?? false;
 const caseStudyHref = localizePath(locale, `projects/${project.slug}`);
+const stackLine = project.stack.join(' · ');
 ---
 
 <article
   data-project-card
   data-project-slug={project.slug}
   data-filter-tags={project.filterTags.join('|')}
-  class="group flex flex-col print-break-avoid"
+  data-groups={groups.join(' ')}
+  class:list={[
+    'group relative flex flex-col bg-surface border border-line-2 rounded-[14px] overflow-hidden print-break-avoid',
+    'transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent focus-within:border-accent',
+    featured ? 'lg:col-span-3' : 'lg:col-span-2',
+  ]}
 >
   <a
     href={caseStudyHref}
     class:list={[
-      'relative block border border-rule overflow-hidden aspect-[16/10]',
-      isFullBleedScreenshot ? 'bg-ink' : 'bg-paper-deep p-4',
+      'relative block overflow-hidden aspect-[16/10] border-b border-line-2',
+      isFullBleedScreenshot ? 'bg-band' : 'bg-[#e8ecef] p-5',
     ]}
     tabindex="-1"
     aria-hidden="true"
@@ -38,38 +46,57 @@ const caseStudyHref = localizePath(locale, `projects/${project.slug}`);
     <img
       src={withBase(previewSrc)}
       alt={previewAlt}
+      width="1600"
+      height="1000"
       loading="lazy"
+      decoding="async"
       class:list={[
-        'w-full h-full transition-transform duration-500 group-hover:scale-[1.015]',
+        'w-full h-full transition-transform duration-500 group-hover:scale-[1.04]',
         isFullBleedScreenshot ? 'object-cover object-top' : 'object-contain',
       ]}
     />
+    <div
+      class="card-overlay absolute inset-0 flex flex-col justify-end gap-2 p-5 bg-[rgba(8,10,12,0.9)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+      dir="ltr"
+    >
+      <span class="font-mono text-[12px] text-faint">// {t.landing.work.underTheHood}</span>
+      <span class="font-mono text-[13px] leading-relaxed text-accent">{stackLine}</span>
+    </div>
     {isDemoPreview && (
-      <span class="absolute bottom-2 start-2 px-2 py-0.5 bg-paper text-ink text-xs font-mono">
+      <span class="absolute top-3 start-3 px-2 py-0.5 rounded bg-bg/90 border border-line-3 text-fg-2 text-xs font-mono">
         {t.project.demoData}
       </span>
     )}
   </a>
 
-  <p class="label mt-4">
-    {project.category[locale]} · {project.status[locale]}
-  </p>
-  <h3 class:list={['font-serif font-bold text-ink mt-1', featured ? 'text-3xl' : 'text-2xl']}>
-    <a href={caseStudyHref} class="hover:text-signal transition-colors">{project.name}</a>
-  </h3>
-  <p class="text-ink-soft mt-2 leading-relaxed">{pitch}</p>
+  <div class="flex flex-col flex-1 p-5 sm:p-6">
+    <p class="label">
+      {project.category[locale]} <span class="text-faint-2" aria-hidden="true">/</span> {project.status[locale]}
+    </p>
+    <h3 class:list={['font-bold text-fg mt-2 leading-snug', featured ? 'text-2xl sm:text-[28px]' : 'text-xl sm:text-2xl']}>
+      <a href={caseStudyHref} class="hover:text-accent transition-colors after:absolute after:inset-0 after:content-['']">
+        {project.name}
+      </a>
+    </h3>
+    <p class="text-muted mt-2 leading-relaxed">{pitch}</p>
+    <p class="card-stack-touch font-mono text-[12.5px] text-accent/90 mt-3 leading-relaxed text-start" dir="ltr" aria-hidden="true">
+      {stackLine}
+    </p>
 
-  <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px]">
-    <a href={caseStudyHref} class="font-semibold text-ink link-underline">{t.project.viewCaseStudy}</a>
-    {project.links.storeUrl && (
-      <a href={project.links.storeUrl} target="_blank" rel="noopener noreferrer" class="text-ink-soft link-underline">
-        {t.project.storeCta}
+    <div class="mt-auto pt-4 flex flex-wrap items-center gap-x-5 text-[15px] relative z-10">
+      <a href={caseStudyHref} class="inline-flex items-center min-h-11 font-semibold text-accent hover:text-accent-hover">
+        {t.project.viewCaseStudy} <span class="ms-1.5 rtl:-scale-x-100 inline-block" aria-hidden="true">→</span>
       </a>
-    )}
-    {project.links.repoUrl && (
-      <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" class="text-ink-soft link-underline">
-        {t.project.githubCta}
-      </a>
-    )}
+      {project.links.storeUrl && (
+        <a href={project.links.storeUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
+          {t.project.storeCta}
+        </a>
+      )}
+      {project.links.repoUrl && (
+        <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
+          {t.project.githubCta}
+        </a>
+      )}
+    </div>
   </div>
 </article>

@@ -22,6 +22,25 @@ export const en = {
         'I spent years as a developer at companies like JFrog and Waycare. Now I build management systems, web apps with accounts and payments, automations and AI tools for businesses. You work directly with me, from the spec until the system is live.',
       primaryCta: 'Book a first call',
       secondaryCta: 'See the work',
+      terminal: {
+        title: 'release / your-business-system',
+        command: '$ deploy --env production',
+        checks: ['Automated tests passed', 'Security check', 'Backups configured', 'Error monitoring active', 'Clean, documented code'],
+        live: 'System is live',
+      },
+    },
+    experience: {
+      label: 'High-tech experience',
+      companies: ['JFrog', 'Waycare', 'Bond'],
+    },
+    sectionLabels: {
+      services: 'services',
+      engineering: 'engineering',
+      work: 'projects',
+      testimonial: 'testimonial',
+      process: 'process',
+      about: 'about',
+      contact: 'contact',
     },
     services: {
       heading: 'What I build',
@@ -54,9 +73,18 @@ export const en = {
     work: {
       heading: 'Work',
       subheading: 'Products and systems I have built. Some are private, and I am happy to walk you through those on a call.',
+      filtersLabel: 'Filter work',
+      filters: {
+        all: 'All',
+        business: 'For businesses',
+        ai: 'AI',
+        products: 'My products',
+      },
+      underTheHood: 'Under the hood',
     },
     process: {
       heading: 'How we work',
+      stepLabel: 'Step',
       steps: [
         {
           title: 'First call',

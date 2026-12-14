@@ -22,6 +22,25 @@ export const he = {
         'עבדתי שנים כמפתח בחברות כמו JFrog ו־Waycare. היום אני בונה לעסקים מערכות ניהול, אתרים עם משתמשים ותשלומים, אוטומציות וכלי AI. אתם עובדים ישירות מולי, מהאפיון ועד שהמערכת באוויר.',
       primaryCta: 'לשיחה ראשונה',
       secondaryCta: 'לעבודות',
+      terminal: {
+        title: 'release / your-business-system',
+        command: '$ deploy --env production',
+        checks: ['בדיקות אוטומטיות עברו', 'בדיקת אבטחה', 'גיבויים מוגדרים', 'ניטור תקלות פעיל', 'קוד מסודר ומתועד'],
+        live: 'המערכת באוויר',
+      },
+    },
+    experience: {
+      label: 'ניסיון בחברות הייטק',
+      companies: ['JFrog', 'Waycare', 'Bond'],
+    },
+    sectionLabels: {
+      services: 'שירותים',
+      engineering: 'הנדסה',
+      work: 'פרויקטים',
+      testimonial: 'המלצה',
+      process: 'תהליך',
+      about: 'עליי',
+      contact: 'יצירת קשר',
     },
     services: {
       heading: 'מה אני בונה',
@@ -54,9 +73,18 @@ export const he = {
     work: {
       heading: 'עבודות',
       subheading: 'מוצרים ומערכות שבניתי. חלקם פרטיים, ועליהם אפשר לעבור יחד בשיחה.',
+      filtersLabel: 'סינון עבודות',
+      filters: {
+        all: 'הכל',
+        business: 'לעסקים',
+        ai: 'AI',
+        products: 'מוצרים שלי',
+      },
+      underTheHood: 'מתחת למכסה המנוע',
     },
     process: {
       heading: 'איך עובדים',
+      stepLabel: 'שלב',
       steps: [
         {
           title: 'שיחה ראשונה',

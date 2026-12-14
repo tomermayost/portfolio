@@ -17,16 +17,30 @@ interface Props {
 const { locale, currentPath } = Astro.props;
 const t = getTranslations(locale);
 const l = t.landing;
+const labels = l.sectionLabels;
 const projects = getLandingProjects();
-const [first, second, ...rest] = projects;
 
-// Two real screens in the hero, so the first thing a visitor sees is work, not decoration.
-const heroShots = [
-  { src: '/images/projects/factory-incident-tracking/dashboard-desktop.webp', slug: 'factory-incident-tracking' },
-  { src: '/images/projects/handover-protocol/new-handover-form-desktop.webp', slug: 'handover-protocol' },
+// Headline is split at its first comma so the second half can carry the accent colour.
+const commaAt = l.hero.headline.indexOf(',');
+const headlineLead = commaAt > 0 ? l.hero.headline.slice(0, commaAt + 1) : l.hero.headline;
+const headlineAccent = commaAt > 0 ? l.hero.headline.slice(commaAt + 1) : '';
+
+// Presentation-only grouping for the client-side filter tabs on the landing page.
+const projectGroups: Record<string, string[]> = {
+  'factory-incident-tracking': ['business'],
+  'handover-protocol': ['business', 'products'],
+  'stackscore-lab': ['business'],
+  'ai-smart-router': ['ai'],
+  pdf2musescore: ['ai', 'products'],
+  'core-surge': ['products'],
+  'musicxml-instruments': ['products'],
+};
+const filters = [
+  { id: 'all', label: l.work.filters.all },
+  { id: 'business', label: l.work.filters.business },
+  { id: 'ai', label: l.work.filters.ai },
+  { id: 'products', label: l.work.filters.products },
 ];
-const heroAlt = (slug: string) =>
-  projects.find((p) => p.slug === slug)?.media[0]?.alt[locale] ?? '';
 
 const site = Astro.site ?? new URL('https://tomermayost.github.io');
 const absolute = (path: string) => new URL(withBase(path), site).href;
@@ -42,119 +56,208 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
 
 <BaseLayout locale={locale} title={t.meta.siteTitle} description={t.meta.siteDescription} currentPath={currentPath}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
-  <section class="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center pt-6 sm:pt-14 pb-16" data-testid="hero">
+
+  <!-- Hero -->
+  <section class="wrap grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-14 items-center pt-12 sm:pt-20 pb-16 sm:pb-24" data-testid="hero">
     <div>
-      <h1 class="font-serif font-bold text-[2.6rem] sm:text-6xl leading-[1.08] tracking-tight text-ink">
-        <span class="label block mb-5" data-testid="hero-name">
-          {siteContact.name[locale]} <span lang={otherLocale}>· {siteContact.name[otherLocale]}</span>
-        </span>
-        {l.hero.headline}
-      </h1>
-      <p class="text-lg sm:text-xl text-ink-soft mt-6 max-w-xl leading-relaxed">{l.hero.subheadline}</p>
-      <div class="flex flex-wrap items-center gap-x-7 gap-y-4 mt-9">
-        <a
-          href="#contact"
-          data-testid="hero-cta"
-          class="px-6 py-3.5 bg-ink hover:bg-signal text-paper font-semibold transition-colors"
+      <h1 class="font-bold text-fg text-[clamp(40px,5.6vw,72px)] leading-[1.06] tracking-tight">
+        <span
+          class="inline-flex items-center gap-2.5 mb-7 px-3.5 py-1.5 rounded-full border border-line-3 bg-surface/70 font-mono text-[13px] font-normal tracking-normal leading-normal text-fg-2"
+          data-testid="hero-name"
         >
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>{siteContact.name[locale]} <span lang={otherLocale}>· {siteContact.name[otherLocale]}</span></span>
+        </span>
+        <span class="block">
+          {headlineLead}
+          {headlineAccent && <span class="text-accent">{headlineAccent}</span>}
+        </span>
+      </h1>
+      <p class="text-lg sm:text-xl text-muted mt-6 max-w-xl leading-relaxed">{l.hero.subheadline}</p>
+      <div class="flex flex-wrap items-center gap-3 mt-9">
+        <a href="#contact" data-testid="hero-cta" class="btn btn-primary text-[16px]">
           {l.hero.primaryCta}
         </a>
-        <a href="#work" class="font-semibold text-ink link-underline">{l.hero.secondaryCta}</a>
+        <a href="#work" class="btn btn-outline text-[16px]">{l.hero.secondaryCta}</a>
       </div>
     </div>
-    <div class="relative hidden sm:block h-[340px] lg:h-[400px]" aria-hidden="true">
-      <img
-        src={withBase(heroShots[0].src)}
-        alt={heroAlt(heroShots[0].slug)}
-        class="absolute top-0 end-0 w-[88%] border border-ink/15 shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-20px_rgba(27,26,23,0.35)]"
-      />
-      <img
-        src={withBase(heroShots[1].src)}
-        alt={heroAlt(heroShots[1].slug)}
-        class="absolute bottom-0 start-0 w-[62%] border border-ink/15 shadow-[0_1px_0_rgba(0,0,0,0.04),0_20px_40px_-20px_rgba(27,26,23,0.35)]"
-      />
+
+    <div class="terminal" aria-hidden="true">
+      <div class="flex items-center gap-3 px-4 h-11 border-b border-line-2 bg-band/60">
+        <span class="flex gap-1.5">
+          <span class="size-2.5 rounded-full bg-line-3"></span>
+          <span class="size-2.5 rounded-full bg-line-3"></span>
+          <span class="size-2.5 rounded-full bg-line-3"></span>
+        </span>
+        <span class="font-mono text-[12px] text-faint truncate" dir="ltr">{l.hero.terminal.title}</span>
+      </div>
+      <div class="terminal-scan"></div>
+      <div class="px-5 sm:px-7 py-6 sm:py-7 font-mono text-[14px] sm:text-[15px] leading-[2.1] min-h-[330px]">
+        <p class="term-line text-faint text-start" dir="ltr" style="--i:0">{l.hero.terminal.command}</p>
+        {l.hero.terminal.checks.map((check, i) => (
+          <p class="term-line text-fg-2" style={`--i:${i + 1}`}>
+            <span class="text-accent me-2">✓</span>{check}
+          </p>
+        ))}
+        <p class="term-line border-t border-dashed border-line-3 mt-3 pt-3 text-accent font-medium" style={`--i:${l.hero.terminal.checks.length + 1}`}>
+          <span class="me-2">●</span>{l.hero.terminal.live}<span class="cursor"></span>
+        </p>
+      </div>
     </div>
   </section>
 
-  <section id="services" class="border-t border-rule pt-10 scroll-mt-20">
-    <p class="label">{l.services.heading}</p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-14 gap-y-10 mt-6">
-      {l.services.items.map((item) => (
-        <div>
-          <h3 class="font-serif font-bold text-2xl text-ink">{item.title}</h3>
-          <p class="text-ink-soft mt-2 leading-relaxed max-w-md">{item.description}</p>
+  <!-- Experience strip -->
+  <div class="bg-band border-y border-line">
+    <div class="wrap py-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10">
+      <p class="label shrink-0">{l.experience.label}</p>
+      <p class="font-mono font-medium text-2xl sm:text-3xl text-fg-2 tracking-tight flex flex-wrap items-center gap-x-5" dir="ltr">
+        {l.experience.companies.map((name, i) => (
+          <>
+            {i > 0 && <span class="text-faint-2" aria-hidden="true">·</span>}
+            <span>{name}</span>
+          </>
+        ))}
+      </p>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services" class="wrap pt-24 sm:pt-28 scroll-mt-20">
+    <p class="kicker">// {labels.services}</p>
+    <h2 class="h2 mt-3">{l.services.heading}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line-2 border border-line-2 rounded-[14px] overflow-hidden mt-10">
+      {l.services.items.map((item, i) => (
+        <div class="bg-surface p-6 sm:p-7">
+          <span class="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="font-semibold text-lg text-fg mt-4 leading-snug">{item.title}</h3>
+          <p class="text-muted mt-2 leading-relaxed text-[15.5px]">{item.description}</p>
         </div>
       ))}
     </div>
   </section>
 
-  <section id="engineering" class="mt-20 bg-paper-deep px-6 py-12 sm:px-12 sm:py-16">
-    <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink max-w-2xl">{l.engineering.heading}</h2>
-    <div class="grid md:grid-cols-2 gap-8 mt-6">
-      {l.engineering.paragraphs.map((p) => <p class="text-lg text-ink-soft leading-relaxed">{p}</p>)}
+  <!-- Work -->
+  <section id="work" class="wrap pt-24 sm:pt-28 scroll-mt-20">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <p class="kicker">// {labels.work}</p>
+        <h2 class="h2 mt-3">{l.work.heading}</h2>
+        <p class="text-muted mt-3 max-w-xl leading-relaxed">{l.work.subheading}</p>
+      </div>
+      <div
+        role="group"
+        aria-label={l.work.filtersLabel}
+        class="inline-flex flex-wrap self-start lg:self-end p-1 gap-1 rounded-[10px] border border-line-2 bg-surface no-print"
+        data-work-filters
+        hidden
+      >
+        {filters.map((f, i) => (
+          <button
+            type="button"
+            data-filter={f.id}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="min-h-11 px-4 rounded-[7px] text-[14.5px] font-medium text-muted hover:text-fg transition-colors aria-pressed:bg-accent aria-pressed:text-on-accent"
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>*]:col-span-2" data-work-grid>
+      {projects.map((project, i) => (
+        <ProjectCard project={project} locale={locale} featured={i < 2} groups={projectGroups[project.slug] ?? []} />
+      ))}
     </div>
   </section>
 
-  <section id="work" class="mt-24 scroll-mt-20">
-    <div class="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4">
-      <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink">{l.work.heading}</h2>
-      <p class="text-ink-soft max-w-md">{l.work.subheading}</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14 mt-10">
-      <ProjectCard project={first} locale={locale} featured />
-      <ProjectCard project={second} locale={locale} featured />
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 mt-14">
-      {rest.map((project) => <ProjectCard project={project} locale={locale} />)}
+  <!-- Engineering -->
+  <section id="engineering" class="mt-24 sm:mt-28 bg-band border-y border-line">
+    <div class="wrap py-16 sm:py-20 grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-16">
+      <div>
+        <p class="kicker">// {labels.engineering}</p>
+        <h2 class="h2 mt-3 max-w-md">{l.engineering.heading}</h2>
+      </div>
+      <div class="space-y-5">
+        {l.engineering.paragraphs.map((p) => <p class="text-lg text-fg-2 leading-relaxed">{p}</p>)}
+      </div>
     </div>
   </section>
 
-  <section id="testimonial" class="mt-28 max-w-4xl" data-testid="testimonial">
-    <h2 class="sr-only">{l.testimonial.heading}</h2>
-    <figure>
-      <span class="font-serif text-signal text-7xl leading-none select-none" aria-hidden="true">“</span>
-      <blockquote dir="ltr" lang="en" class="font-serif text-2xl sm:text-4xl text-ink leading-snug text-start -mt-6">
-        {l.testimonial.quote}
-      </blockquote>
-      {l.testimonial.translation && <p class="text-ink-soft mt-4 text-lg">{l.testimonial.translation}</p>}
-      <figcaption class="mt-6 text-ink-soft">
-        <span class="font-semibold text-ink">{l.testimonial.author}</span>
-        <span class="label ms-2">{l.testimonial.context}</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section id="process" class="mt-28 scroll-mt-20">
-    <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink">{l.process.heading}</h2>
+  <!-- Process -->
+  <section id="process" class="wrap pt-24 sm:pt-28 scroll-mt-20">
+    <p class="kicker">// {labels.process}</p>
+    <h2 class="h2 mt-3">{l.process.heading}</h2>
     <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-10">
       {l.process.steps.map((step, index) => (
-        <li class="border-t-2 border-ink pt-4">
-          <span class="label">{String(index + 1).padStart(2, '0')}</span>
-          <h3 class="font-semibold text-lg text-ink mt-1">{step.title}</h3>
-          <p class="text-ink-soft mt-2 leading-relaxed">{step.description}</p>
+        <li class:list={['border-t-2 pt-5', index === 0 ? 'border-accent' : 'border-line-3']}>
+          <span class="font-mono text-sm text-accent">{l.process.stepLabel} {index + 1}</span>
+          <h3 class="font-semibold text-lg text-fg mt-2">{step.title}</h3>
+          <p class="text-muted mt-2 leading-relaxed text-[15.5px]">{step.description}</p>
         </li>
       ))}
     </ol>
   </section>
 
-  <section id="about" class="mt-28 scroll-mt-20 grid md:grid-cols-[1fr_2fr] gap-8 border-t border-rule pt-10">
-    <div>
-      <h2 class="font-serif font-bold text-4xl text-ink">{l.about.heading}</h2>
+  <!-- Testimonial -->
+  <section id="testimonial" class="wrap pt-24 sm:pt-28" data-testid="testimonial">
+    <p class="kicker" aria-hidden="true">// {labels.testimonial}</p>
+    <h2 class="sr-only">{l.testimonial.heading}</h2>
+    <figure class="mt-6 bg-surface border border-line-2 rounded-[14px] p-7 sm:p-12 max-w-4xl">
+      <span class="font-mono text-accent text-5xl leading-none select-none" aria-hidden="true">“</span>
+      <blockquote dir="ltr" lang="en" class="text-2xl sm:text-[32px] text-fg leading-snug text-start mt-2 font-medium">
+        {l.testimonial.quote}
+      </blockquote>
+      {l.testimonial.translation && <p class="text-muted mt-5 text-lg leading-relaxed">{l.testimonial.translation}</p>}
+      <figcaption class="mt-7 pt-5 border-t border-line-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="font-semibold text-fg">{l.testimonial.author}</span>
+        <span class="label">{l.testimonial.context}</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="wrap pt-24 sm:pt-28 pb-24 scroll-mt-20">
+    <div class="grid md:grid-cols-[auto_1fr] gap-8 md:gap-14 items-start">
       <img
         src={withBase('/images/about/tomer.webp')}
         alt={l.about.photoAlt}
         width="864"
         height="1080"
         loading="lazy"
-        class="mt-6 w-40 sm:w-48 aspect-[4/5] object-cover border border-rule"
+        decoding="async"
+        class="w-[150px] aspect-[4/5] object-cover rounded-[12px] border border-line-3"
       />
-    </div>
-    <div class="max-w-2xl md:pt-16">
-      {l.about.paragraphs.map((p) => <p class="text-lg text-ink-soft leading-relaxed mt-3 first:mt-0">{p}</p>)}
+      <div class="max-w-2xl">
+        <p class="kicker">// {labels.about}</p>
+        <h2 class="h2 mt-3">{l.about.heading}</h2>
+        {l.about.paragraphs.map((p) => <p class="text-lg text-fg-2 leading-relaxed mt-4">{p}</p>)}
+      </div>
     </div>
   </section>
 
   <div id="contact" class="scroll-mt-20">
-    <ContactBlock locale={locale} title={l.contact.heading} description={l.contact.description} />
+    <ContactBlock locale={locale} title={l.contact.heading} description={l.contact.description} label={labels.contact} />
   </div>
 </BaseLayout>
+
+<script>
+  // Client-side filter for the work grid. Every card stays in the HTML; this only toggles visibility.
+  const tabs = document.querySelector<HTMLElement>('[data-work-filters]');
+  const grid = document.querySelector<HTMLElement>('[data-work-grid]');
+  if (tabs && grid) {
+    tabs.hidden = false;
+    const buttons = Array.from(tabs.querySelectorAll<HTMLButtonElement>('button[data-filter]'));
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-project-card]'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter ?? 'all';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        grid.toggleAttribute('data-filtered', filter !== 'all');
+        cards.forEach((card) => {
+          const groups = (card.dataset.groups ?? '').split(' ');
+          card.hidden = filter !== 'all' && !groups.includes(filter);
+        });
+      });
+    });
+  }
+</script>
