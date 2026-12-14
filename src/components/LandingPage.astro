@@ -124,14 +124,14 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
 
   <!-- Experience strip -->
   <div class="bg-band border-y border-line">
-    <div class="wrap py-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-10">
+    <div class="wrap py-7 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-10">
       <p class="label shrink-0">{l.experience.label}</p>
-      <p class="font-mono font-medium text-2xl sm:text-3xl text-fg-2 tracking-tight flex flex-wrap items-center gap-x-5" dir="ltr">
+      <p class="font-mono font-medium text-2xl lg:text-3xl text-fg-2 tracking-tight grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:items-center sm:gap-x-5">
         {l.experience.companies.map((name, i) => (
-          <>
-            {i > 0 && <span class="text-faint-2" aria-hidden="true">·</span>}
+          <span class="inline-flex items-center gap-x-5 whitespace-nowrap">
+            {i > 0 && <span class="hidden sm:inline text-faint-2" aria-hidden="true">·</span>}
             <span>{name}</span>
-          </>
+          </span>
         ))}
       </p>
     </div>

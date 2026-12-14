@@ -33,7 +33,7 @@ export const en = {
     },
     experience: {
       label: 'High-tech experience',
-      companies: ['JFrog', 'Waycare', 'Bond'],
+      companies: ['JFrog', 'Waycare', 'Bond', 'Mellanox'],
     },
     sectionLabels: {
       services: 'services',

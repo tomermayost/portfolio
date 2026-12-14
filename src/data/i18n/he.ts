@@ -33,7 +33,7 @@ export const he = {
     },
     experience: {
       label: 'ניסיון בחברות הייטק',
-      companies: ['JFrog', 'Waycare', 'Bond'],
+      companies: ['JFrog', 'Waycare', 'Bond', 'Mellanox'],
     },
     sectionLabels: {
       services: 'שירותים',
