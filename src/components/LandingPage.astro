@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import ContactBlock from '@/components/ContactBlock.astro';
+import HeroSystem from '@/components/HeroSystem.astro';
+import EngineeringXray from '@/components/EngineeringXray.astro';
 import { getTranslations } from '@/lib/i18n';
 import { getLandingProjects } from '@/lib/projects';
 import { canonicalPath, withBase } from '@/lib/url';
@@ -40,6 +42,8 @@ const projectGroups: Record<string, string[]> = {
 const restCount = Math.max(projects.length - 2, 0);
 const wideTail = restCount % 3 === 2 ? 2 : 0;
 const isWide = (i: number) => i < 2 || i >= projects.length - wideTail;
+// Bento at lg for the current seven projects: a wide feature row, 3+3, 2+2+2, and a closing feature row.
+const bento: (2 | 3 | 4 | 6)[] | null = projects.length === 7 ? [6, 3, 3, 2, 2, 2, 6] : null;
 
 const filters = [
   { id: 'all', label: l.work.filters.all },
@@ -64,61 +68,41 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
 
   <!-- Hero -->
-  <section class="wrap grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-center pt-[clamp(40px,6vw,88px)] pb-[clamp(56px,7vw,104px)]" data-testid="hero">
-    <div>
-      <h1 class="font-bold text-fg text-[clamp(38px,4.3vw,60px)] leading-[1.08] tracking-tight">
-        <span
-          class="inline-flex items-center gap-2.5 mb-7 px-4 py-2 rounded-full elev-1 text-[15px] font-medium tracking-normal leading-normal text-fg-2"
-          data-testid="hero-name"
-        >
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span class:list={[locale === 'en' && 'font-mono text-[14px]']}>{siteContact.name[locale]}</span>
-          <span class="text-faint-2" aria-hidden="true">·</span>
-          <span lang={otherLocale} class:list={[otherLocale === 'en' && 'font-mono text-[14px]', 'text-muted']}>{siteContact.name[otherLocale]}</span>
-        </span>
-        <span class="block">
-          {locale === 'he' && headlineLead.includes(',') ? (
-            <>
-              {headlineLead.slice(0, headlineLead.indexOf(',') + 1)}
-              <br />
-              {headlineLead.slice(headlineLead.indexOf(',') + 1).trim()}{' '}
-            </>
-          ) : (
-            headlineLead
-          )}
-          {headlineAccent && <span class="block text-accent sm:whitespace-nowrap">{headlineAccent}</span>}
-        </span>
-      </h1>
-      <p class="text-lg sm:text-xl text-muted mt-6 max-w-xl leading-relaxed">{l.hero.subheadline}</p>
-      <div class="flex flex-wrap items-center gap-3 mt-9">
-        <a href="#contact" data-testid="hero-cta" class="btn btn-primary text-[16px]">
-          {l.hero.primaryCta}
-        </a>
-        <a href="#work" class="btn btn-outline text-[16px]">{l.hero.secondaryCta}</a>
+  <section class="wrap pt-[clamp(28px,4vw,56px)] pb-[clamp(72px,8vw,120px)]" data-testid="hero">
+    <h1 class="font-bold text-fg text-[clamp(40px,6.1vw,88px)] leading-[1.02] tracking-[-0.03em]">
+      <span
+        class="inline-flex items-center gap-2.5 mb-7 px-4 py-2 rounded-full elev-1 text-[15px] font-medium tracking-normal leading-normal text-fg-2"
+        data-testid="hero-name"
+      >
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class:list={[locale === 'en' && 'font-mono text-[14px]']}>{siteContact.name[locale]}</span>
+        <span class="text-faint-2" aria-hidden="true">·</span>
+        <span lang={otherLocale} class:list={[otherLocale === 'en' && 'font-mono text-[14px]', 'text-muted']}>{siteContact.name[otherLocale]}</span>
+      </span>
+      <span class="block [text-wrap:balance]">
+        {locale === 'he' && headlineLead.includes(',') ? (
+          <>
+            {headlineLead.slice(0, headlineLead.indexOf(',') + 1)}
+            <br />
+            {headlineLead.slice(headlineLead.indexOf(',') + 1).trim()}{' '}
+          </>
+        ) : (
+          headlineLead
+        )}
+        {headlineAccent && <span class="block accent-fill sm:whitespace-nowrap pb-[0.06em]">{headlineAccent}</span>}
+      </span>
+    </h1>
+    <div class="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-10 lg:gap-16 items-start mt-8 lg:mt-12">
+      <div class="lg:pt-4">
+        <p class="text-lg sm:text-xl text-muted max-w-xl leading-relaxed">{l.hero.subheadline}</p>
+        <div class="flex flex-wrap items-center gap-3 mt-9">
+          <a href="#contact" data-testid="hero-cta" class="btn btn-primary text-[16px]">
+            {l.hero.primaryCta}
+          </a>
+          <a href="#work" class="btn btn-outline text-[16px]">{l.hero.secondaryCta}</a>
+        </div>
       </div>
-    </div>
-
-    <div class="terminal" aria-hidden="true">
-      <div class="flex items-center gap-3 px-4 h-11 border-b border-line-2 bg-band/60">
-        <span class="flex gap-1.5">
-          <span class="size-2.5 rounded-full bg-line-3"></span>
-          <span class="size-2.5 rounded-full bg-line-3"></span>
-          <span class="size-2.5 rounded-full bg-line-3"></span>
-        </span>
-        <span class="font-mono text-[12px] text-faint truncate" dir="ltr">{l.hero.terminal.title}</span>
-      </div>
-      <div class="terminal-scan"></div>
-      <div class="px-5 sm:px-7 py-6 sm:py-7 font-mono text-[14px] sm:text-[15px] leading-[2.1]">
-        <p class="term-line text-faint" style="--i:0"><bdi dir="ltr">{l.hero.terminal.command}</bdi></p>
-        {l.hero.terminal.checks.map((check, i) => (
-          <p class="term-line text-fg-2" style={`--i:${i + 1}`}>
-            <span class="text-accent me-2">✓</span>{check}
-          </p>
-        ))}
-        <p class="term-line border-t border-dashed border-line-3 mt-3 pt-3 text-accent font-medium" style={`--i:${l.hero.terminal.checks.length + 1}`}>
-          <span class="me-2">●</span>{l.hero.terminal.live}<span class="cursor"></span>
-        </p>
-      </div>
+      <HeroSystem locale={locale} labels={l.hero.system} terminal={l.hero.terminal} />
     </div>
   </section>
 
@@ -179,16 +163,16 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
         ))}
       </div>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>*]:col-span-3" data-work-grid>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>*]:col-span-3 data-[filtered]:md:[&>*]:col-span-1" data-work-grid>
       {projects.map((project, i) => (
-        <ProjectCard project={project} locale={locale} featured={i < 2} wide={isWide(i)} groups={projectGroups[project.slug] ?? []} />
+        <ProjectCard project={project} locale={locale} featured={i < 2} wide={isWide(i)} span={bento?.[i]} row={bento ? i === 0 || i === projects.length - 1 : false} reverse={bento ? i === projects.length - 1 : false} mdFull={i === 0} groups={projectGroups[project.slug] ?? []} />
       ))}
     </div>
   </section>
 
   <!-- Engineering -->
   <section id="engineering" class="mt-24 sm:mt-28 bg-band border-y border-line">
-    <div class="wrap py-16 sm:py-20 grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-16">
+    <div class="wrap pt-16 sm:pt-20 grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-16">
       <div>
         <p class="kicker">// {labels.engineering}</p>
         <h2 class="h2 mt-3 max-w-md">{l.engineering.heading}</h2>
@@ -213,6 +197,9 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
           </dl>
         </div>
       </div>
+    </div>
+    <div class="wrap pb-16 sm:pb-20">
+      <EngineeringXray locale={locale} hint={l.engineering.xray.hint} layers={l.engineering.xray.layers} kicker={l.work.underTheHood} />
     </div>
   </section>
 
@@ -324,6 +311,11 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
       const r = el.getBoundingClientRect();
       el.style.setProperty('--mx', `${e.clientX - r.left}px`);
       el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      if (el.hasAttribute('data-tilt')) {
+        const k = Math.min(3, 900 / r.width);
+        el.style.setProperty('--rx', `${((0.5 - (e.clientY - r.top) / r.height) * k).toFixed(2)}deg`);
+        el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * k).toFixed(2)}deg`);
+      }
     }, { passive: true });
   }
 </script>

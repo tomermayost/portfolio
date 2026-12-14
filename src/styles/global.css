@@ -97,10 +97,10 @@
 
 .h2 {
   text-wrap: balance;
-  font-size: clamp(30px, 3.6vw, 44px);
-  line-height: 1.15;
+  font-size: clamp(32px, 4.2vw, 54px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   font-weight: 700;
-  letter-spacing: -0.01em;
   color: var(--color-fg);
 }
 
@@ -306,6 +306,223 @@
   50% { opacity: 0; }
 }
 
+/* Hero headline accent: mint gradient fill with one scan sweep on load. */
+.accent-fill {
+  background: linear-gradient(90deg, #7cf29a 0%, #7cf29a 35%, #d4fde0 50%, #7cf29a 65%, #7cf29a 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: accent-sweep 1.8s 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes accent-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+/* Hero system map */
+.sys-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
+}
+.sys-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 10% -30% 10%;
+  height: 60%;
+  background: radial-gradient(ellipse at center, rgba(124, 242, 154, 0.14), transparent 70%);
+  pointer-events: none;
+}
+.sys-line {
+  fill: none;
+  stroke: url(#sys-stroke);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sys-draw 1.1s var(--d, 0s) cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.sys-line-watch {
+  stroke: rgba(163, 172, 182, 0.35);
+  stroke-width: 1;
+}
+@keyframes sys-draw {
+  to { stroke-dashoffset: 0; }
+}
+.sys-packet-core { fill: #b6f9c6; }
+.sys-packet-glow { fill: rgba(124, 242, 154, 0.22); }
+.sys-packet-dim .sys-packet-core { fill: rgba(163, 172, 182, 0.7); }
+.sys-node {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+  background: var(--surface-grad-2);
+  border: 1px solid var(--color-line-3);
+  box-shadow: var(--edge-hi), 0 6px 16px -6px rgba(0, 0, 0, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-fg-2);
+  white-space: nowrap;
+  transform: translate(-50%, -50%) translate(var(--tx, 0px), var(--ty, 0px)) scale(calc(1 + var(--near, 0) * 0.05));
+  transition: transform 180ms var(--ease-out), border-color 200ms;
+  opacity: 0;
+  animation: sys-node-in 0.5s var(--ease-out) forwards;
+}
+.sys-node:nth-of-type(1) { animation-delay: 0.1s; }
+.sys-node:nth-of-type(2) { animation-delay: 0.3s; }
+.sys-node:nth-of-type(3) { animation-delay: 0.7s; }
+.sys-node:nth-of-type(4) { animation-delay: 1.1s; }
+.sys-node:nth-of-type(5) { animation-delay: 1.3s; }
+@keyframes sys-node-in {
+  to { opacity: 1; }
+}
+.sys-node::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgba(124, 242, 154, 0.5), 0 0 22px -4px rgba(124, 242, 154, 0.55);
+  opacity: var(--near, 0);
+  transition: opacity 180ms;
+  pointer-events: none;
+}
+.sys-node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px rgba(124, 242, 154, 0.7);
+}
+.sys-node-main {
+  padding: 0.6rem 1rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-fg);
+  border-color: rgba(124, 242, 154, 0.45);
+  box-shadow: var(--edge-hi), 0 10px 30px -10px rgba(124, 242, 154, 0.35), 0 6px 16px -6px rgba(0, 0, 0, 0.7);
+}
+.sys-meter {
+  position: relative;
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--color-line-3);
+  overflow: hidden;
+}
+.sys-meter > span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #4fd27a, #7cf29a);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: sys-meter 0.8s calc(var(--i, 0) * 0.4s + 0.5s) var(--ease-out) forwards;
+}
+[dir="rtl"] .sys-meter > span { transform-origin: right; }
+@keyframes sys-meter {
+  to { transform: scaleX(1); }
+}
+
+/* Work cards as product windows */
+.card-media {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(124, 242, 154, 0.06), transparent 60%);
+}
+.browser {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+}
+.browser-shot {
+  transform: translateY(0);
+  transition: transform 1.4s cubic-bezier(0.3, 0, 0.2, 1);
+}
+@media (hover: hover) {
+  .group:hover .browser-shot { transform: translateY(var(--scroll, 0%)); }
+  .card-lift.tilt:hover {
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  }
+}
+[data-work-grid][data-filtered] .card-row { flex-direction: column; }
+[data-work-grid][data-filtered] .card-row > .card-media { border-inline-start: 0; }
+[data-work-grid][data-filtered] .card-row > .card-media { width: auto; border-inline-end: 0; border-bottom: 1px solid var(--color-line-2); padding: 1rem; }
+[data-work-grid][data-filtered] .card-row > div:last-child { padding: 1.5rem; }
+
+/* Engineering X-ray: a screenshot separating into its stack layers. */
+.xray { --p: 1; --gap: 24px; --lift: 56px; }
+.xray[data-pinned] { height: 250vh; --gap: 58px; --lift: 100px; }
+.xray[data-pinned] .xray-sticky {
+  position: sticky;
+  top: 64px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 2rem;
+}
+.xray-hint { display: none; }
+.xray[data-pinned] .xray-hint { display: block; opacity: calc(1 - var(--p) * 3); }
+.xray-stage {
+  perspective: 1600px;
+  display: grid;
+  place-items: center;
+  height: clamp(250px, 60vw, 380px);
+}
+.xray[data-pinned] .xray-stage { height: 500px; }
+.xray-stack {
+  position: relative;
+  width: min(78%, 460px);
+  aspect-ratio: 16 / 10;
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--p) * var(--lift))) rotateX(56deg) rotateZ(-34deg);
+}
+[dir="rtl"] .xray-stack { transform: translateY(calc(var(--p) * var(--lift))) rotateX(56deg) rotateZ(34deg); }
+.xray-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-line-3);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 0) 0 0 / 14px 14px,
+    linear-gradient(180deg, rgba(20, 26, 33, 0.94), rgba(14, 18, 22, 0.94));
+  box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.7);
+  transform: translateZ(calc((var(--n) - 1 - var(--i)) * (4px + var(--p) * var(--gap))));
+  will-change: transform;
+}
+.xray-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(124, 242, 154, 0.7), inset 0 0 30px rgba(124, 242, 154, 0.12);
+  opacity: clamp(0, calc(var(--p) * var(--n) - var(--i)), 1);
+  pointer-events: none;
+}
+.xray-plate-shot { border-color: rgba(255, 255, 255, 0.18); }
+.xray-plate-label {
+  position: absolute;
+  inset-inline-start: 14px;
+  bottom: 12px;
+  font-size: 13px;
+  color: var(--color-accent);
+  letter-spacing: 0.02em;
+}
+.xray-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  opacity: clamp(0.3, calc(var(--p) * var(--n) * 1.15 - var(--i) + 0.15), 1);
+}
+.xray[data-pinned] .xray-item {
+  border-color: rgba(124, 242, 154, calc(0.35 * clamp(0, calc(var(--p) * var(--n) - var(--i)), 1) * clamp(0, calc(var(--i) + 1 - var(--p) * var(--n) + 0.6), 1)));
+}
+
 /* Mono text falls back to Plex Sans Hebrew for Hebrew letters but keeps the wide mono space;
    tighten word spacing for Hebrew runs only, never for LTR code. */
 :lang(he) :is(.font-mono, .label, .kicker) {
@@ -338,6 +555,14 @@
   .btn:hover,
   .btn:active { transform: none !important; }
   .spotlight::before { display: none; }
+  .accent-fill { animation: none; background-position: 0 0; }
+  .sys-line { animation: none; stroke-dashoffset: 0; }
+  .sys-node { animation: none; opacity: 1; transition: none; }
+  .sys-meter > span { animation: none; transform: none; }
+  .sys-packet { display: none; }
+  .xray-plate { will-change: auto; }
+  .browser-shot { transition: none; }
+  .group:hover .browser-shot { transform: none !important; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
   }

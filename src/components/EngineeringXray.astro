@@ -1,0 +1,100 @@
+---
+// Scroll "X-ray": a real project screenshot separates into the layers of its actual stack.
+// Pinned and scroll-driven on large screens with motion allowed; a static exploded view otherwise.
+import { projects } from '@/data/projects';
+import { localizePath, withBase } from '@/lib/url';
+import type { Locale } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+  hint: string;
+  layers: { interface: string; logic: string; data: string; services: string; testing: string };
+  kicker: string;
+}
+
+const { locale, hint, layers, kicker } = Astro.props;
+const project = projects.find((p) => p.slug === 'factory-incident-tracking')!;
+const shot = project.media[0];
+// Only technologies that are really in this project's stack are shown.
+const pick = (names: string[]) => names.filter((n) => project.stack.includes(n));
+const plates = [
+  { key: 'interface', name: layers.interface, tech: pick(['Next.js 16', 'React 19', 'next-intl (RTL)']) },
+  { key: 'logic', name: layers.logic, tech: pick(['TypeScript', 'Zod']) },
+  { key: 'data', name: layers.data, tech: pick(['Supabase', 'PostgreSQL']) },
+  { key: 'services', name: layers.services, tech: pick(['Resend', 'XLSX']) },
+  { key: 'testing', name: layers.testing, tech: pick(['Jest', 'Playwright']) },
+].filter((p) => p.tech.length > 0);
+const n = plates.length;
+---
+
+<div class="xray mt-16 lg:mt-20" data-xray style={`--n:${n}`}>
+  <div class="xray-sticky">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <p class="kicker">// {kicker}: <a href={localizePath(locale, `projects/${project.slug}`)} class="link-underline text-fg"><bdi>{project.name}</bdi></a></p>
+      <p class="xray-hint label">{hint}</p>
+    </div>
+    <div class="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-10 lg:gap-14 items-center mt-6 lg:mt-8">
+      <div class="xray-stage" aria-hidden="true">
+        <div class="xray-stack">
+          {plates.map((plate, i) => (
+            <div class:list={['xray-plate', i === 0 && 'xray-plate-shot']} style={`--i:${i}`}>
+              {i === 0 && shot ? (
+                <img src={withBase(shot.src)} alt="" width="1920" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
+              ) : (
+                <span class="xray-plate-label font-mono" dir="ltr">{plate.tech.join(' · ')}</span>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <ol class="xray-legend space-y-2.5">
+        {plates.map((plate, i) => (
+          <li class="xray-item" style={`--i:${i}`}>
+            <span class="font-mono text-[13px] text-accent pt-0.5">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <p class="font-semibold text-fg">{plate.name}</p>
+              <ul class="flex flex-wrap gap-1.5 mt-1.5">
+                {plate.tech.map((tech) => (
+                  <li dir="ltr" class="font-mono text-[12.5px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-xray]');
+  const pinned = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  if (scene) {
+    let frame = 0;
+    let active = false;
+    const update = () => {
+      frame = 0;
+      const r = scene.getBoundingClientRect();
+      const span = r.height - innerHeight;
+      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+      scene.style.setProperty('--p', p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const apply = () => {
+      scene.toggleAttribute('data-pinned', pinned.matches);
+      if (!pinned.matches) scene.style.setProperty('--p', '1');
+      else update();
+    };
+    new IntersectionObserver(([entry]) => {
+      const next = entry.isIntersecting && pinned.matches;
+      if (next === active) return;
+      active = next;
+      if (active) addEventListener('scroll', onScroll, { passive: true });
+      else removeEventListener('scroll', onScroll);
+    }).observe(scene);
+    pinned.addEventListener('change', apply);
+    apply();
+  }
+</script>
