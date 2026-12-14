@@ -32,22 +32,21 @@ const stackLine = project.stack.join(' · ');
   data-filter-tags={project.filterTags.join('|')}
   data-groups={groups.join(' ')}
   class:list={[
-    'group relative flex flex-col bg-surface border border-line-2 rounded-[14px] overflow-hidden print-break-avoid',
+    'group relative flex flex-col cursor-pointer bg-surface border border-line-2 rounded-[14px] overflow-hidden print-break-avoid',
     'transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent focus-within:border-accent',
+    // The whole card is one link (the stretched title link); show its focus ring around the card.
+    'has-[.card-link:focus-visible]:outline-2 has-[.card-link:focus-visible]:outline-accent has-[.card-link:focus-visible]:outline-offset-4',
     wide ? 'lg:col-span-3' : 'lg:col-span-2',
     // Two-column tablet grid: a trailing odd card sits centred instead of leaving an empty slot.
     'md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:justify-self-center md:max-lg:last:odd:w-[calc(50%-12px)]',
   ]}
 >
-  <a
-    href={caseStudyHref}
+  <div
     class:list={[
       'relative block overflow-hidden aspect-[16/10] border-b border-line-2',
       'after:absolute after:inset-0 after:pointer-events-none after:ring-1 after:ring-inset after:ring-white/10',
       isFullBleedScreenshot ? 'bg-band' : 'bg-[#e8ecef] p-5',
     ]}
-    tabindex="-1"
-    aria-hidden="true"
   >
     <img
       src={withBase(previewSrc)}
@@ -62,7 +61,7 @@ const stackLine = project.stack.join(' · ');
       ]}
     />
     <div
-      class="card-overlay absolute inset-0 z-[1] flex flex-col justify-end gap-2 p-5 bg-[rgba(8,10,12,0.9)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+      class="card-overlay pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end gap-2 p-5 bg-[rgba(8,10,12,0.9)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
     >
       <span class="font-mono text-[12px] text-faint">// {t.landing.work.underTheHood}</span>
       <span class="font-mono text-[13px] leading-relaxed text-accent"><bdi dir="ltr">{stackLine}</bdi></span>
@@ -72,14 +71,17 @@ const stackLine = project.stack.join(' · ');
         {t.project.demoData}
       </span>
     )}
-  </a>
+  </div>
 
   <div class="flex flex-col flex-1 p-5 sm:p-6">
     <p class="label">
       {project.category[locale]} <span class="text-faint-2" aria-hidden="true">/</span> {project.status[locale]}
     </p>
     <h3 class:list={['card-title font-bold text-fg mt-2 leading-snug', featured ? 'card-title-featured text-2xl sm:text-[28px]' : 'text-xl sm:text-2xl']}>
-      <a href={caseStudyHref} class="hover:text-accent transition-colors after:absolute after:inset-0 after:content-['']">
+      <a
+        href={caseStudyHref}
+        class="card-link group-hover:text-accent transition-colors focus-visible:outline-none after:absolute after:inset-0 after:z-[2] after:content-['']"
+      >
         {project.name}
       </a>
     </h3>
@@ -88,17 +90,22 @@ const stackLine = project.stack.join(' · ');
       <bdi dir="ltr">{stackLine}</bdi>
     </p>
 
-    <div class="mt-auto pt-4 flex flex-wrap items-center gap-x-5 text-[15px] relative z-10">
-      <span class="inline-flex items-center min-h-11 font-semibold text-accent group-hover:text-accent-hover" aria-hidden="true">
-        {t.project.viewCaseStudy} <span class="ms-1.5 rtl:-scale-x-100 inline-block">→</span>
+    <div class="mt-auto pt-4 flex flex-wrap items-center gap-x-5 text-[15px]">
+      <span
+        data-card-cta
+        class="inline-flex items-center min-h-11 font-semibold text-accent underline-offset-4 decoration-1 group-hover:underline group-hover:text-accent-hover"
+        aria-hidden="true"
+      >
+        {t.project.viewCaseStudy}
+        <span class="ms-1.5 inline-block transition-transform duration-200 rtl:-scale-x-100 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">→</span>
       </span>
       {project.links.storeUrl && (
-        <a href={project.links.storeUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
+        <a href={project.links.storeUrl} target="_blank" rel="noopener noreferrer" class="relative z-[3] inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
           {t.project.storeCta}
         </a>
       )}
       {project.links.repoUrl && (
-        <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
+        <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" class="relative z-[3] inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
           {t.project.githubCta}
         </a>
       )}

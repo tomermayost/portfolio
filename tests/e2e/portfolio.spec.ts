@@ -133,6 +133,43 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
     await expect(page.locator('h1')).toContainText('PDF2MuseScore');
   });
 
+  test('project cards are clickable anywhere and keep secondary links on top', async ({ page }) => {
+    for (const locale of ['he', 'en'] as const) {
+      for (const target of ['[data-card-cta]', 'img', 'p.text-muted'] as const) {
+        await page.goto(`/${locale}/`);
+        const card = page.locator('[data-project-card]').nth(1);
+        const slug = await card.getAttribute('data-project-slug');
+        const part = card.locator(target).first();
+        await part.scrollIntoViewIfNeeded();
+        // Click at the element's position, the way a visitor would; the card link layer sits above it.
+        const box = await part.boundingBox();
+        expect(box, `${target} should be visible`).not.toBeNull();
+        await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+        await expect(page, `click on ${target} in ${locale}`).toHaveURL(new RegExp(`/${locale}/projects/${slug}/?$`));
+      }
+
+      await page.goto(`/${locale}/`);
+      const cards = page.locator('[data-project-card]');
+      // One keyboard stop per card for the case study, plus only genuinely different destinations.
+      const caseStudyStops = await cards.evaluateAll((els) =>
+        els.map((el) => {
+          const href = el.querySelector('.card-link')?.getAttribute('href');
+          return Array.from(el.querySelectorAll('a')).filter((a) => a.getAttribute('href') === href && a.tabIndex >= 0).length;
+        }),
+      );
+      expect(caseStudyStops.every((n) => n === 1)).toBe(true);
+
+      const repoLink = page.locator('[data-project-slug="pdf2musescore"] a[href="https://github.com/tomermayost/pdf2musescore"]');
+      await repoLink.scrollIntoViewIfNeeded();
+      const onTop = await repoLink.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return hit === el || el.contains(hit);
+      });
+      expect(onTop, 'GitHub link must stay clickable above the card link').toBe(true);
+    }
+  });
+
   test('old freelance and employers links redirect to the landing page', async ({ page }) => {
     for (const [from, to] of [
       ['/he/freelance', /\/he\/?$/],

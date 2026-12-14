@@ -119,7 +119,7 @@ export const en = {
       heading: 'About me',
       paragraphs: [
         'I am Tomer Mayost, with a B.Sc. in Computer Science from Tel-Hai College, summa cum laude and on the President’s Honor List. I worked as a backend developer at JFrog, Bond and Waycare, on systems that served real customers around the clock.',
-        'During my degree I built Python automation tools in a student position at Mellanox, and taught electrical engineering and electronics at Tel-Hai. A habit stayed with me from there: explaining complex things in plain language.',
+        'During my degree I built Python automation tools in a student position at Mellanox, and lectured on electrical theory and electronics in Tel-Hai’s practical engineering program. A habit stayed with me from there: explaining complex things in plain language.',
         'Today I am independent and build systems for businesses. Alongside that I develop PDF2MuseScore, a free app for musicians on the Microsoft Store.',
       ],
       photoAlt: 'Tomer Mayost',
