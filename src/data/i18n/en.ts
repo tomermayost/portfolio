@@ -56,8 +56,16 @@ export const en = {
           description: 'Sign-up, permissions, subscriptions and billing, ready for real customers.',
         },
         {
-          title: 'Automations and integrations',
-          description: 'Data moves on its own between the tools you already use, so nobody types it in twice.',
+          title: 'Connecting systems and automation',
+          description: 'The tools you already use start talking to each other: data flows on its own, and nobody types it twice.',
+        },
+        {
+          title: 'Data migrations',
+          description: 'Moving from an old system to a new one, even when the data is messy: mapping, cleaning, and checking that every record landed in the right place.',
+        },
+        {
+          title: 'Upgrading and fixing existing systems',
+          description: 'A system that half works, is slow, or that nobody dares to touch anymore? I get into the code, fix it, improve it and add what’s missing.',
         },
         {
           title: 'AI tools',
