@@ -199,7 +199,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
       </div>
     </div>
     <div class="wrap pb-16 sm:pb-20">
-      <EngineeringXray locale={locale} hint={l.engineering.xray.hint} layers={l.engineering.xray.layers} kicker={l.work.underTheHood} />
+      <EngineeringXray locale={locale} layers={{ ...l.engineering.xray.layers, monitoring: l.hero.system.monitoring }} kicker={l.work.underTheHood} />
     </div>
   </section>
 

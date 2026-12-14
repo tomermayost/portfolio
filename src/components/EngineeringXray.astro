@@ -1,100 +1,244 @@
 ---
-// Scroll "X-ray": a real project screenshot separates into the layers of its actual stack.
-// Pinned and scroll-driven on large screens with motion allowed; a static exploded view otherwise.
+// "X-ray": a real project screenshot separates into the layers of its actual stack.
+// Plays on its own when in view and cycles through four projects; tabs pick one by hand.
+// Reduced motion shows the chosen project's layers apart, without movement.
 import { projects } from '@/data/projects';
 import { localizePath, withBase } from '@/lib/url';
 import type { Locale } from '@/lib/schema';
 
 interface Props {
   locale: Locale;
-  hint: string;
-  layers: { interface: string; logic: string; data: string; services: string; testing: string };
+  layers: { interface: string; logic: string; data: string; services: string; monitoring: string; testing: string };
   kicker: string;
 }
 
-const { locale, hint, layers, kicker } = Astro.props;
-const project = projects.find((p) => p.slug === 'factory-incident-tracking')!;
-const shot = project.media[0];
-// Only technologies that are really in this project's stack are shown.
-const pick = (names: string[]) => names.filter((n) => project.stack.includes(n));
-const plates = [
-  { key: 'interface', name: layers.interface, tech: pick(['Next.js 16', 'React 19', 'next-intl (RTL)']) },
-  { key: 'logic', name: layers.logic, tech: pick(['TypeScript', 'Zod']) },
-  { key: 'data', name: layers.data, tech: pick(['Supabase', 'PostgreSQL']) },
-  { key: 'services', name: layers.services, tech: pick(['Resend', 'XLSX']) },
-  { key: 'testing', name: layers.testing, tech: pick(['Jest', 'Playwright']) },
-].filter((p) => p.tech.length > 0);
-const n = plates.length;
+const { locale, layers, kicker } = Astro.props;
+
+// Layer groups per project. Only names that are really in the project's stack are kept; empty layers drop out.
+const groups: Record<string, Partial<Record<keyof Props['layers'], string[]>>> = {
+  'factory-incident-tracking': {
+    interface: ['Next.js 16', 'React 19', 'next-intl (RTL)'],
+    logic: ['TypeScript', 'Zod'],
+    data: ['Supabase', 'PostgreSQL'],
+    services: ['Resend', 'XLSX'],
+    testing: ['Jest', 'Playwright'],
+  },
+  'handover-protocol': {
+    interface: ['Next.js 16', 'React 19', 'Tailwind CSS v4'],
+    logic: ['TypeScript', 'Zod'],
+    data: ['Supabase'],
+    services: ['Lemon Squeezy', 'React-PDF', 'Resend'],
+    testing: ['Jest'],
+  },
+  'ai-smart-router': {
+    interface: ['React', 'Vite'],
+    logic: ['Go 1.22+'],
+    services: ['Ollama', 'OpenAI / Groq APIs', 'Docker'],
+    monitoring: ['Prometheus', 'nvidia-smi'],
+  },
+  pdf2musescore: {
+    logic: ['Python 3.11+', 'homr OMR', 'RapidOCR', 'pypdfium2', 'musicxml-instruments'],
+    services: ['Cloudflare Workers'],
+    testing: ['Pytest', 'GitHub Actions'],
+  },
+};
+// Screenshots with a light background, dimmed a little so they do not glare on the dark page.
+const light = ['handover-protocol', 'stackscore-lab'];
+const order = ['interface', 'logic', 'data', 'services', 'monitoring', 'testing'] as const;
+
+const scenes = Object.keys(groups).map((slug) => {
+  const project = projects.find((p) => p.slug === slug)!;
+  const plates = order
+    .map((key) => ({ key, name: layers[key], tech: (groups[slug][key] ?? []).filter((t) => project.stack.includes(t)) }))
+    .filter((p) => p.tech.length > 0);
+  return { slug, name: project.name, href: localizePath(locale, `projects/${slug}`), shot: project.media[0], plates };
+});
 ---
 
-<div class="xray mt-16 lg:mt-20" data-xray style={`--n:${n}`}>
-  <div class="xray-sticky">
-    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-      <p class="kicker">// {kicker}: <a href={localizePath(locale, `projects/${project.slug}`)} class="link-underline text-fg"><bdi>{project.name}</bdi></a></p>
-      <p class="xray-hint label">{hint}</p>
+<div class="xray mt-14 lg:mt-20 pt-12 lg:pt-16 border-t border-line-2" data-xray>
+  <div class="flex flex-col items-start gap-4">
+    <p class="kicker">
+      // {kicker}:{' '}
+      {scenes.map((s, k) => (
+        <a href={s.href} class="link-underline text-fg" data-xray-link={k} hidden={k !== 0}><bdi>{s.name}</bdi></a>
+      ))}
+    </p>
+    <div role="tablist" aria-label={kicker} class="xray-tabs inline-flex max-w-full overflow-x-auto sm:flex-wrap gap-1 p-1 rounded-[10px] elev-0" data-xray-tabs>
+      {scenes.map((s, k) => (
+        <button
+          type="button"
+          role="tab"
+          id={`xray-tab-${k}`}
+          aria-controls={`xray-panel-${k}`}
+          aria-selected={k === 0 ? 'true' : 'false'}
+          tabindex={k === 0 ? 0 : -1}
+          class="xray-tab"
+          data-xray-tab={k}
+        >
+          <bdi dir="ltr">{s.name}</bdi>
+          <span class="xray-tab-progress" aria-hidden="true"></span>
+        </button>
+      ))}
     </div>
-    <div class="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-10 lg:gap-14 items-center mt-6 lg:mt-8">
-      <div class="xray-stage" aria-hidden="true">
-        <div class="xray-stack">
-          {plates.map((plate, i) => (
-            <div class:list={['xray-plate', i === 0 && 'xray-plate-shot']} style={`--i:${i}`}>
-              {i === 0 && shot ? (
-                <img src={withBase(shot.src)} alt="" width="1920" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
-              ) : (
-                <span class="xray-plate-label font-mono" dir="ltr">{plate.tech.join(' · ')}</span>
+  </div>
+  <div class="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-8 lg:gap-14 items-center mt-8 lg:mt-10">
+    <div class="xray-stage" aria-hidden="true">
+      {scenes.map((s, k) => (
+        <div class="xray-scene" data-light={light.includes(s.slug) ? '' : undefined} data-xray-scene={k} data-active={k === 0 ? '' : undefined} data-open style={`--n:${s.plates.length + 1}`}>
+          <div class="xray-stack">
+            <div class="xray-plate xray-plate-shot" style={`--i:0`}>
+              {s.shot && (
+                <img src={withBase(s.shot.src)} alt="" width="1600" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
               )}
             </div>
-          ))}
+            {s.plates.map((plate, i) => (
+              <div class="xray-plate" style={`--i:${i + 1}`}>
+                <span class="xray-plate-label font-mono" dir="ltr">{plate.tech.slice(0, 3).join(' · ')}{plate.tech.length > 3 ? ' …' : ''}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-      <ol class="xray-legend space-y-2.5">
-        {plates.map((plate, i) => (
-          <li class="xray-item" style={`--i:${i}`}>
-            <span class="font-mono text-[13px] text-accent pt-0.5">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <p class="font-semibold text-fg">{plate.name}</p>
-              <ul class="flex flex-wrap gap-1.5 mt-1.5">
-                {plate.tech.map((tech) => (
-                  <li dir="ltr" class="font-mono text-[12.5px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
+      ))}
+    </div>
+    <div class="xray-panels">
+      {scenes.map((s, k) => (
+        <ol
+          class="xray-legend space-y-1.5"
+          role="tabpanel"
+          id={`xray-panel-${k}`}
+          aria-labelledby={`xray-tab-${k}`}
+          data-xray-panel={k}
+          data-active={k === 0 ? '' : undefined}
+          data-open
+        >
+          {s.plates.map((plate, i) => (
+            <li class="xray-item" style={`--i:${i + 1}`}>
+              <span class="font-mono text-[13px] text-accent pt-0.5">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <p class="font-semibold text-fg">{plate.name}</p>
+                <ul class="flex flex-wrap gap-1.5 mt-1.5">
+                  {plate.tech.map((tech) => (
+                    <li dir="ltr" class="font-mono text-[12.5px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ))}
     </div>
   </div>
 </div>
 
 <script>
-  const scene = document.querySelector<HTMLElement>('[data-xray]');
-  const pinned = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
-  if (scene) {
-    let frame = 0;
-    let active = false;
-    const update = () => {
-      frame = 0;
-      const r = scene.getBoundingClientRect();
-      const span = r.height - innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-      scene.style.setProperty('--p', p.toFixed(3));
+  // Timeline per project: assembled → layers separate one by one (rows light in step) → hold → collapse → next.
+  // The clock only runs while the scene is on screen, the tab is visible and nobody is hovering or focused inside.
+  const root = document.querySelector<HTMLElement>('[data-xray]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-xray-tab]')];
+    const scenes = [...root.querySelectorAll<HTMLElement>('[data-xray-scene]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-xray-panel]')];
+    const links = [...root.querySelectorAll<HTMLElement>('[data-xray-link]')];
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const STEP = 380; // per layer
+    const HOLD = 3000;
+    const CLOSE = 900;
+    const OPEN_AT = 350;
+    let current = 0;
+    let manual = !motion.matches;
+    let t = 0; // ms into the current project's cycle
+    let last = 0;
+    let raf = 0;
+    let onScreen = false;
+    let hovered = false;
+    let focused = false;
+
+    const length = (k: number) => {
+      const n = Number(scenes[k].style.getPropertyValue('--n')) || 4;
+      return OPEN_AT + n * STEP + 500 + HOLD + CLOSE;
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    const setOpen = (open: boolean) => {
+      scenes[current].toggleAttribute('data-open', open);
+      panels[current].toggleAttribute('data-open', open);
     };
-    const apply = () => {
-      scene.toggleAttribute('data-pinned', pinned.matches);
-      if (!pinned.matches) scene.style.setProperty('--p', '1');
-      else update();
+    // Switch project. Every scene except a manual pick under reduced motion starts collapsed,
+    // with transitions skipped for that jump, so the separation always replays from a single screenshot.
+    const select = (k: number, open: boolean) => {
+      root.dataset.instant = '';
+      scenes.forEach((sc, i) => { if (i !== k) { sc.removeAttribute('data-open'); panels[i].removeAttribute('data-open'); } });
+      current = k;
+      tabs.forEach((tab, i) => {
+        const on = i === k;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        tab.style.setProperty('--t', '0');
+      });
+      scenes.forEach((s, i) => s.toggleAttribute('data-active', i === k));
+      panels.forEach((p, i) => p.toggleAttribute('data-active', i === k));
+      links.forEach((a, i) => (a.hidden = i !== k));
+      // Keep the active tab in view when the bar scrolls sideways on phones.
+      const bar = tabs[k].parentElement!;
+      if (bar.scrollWidth > bar.clientWidth) {
+        const tb = tabs[k].getBoundingClientRect();
+        const bb = bar.getBoundingClientRect();
+        if (tb.left < bb.left || tb.right > bb.right) bar.scrollBy({ left: tb.left - bb.left - 8, behavior: 'smooth' });
+      }
+      setOpen(open);
+      void root.offsetWidth; // apply the collapsed state before transitions come back
+      delete root.dataset.instant;
+      t = 0;
     };
-    new IntersectionObserver(([entry]) => {
-      const next = entry.isIntersecting && pinned.matches;
-      if (next === active) return;
-      active = next;
-      if (active) addEventListener('scroll', onScroll, { passive: true });
-      else removeEventListener('scroll', onScroll);
-    }).observe(scene);
-    pinned.addEventListener('change', apply);
-    apply();
+    const frame = (now: number) => {
+      raf = 0;
+      if (manual || !running()) { last = 0; return; }
+      t += last ? Math.min(100, now - last) : 0;
+      last = now;
+      const total = length(current);
+      const shouldOpen = t >= OPEN_AT && t < total - CLOSE;
+      if (scenes[current].hasAttribute('data-open') !== shouldOpen) setOpen(shouldOpen);
+      tabs[current].style.setProperty('--t', Math.min(1, t / total).toFixed(3));
+      if (t >= total) select((current + 1) % scenes.length, false);
+      raf = requestAnimationFrame(frame);
+    };
+    const running = () => onScreen && !hovered && !focused && !document.hidden;
+    const kick = () => {
+      root.toggleAttribute('data-paused', !running() && !manual);
+      if (!raf && !manual && running()) raf = requestAnimationFrame(frame);
+    };
+
+    // Starts collapsed, then plays; without the script every scene stays open.
+    if (!manual) { root.dataset.armed = ''; select(0, false); }
+    let replay = 0;
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((x) => x.style.setProperty('--t', '0'));
+        clearTimeout(replay);
+        if (!motion.matches) { manual = true; select(i, true); return; }
+        // A pick stops the auto-cycle for this visit and replays the separation, also on the active tab.
+        manual = true;
+        root.dataset.manual = '';
+        select(i, false);
+        replay = window.setTimeout(() => setOpen(true), OPEN_AT);
+      });
+      tab.addEventListener('keydown', (e) => {
+        const fwd = document.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+        const back = document.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+        const d = e.key === fwd ? 1 : e.key === back ? -1 : 0;
+        const to = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + d + tabs.length) % tabs.length;
+        if (!d && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        tabs[to].focus();
+        tabs[to].click();
+      });
+    });
+    if (matchMedia('(hover: hover)').matches) {
+      root.addEventListener('pointerenter', () => { hovered = true; kick(); });
+      root.addEventListener('pointerleave', () => { hovered = false; kick(); });
+    }
+    root.addEventListener('focusin', () => { focused = true; kick(); });
+    root.addEventListener('focusout', (e) => { focused = root.contains(e.relatedTarget as Node | null); kick(); });
+    document.addEventListener('visibilitychange', kick);
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; kick(); }, { threshold: 0.35 }).observe(root);
   }
 </script>

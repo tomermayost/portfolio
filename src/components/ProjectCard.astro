@@ -92,10 +92,12 @@ const spanClass = span
           style={`view-transition-name:shot-${project.slug};${isFullBleedScreenshot ? `--scroll:${(-shotScroll * 100).toFixed(2)}%` : ''}`}
         />
         <div
-          class="card-overlay pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end gap-2 p-5 bg-[rgba(8,10,12,0.9)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          class="card-overlay pointer-events-none absolute inset-0 z-[1] flex flex-col justify-end p-4 bg-[linear-gradient(to_top,rgba(8,10,12,0.96),rgba(8,10,12,0.82)_55%,rgba(8,10,12,0.55))] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         >
-          <span class="font-mono text-[12px] text-faint">// {t.landing.work.underTheHood}</span>
-          <span class="font-mono text-[13px] leading-relaxed text-accent"><bdi dir="ltr">{stackLine}</bdi></span>
+          <span class="flex flex-col gap-1.5 rounded-[10px] border border-line-3 bg-[#0a0d10] px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+            <span class="font-mono text-[12px] text-faint">// {t.landing.work.underTheHood}</span>
+            <span class="font-mono text-[13px] leading-relaxed text-accent"><bdi dir="ltr">{stackLine}</bdi></span>
+          </span>
         </div>
         {isDemoPreview && (
           <span class="absolute top-3 start-3 px-2 py-0.5 rounded bg-bg/90 border border-line-3 text-fg-2 text-xs font-mono">
@@ -138,8 +140,8 @@ const spanClass = span
         </a>
       )}
       {project.links.repoUrl && (
-        <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" class="relative z-[3] inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
-          {t.project.githubCta}
+        <a href={project.links.repoUrl} target="_blank" rel="noopener noreferrer" dir={locale === 'he' ? 'rtl' : 'ltr'} class="relative z-[3] inline-flex items-center min-h-11 text-muted hover:text-fg link-underline">
+          {t.project.githubCta.split(/(GitHub)/).map((part) => (part === 'GitHub' ? <bdi dir="ltr">GitHub</bdi> : part))}
         </a>
       )}
     </div>

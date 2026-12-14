@@ -81,7 +81,6 @@ export const en = {
         'I build the part you do not see to the same standard I built systems at high-tech companies: automated tests, security, backups, error monitoring, and clean, documented code that is easy to maintain and extend.',
       ],
       xray: {
-        hint: 'Scroll to take the system apart',
         layers: { interface: 'Interface', logic: 'Logic & validation', data: 'Data', services: 'Services', testing: 'Testing' },
       },
       toolboxLabel: 'My toolbox',

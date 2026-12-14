@@ -296,3 +296,33 @@ test.describe('motion', () => {
     await expect(page.locator('[data-pipeline]')).not.toHaveAttribute('data-armed', '');
   });
 });
+
+test.describe('engineering x-ray', () => {
+  for (const locale of ['he', 'en'] as const) {
+    test(`switching project replays the separation from a single screenshot (${locale})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(`/${locale}/`);
+      const root = page.locator('[data-xray]');
+      await expect(root).toHaveAttribute('data-armed', '');
+      await root.scrollIntoViewIfNeeded();
+      // The scene plays on its own: the first project separates.
+      await expect(page.locator('[data-xray-scene="0"]')).toHaveAttribute('data-open', '', { timeout: 4000 });
+      for (const k of [1, 2, 2]) {
+        await page.locator(`[data-xray-tab="${k}"]`).click();
+        await expect(page.locator(`[data-xray-tab="${k}"]`)).toHaveAttribute('aria-selected', 'true');
+        // Right after the switch the layers are together...
+        const collapsed = await page.evaluate((i) => {
+          const scene = document.querySelector(`[data-xray-scene="${i}"]`)!;
+          const shot = scene.querySelector('.xray-plate-shot')!;
+          return { open: scene.hasAttribute('data-open'), z: getComputedStyle(shot).getPropertyValue('--z').trim() };
+        }, k);
+        expect(collapsed.open).toBe(false);
+        expect(collapsed.z).toBe('4px');
+        // ...then they separate again.
+        await expect(page.locator(`[data-xray-scene="${k}"]`)).toHaveAttribute('data-open', '', { timeout: 2000 });
+      }
+      await expect(page.locator('[data-xray-scene][data-active]')).toHaveCount(1);
+      await expect(page.locator('[data-xray-panel="2"]')).toBeVisible();
+    });
+  }
+});
