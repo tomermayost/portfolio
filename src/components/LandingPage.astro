@@ -68,7 +68,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
     <div>
       <h1 class="font-bold text-fg text-[clamp(38px,4.3vw,60px)] leading-[1.08] tracking-tight">
         <span
-          class="inline-flex items-center gap-2.5 mb-7 px-4 py-2 rounded-full border border-line-3 bg-surface/80 text-[15px] font-medium tracking-normal leading-normal text-fg-2"
+          class="inline-flex items-center gap-2.5 mb-7 px-4 py-2 rounded-full elev-1 text-[15px] font-medium tracking-normal leading-normal text-fg-2"
           data-testid="hero-name"
         >
           <span class="pulse-dot" aria-hidden="true"></span>
@@ -86,7 +86,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
           ) : (
             headlineLead
           )}
-          {headlineAccent && <span class="text-accent sm:whitespace-nowrap">{headlineAccent}</span>}
+          {headlineAccent && <span class="block text-accent sm:whitespace-nowrap">{headlineAccent}</span>}
         </span>
       </h1>
       <p class="text-lg sm:text-xl text-muted mt-6 max-w-xl leading-relaxed">{l.hero.subheadline}</p>
@@ -126,7 +126,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
   <div class="bg-band border-y border-line">
     <div class="wrap py-7 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-10">
       <p class="label shrink-0">{l.experience.label}</p>
-      <p class="font-mono font-medium text-2xl lg:text-3xl text-fg-2 tracking-tight grid grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:items-center sm:gap-x-5">
+      <p class="font-mono font-medium text-2xl lg:text-3xl text-fg-2 tracking-tight flex flex-wrap items-center gap-x-8 gap-y-1 sm:gap-x-5">
         {l.experience.companies.map((name, i) => (
           <span class="inline-flex items-center gap-x-5 whitespace-nowrap">
             {i > 0 && <span class="hidden sm:inline text-faint-2" aria-hidden="true">·</span>}
@@ -141,9 +141,9 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
   <section id="services" class="wrap pt-24 sm:pt-28 scroll-mt-20">
     <p class="kicker">// {labels.services}</p>
     <h2 class="h2 mt-3">{l.services.heading}</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line-2 border border-line-2 rounded-[14px] overflow-hidden mt-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
       {l.services.items.map((item, i) => (
-        <div class="bg-surface p-6 sm:p-7">
+        <div class="elev-1 card-lift spotlight rounded-[14px] p-6 sm:p-7 [&>*]:relative [&>*]:z-[2]" data-spotlight>
           <span class="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="font-semibold text-lg text-fg mt-4 leading-snug">{item.title}</h3>
           <p class="text-muted mt-2 leading-relaxed text-[15.5px]">{item.description}</p>
@@ -163,7 +163,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
       <div
         role="group"
         aria-label={l.work.filtersLabel}
-        class="inline-flex flex-wrap self-start lg:self-end p-1 gap-1 rounded-[10px] border border-line-2 bg-surface no-print"
+        class="inline-flex flex-wrap self-start lg:self-end p-1 gap-1 rounded-[10px] elev-0 no-print"
         data-work-filters
         hidden
       >
@@ -235,7 +235,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
   <section id="testimonial" class="wrap pt-24 sm:pt-28" data-testid="testimonial">
     <p class="kicker" aria-hidden="true">// {labels.testimonial}</p>
     <h2 class="sr-only">{l.testimonial.heading}</h2>
-    <figure class="mt-6 bg-surface border border-line-2 rounded-[14px] p-7 sm:p-12 [&>:not(figcaption)]:max-w-4xl">
+    <figure class="mt-6 elev-1 rounded-[14px] p-7 sm:p-12 [&>:not(figcaption)]:max-w-4xl">
       {l.testimonial.translation ? (
         <>
           <span class="font-mono text-accent text-5xl leading-none select-none" aria-hidden="true">”</span>
@@ -314,5 +314,16 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
         });
       });
     });
+  }
+
+  // Cursor-following spotlight on project and service cards (hover devices, motion allowed).
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const el = (e.target as Element | null)?.closest<HTMLElement>('[data-spotlight]');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
   }
 </script>

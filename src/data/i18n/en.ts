@@ -83,7 +83,7 @@ export const en = {
       toolbox: [
         { group: 'Backend', items: ['Kotlin', 'Java', 'Python', 'Go', 'TypeScript'] },
         { group: 'Web', items: ['React', 'Next.js', 'Astro'] },
-        { group: 'Data', items: ['PostgreSQL', 'Supabase', 'Redis', 'MySQL'] },
+        { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'Redis', 'MySQL'] },
         { group: 'Cloud & infra', items: ['AWS', 'Docker', 'Kubernetes', 'Cloudflare', 'GitHub Actions'] },
         { group: 'AI', items: ['Claude', 'Gemini', 'OpenAI', 'Ollama', 'Antigravity'] },
       ],

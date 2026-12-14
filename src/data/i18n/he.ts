@@ -83,7 +83,7 @@ export const he = {
       toolbox: [
         { group: 'Backend', items: ['Kotlin', 'Java', 'Python', 'Go', 'TypeScript'] },
         { group: 'Web', items: ['React', 'Next.js', 'Astro'] },
-        { group: 'נתונים', items: ['PostgreSQL', 'Supabase', 'Redis', 'MySQL'] },
+        { group: 'נתונים', items: ['PostgreSQL', 'MongoDB', 'Redis', 'MySQL'] },
         { group: 'ענן ותשתית', items: ['AWS', 'Docker', 'Kubernetes', 'Cloudflare', 'GitHub Actions'] },
         { group: 'AI', items: ['Claude', 'Gemini', 'OpenAI', 'Ollama', 'Antigravity'] },
       ],

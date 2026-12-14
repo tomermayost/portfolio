@@ -64,7 +64,7 @@ const structuredData = buildProjectStructuredData({
       <div class="flex flex-wrap gap-3 mt-8">
         {links.map((link, i) => (
           <a href={link.href} target="_blank" rel="noopener noreferrer" class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline']}>
-            {link.label} ↗
+            <bdi>{link.label}</bdi><span aria-hidden="true">↗</span>
           </a>
         ))}
       </div>
@@ -88,7 +88,7 @@ const structuredData = buildProjectStructuredData({
 
   <div class="grid lg:grid-cols-[1fr_2.2fr] gap-12 lg:gap-16 mt-16">
     <aside class="lg:sticky lg:top-24 self-start">
-      <dl class="grid grid-cols-2 lg:grid-cols-1 gap-px bg-line-2 border border-line-2 rounded-[14px] overflow-hidden">
+      <dl class="grid grid-cols-2 lg:grid-cols-1 gap-px bg-line-2 border border-line-2 rounded-[14px] overflow-hidden elev-shadow">
         {project.metrics.map((m) => (
           <div class="bg-surface p-4 sm:p-5 last:odd:col-span-2 lg:last:odd:col-span-1">
             <dt class="label">{m.label[locale]}</dt>
@@ -98,7 +98,7 @@ const structuredData = buildProjectStructuredData({
           </div>
         ))}
       </dl>
-      <div class="bg-surface border border-line-2 rounded-[14px] mt-4 p-4 sm:p-5">
+      <div class="elev-1 rounded-[14px] mt-4 p-4 sm:p-5">
         <p class="label">{t.project.stackHeading}</p>
         <ul class="flex flex-wrap gap-1.5 mt-3">
           {project.stack.map((tech) => (
@@ -184,13 +184,13 @@ const structuredData = buildProjectStructuredData({
     class="mt-20 pt-6 border-t border-line-2 grid sm:grid-cols-2 gap-4 no-print"
   >
     {prev ? (
-      <a href={localizePath(locale, `projects/${prev.slug}`)} class="group block bg-surface border border-line-2 rounded-[14px] p-5 hover:border-accent transition-colors">
+      <a href={localizePath(locale, `projects/${prev.slug}`)} class="group block elev-1 card-lift rounded-[14px] p-5">
         <span class="label block">{t.project.prevProject}</span>
         <span class="font-bold text-xl text-fg group-hover:text-accent transition-colors">{prev.name}</span>
       </a>
     ) : null}
     {next && (
-      <a href={localizePath(locale, `projects/${next.slug}`)} class="group block bg-surface border border-line-2 rounded-[14px] p-5 text-end hover:border-accent transition-colors sm:col-start-2">
+      <a href={localizePath(locale, `projects/${next.slug}`)} class="group block elev-1 card-lift rounded-[14px] p-5 text-end sm:col-start-2">
         <span class="label block">{t.project.nextProject}</span>
         <span class="font-bold text-xl text-fg group-hover:text-accent transition-colors">{next.name}</span>
       </a>
