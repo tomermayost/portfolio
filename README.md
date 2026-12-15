@@ -25,6 +25,9 @@ npm.cmd run typecheck
 # Unit tests + V8 coverage (>=85% threshold on src/lib/**, report in tmp/coverage)
 npm.cmd run test:coverage
 
+# Impeccable deterministic design & anti-pattern verification (report in tmp/impeccable)
+npm.cmd run verify:design
+
 # Production static build
 npm.cmd run build
 

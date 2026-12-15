@@ -19,6 +19,7 @@ jobs:
       - run: npx tsx scripts/validate-content.ts --check-assets
       - run: npm run typecheck
       - run: npm run test:coverage
+      - run: npm run verify:design
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
