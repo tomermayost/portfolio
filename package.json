@@ -10,6 +10,8 @@
     "preview": "astro preview",
     "typecheck": "astro check && tsc --noEmit",
     "validate": "tsx scripts/validate-content.ts",
+    "verify:design": "tsx scripts/verify-design.ts",
+    "verify:design:report": "tsx scripts/verify-design.ts --dist --report-only",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test"
@@ -25,6 +27,7 @@
     "@playwright/test": "^1.56.0",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.0.0",
+    "impeccable": "^4.13.16",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0",
     "vitest": "^4.0.0"
