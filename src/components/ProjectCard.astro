@@ -1,6 +1,6 @@
 ---
 import { existsSync, readFileSync } from 'node:fs';
-import { getTranslations } from '@/lib/i18n';
+import { getTextDir, getTranslations } from '@/lib/i18n';
 import { localizePath, withBase } from '@/lib/url';
 import type { Locale, Project } from '@/lib/schema';
 
@@ -150,7 +150,17 @@ const spanClass = span
       </a>
     </h3>
     <p class="text-muted mt-2 leading-relaxed">{pitch}</p>
-    <p class="card-stack-readout font-mono text-[12.5px] text-accent/90 mt-3 leading-relaxed">
+    {project.metrics.length > 0 && (
+      <ul class="flex flex-wrap gap-2 mt-3.5" data-card-metrics>
+        {project.metrics.slice(0, 2).map((m) => (
+          <li class="inline-flex items-baseline gap-1.5 px-2.5 py-1 rounded-[6px] bg-band border border-line-2 text-[12.5px]">
+            <span dir={getTextDir(m.value)} class="font-mono font-medium text-accent">{m.value}</span>
+            <span class="text-faint">{m.label[locale]}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="card-stack-readout font-mono text-[12.5px] text-faint mt-3 leading-relaxed">
       <bdi dir="ltr">{stackLine}</bdi>
     </p>
 

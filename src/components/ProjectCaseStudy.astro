@@ -109,16 +109,26 @@ const structuredData = buildProjectStructuredData({
 
     {lead && leadDims && (
       <figure class="mt-12">
-        <img
-          src={withBase(lead.src)}
-          alt={lead.alt[locale]}
-          width={leadDims.width}
-          height={leadDims.height}
-          fetchpriority="high"
-          decoding="async"
-          class="w-full h-auto block rounded-[14px] border border-line-2"
-          style={`view-transition-name:shot-${project.slug}`}
-        />
+        <button
+          type="button"
+          data-zoom-trigger
+          data-zoom-src={withBase(lead.src)}
+          data-zoom-alt={lead.alt[locale]}
+          data-zoom-caption={lead.caption[locale]}
+          aria-label={`${t.project.zoomImageAria}: ${lead.alt[locale]}`}
+          class="group/zoom relative block w-full text-start rounded-[14px] overflow-hidden border border-line-2 hover:border-accent transition-colors cursor-zoom-in"
+        >
+          <img
+            src={withBase(lead.src)}
+            alt={lead.alt[locale]}
+            width={leadDims.width}
+            height={leadDims.height}
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto block"
+            style={`view-transition-name:shot-${project.slug}`}
+          />
+        </button>
         <figcaption class="label mt-3">
           {lead.caption[locale]}
           {lead.demo && <span class="ms-2 text-accent">· {t.project.demoData}</span>}
@@ -192,15 +202,27 @@ const structuredData = buildProjectStructuredData({
         </a>
       </div>
       <div dir="ltr" class="overflow-x-auto bg-diagram-paper border border-line-2 rounded-[14px] p-4 sm:p-6 mt-6">
-        <img
-          src={diagramHref}
-          alt={project.diagramAlt[locale]}
-          width={diagramDims.width}
-          height={diagramDims.height}
-          loading="lazy"
-          decoding="async"
-          class="min-w-[640px] sm:min-w-0 w-full h-auto block"
-        />
+        <button
+          type="button"
+          data-testid="diagram-zoom-trigger"
+          data-zoom-trigger
+          data-zoom-src={diagramHref}
+          data-zoom-alt={project.diagramAlt[locale]}
+          data-zoom-caption={t.project.diagramHeading}
+          data-zoom-paper="light"
+          aria-label={`${t.project.zoomImageAria}: ${t.project.diagramHeading}`}
+          class="block w-full cursor-zoom-in"
+        >
+          <img
+            src={diagramHref}
+            alt={project.diagramAlt[locale]}
+            width={diagramDims.width}
+            height={diagramDims.height}
+            loading="lazy"
+            decoding="async"
+            class="min-w-[640px] sm:min-w-0 w-full h-auto block"
+          />
+        </button>
       </div>
       <p class="label mt-2 sm:hidden no-print">{t.project.diagramScrollHint}</p>
     </section>
@@ -213,18 +235,28 @@ const structuredData = buildProjectStructuredData({
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 mt-8 items-start">
           {galleryWithDims.map((item) => (
             <figure class="print-break-avoid">
-              <img
-                src={withBase(item.src)}
-                alt={item.alt[locale]}
-                width={item.dims.width}
-                height={item.dims.height}
-                loading="lazy"
-                decoding="async"
+              <button
+                type="button"
+                data-zoom-trigger
+                data-zoom-src={withBase(item.src)}
+                data-zoom-alt={item.alt[locale]}
+                data-zoom-caption={item.caption[locale]}
+                aria-label={`${t.project.zoomImageAria}: ${item.alt[locale]}`}
                 class:list={[
-                  'h-auto block rounded-[12px] border border-line-2',
+                  'block rounded-[12px] overflow-hidden border border-line-2 hover:border-accent transition-colors cursor-zoom-in',
                   isMobileShot(item.src) ? 'w-full max-w-[280px] mx-auto' : 'w-full',
                 ]}
-              />
+              >
+                <img
+                  src={withBase(item.src)}
+                  alt={item.alt[locale]}
+                  width={item.dims.width}
+                  height={item.dims.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-auto block"
+                />
+              </button>
               <figcaption class="label mt-3">
                 {item.caption[locale]}
                 {item.demo && <span class="ms-2 text-accent">· {t.project.demoData}</span>}
@@ -254,9 +286,75 @@ const structuredData = buildProjectStructuredData({
     </nav>
   </div>
 
+  <dialog
+    data-testid="media-lightbox"
+    data-media-lightbox
+    aria-label={t.project.zoomImageAria}
+    class="m-auto max-w-[min(94vw,1280px)] max-h-[92vh] w-full rounded-[16px] border border-line-2 bg-surface text-fg p-0 shadow-[0_32px_90px_rgba(0,0,0,0.9)] backdrop:bg-bg/85 backdrop:backdrop-blur-xs no-print"
+  >
+    <div class="flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 border-b border-line-2">
+        <p data-lightbox-caption class="label text-fg-2 truncate"></p>
+        <button
+          type="button"
+          data-testid="lightbox-close"
+          data-lightbox-close
+          aria-label={t.project.closeZoomAria}
+          class="inline-flex items-center justify-center size-11 shrink-0 rounded-[8px] border border-line-interactive bg-band text-fg hover:border-accent hover:text-accent transition-colors"
+        >
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div data-lightbox-body class="overflow-auto p-4 sm:p-6 flex items-center justify-center bg-band"></div>
+    </div>
+  </dialog>
+
   <ContactBlock
     locale={locale}
     title={t.project.contactTitle}
     description={t.project.contactDescription}
   />
 </BaseLayout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-media-lightbox]');
+  if (dialog) {
+    const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const body = dialog.querySelector<HTMLElement>('[data-lightbox-body]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+    let lastTrigger: HTMLElement | null = null;
+
+    document.querySelectorAll<HTMLButtonElement>('[data-zoom-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.zoomSrc;
+        if (!src || !body) return;
+        lastTrigger = btn;
+        const sourceImg = btn.querySelector('img');
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = btn.dataset.zoomAlt ?? '';
+        img.width = Number(sourceImg?.getAttribute('width')) || 1200;
+        img.height = Number(sourceImg?.getAttribute('height')) || 720;
+        img.dataset.lightboxImg = '';
+        img.className = 'max-w-full max-h-[76vh] w-auto h-auto block rounded-[8px]';
+        body.replaceChildren(img);
+        if (caption) caption.textContent = btn.dataset.zoomCaption ?? '';
+        const isLight = btn.dataset.zoomPaper === 'light';
+        body.classList.toggle('bg-diagram-paper', isLight);
+        body.classList.toggle('bg-band', !isLight);
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      body?.replaceChildren();
+      lastTrigger?.focus();
+    });
+  }
+</script>

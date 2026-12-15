@@ -186,6 +186,8 @@ export const en = {
     prevProject: 'Previous project',
     nextProject: 'Next project',
     openDiagramFull: 'Open full size',
+    zoomImageAria: 'Inspect image larger',
+    closeZoomAria: 'Close enlarged view',
     diagramScrollHint: 'Scroll sideways to see it all',
     contactTitle: 'Want something like this for your business?',
     contactDescription: 'Send me a few lines about what you need, and we will set up a call.',

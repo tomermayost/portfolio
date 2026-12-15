@@ -440,4 +440,19 @@ test.describe('UX, accessibility, and conversion upgrades', () => {
       expect(missingDims, `Images missing width/height on ${route}`).toEqual([]);
     }
   });
+
+  test('case-study architecture diagram opens in accessible zoom dialog and closes on Escape', async ({ page }) => {
+    await page.goto('/he/projects/factory-incident-tracking/');
+    const trigger = page.getByTestId('diagram-zoom-trigger');
+    const dialog = page.getByTestId('media-lightbox');
+    await trigger.scrollIntoViewIfNeeded();
+    await expect(dialog).toBeHidden();
+
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-lightbox-img]')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
 });

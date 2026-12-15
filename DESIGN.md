@@ -3,11 +3,15 @@ name: Tomer Mayost Portfolio — Production Control Room
 description: Matte dark printed-circuit control room with cool slate instrument surfaces and a crisp phosphor-mint signal.
 colors:
   bg: "#0a0c0f"
-  surface: "#0f1318"
+  well: "#0b0e12"
   band: "#0c0f13"
+  surface: "#0f1318"
+  surface-2: "#161b22"
+  diagram-paper: "#f4f6f8"
   line: "#1e242c"
   line-2: "#232a33"
   line-3: "#343d48"
+  line-interactive: "#556270"
   fg: "#e8ecef"
   fg-2: "#c9d0d7"
   muted: "#a3acb6"
@@ -48,11 +52,15 @@ typography:
     lineHeight: 1.5
     letterSpacing: "0.02em"
 rounded:
+  2xs: "4px"
   xs: "6px"
+  seg: "7px"
   sm: "8px"
   md: "10px"
+  inner: "12px"
   lg: "14px"
   xl: "16px"
+  stage: "18px"
   pill: "999px"
 spacing:
   xs: "4px"

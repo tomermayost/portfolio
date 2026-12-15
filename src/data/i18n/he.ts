@@ -186,6 +186,8 @@ export const he = {
     prevProject: 'הפרויקט הקודם',
     nextProject: 'הפרויקט הבא',
     openDiagramFull: 'לפתוח בגודל מלא',
+    zoomImageAria: 'הגדלת תמונה לתצוגה מפורטת',
+    closeZoomAria: 'סגירת תצוגה מוגדלת',
     diagramScrollHint: 'אפשר לגלול הצידה',
     contactTitle: 'רוצים משהו דומה לעסק שלכם?',
     contactDescription: 'כתבו לי כמה שורות על מה שאתם צריכים, ונקבע שיחה.',

@@ -1,4 +1,20 @@
 ---
+import '@fontsource/ibm-plex-sans-hebrew/hebrew-400.css';
+import '@fontsource/ibm-plex-sans-hebrew/hebrew-500.css';
+import '@fontsource/ibm-plex-sans-hebrew/hebrew-600.css';
+import '@fontsource/ibm-plex-sans-hebrew/hebrew-700.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-400.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-500.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-600.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-700.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-ext-400.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-ext-500.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-ext-600.css';
+import '@fontsource/ibm-plex-sans-hebrew/latin-ext-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+import '@fontsource/ibm-plex-mono/latin-ext-500.css';
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -52,12 +68,6 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
     <link rel="alternate" hreflang="x-default" href={enUrl} />
     <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
     <slot name="head" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body class="text-fg flex flex-col min-h-screen text-[17px]">
     <a
