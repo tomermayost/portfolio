@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T12:38:00.000Z",
+  "title": "Design System: Tomer Mayost Portfolio — Production Control Room",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Chassis Obsidian",
+        "canonical": "#0a0c0f",
+        "tonalRamp": ["#06080a", "#0a0c0f", "#12161c", "#1e242c", "#343d48", "#6b7580", "#a3acb6", "#e8ecef"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Instrument Slate",
+        "canonical": "#0f1318",
+        "tonalRamp": ["#090c10", "#0f1318", "#161c24", "#232a33", "#3a4450", "#737d88", "#aeb6bf", "#eef1f4"]
+      },
+      "band": {
+        "role": "neutral",
+        "displayName": "Recessed Band",
+        "canonical": "#0c0f13",
+        "tonalRamp": ["#07090c", "#0c0f13", "#141920", "#212830", "#37404b", "#6f7984", "#a7b0b9", "#eaedf0"]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Primary Readout",
+        "canonical": "#e8ecef",
+        "tonalRamp": ["#111519", "#232a33", "#3c4652", "#5e6975", "#85909c", "#adb6c0", "#cfd5dc", "#e8ecef"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#a3acb6",
+        "tonalRamp": ["#12161b", "#232a33", "#38424d", "#55606c", "#78838f", "#a3acb6", "#c6cdd4", "#e7eaee"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Phosphor Mint",
+        "canonical": "#7cf29a",
+        "tonalRamp": ["#06210f", "#0e3b1c", "#1b5c2f", "#2d8548", "#47b367", "#7cf29a", "#b6f9c6", "#e4fdea"]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Deep Forest Ink",
+        "canonical": "#06210f",
+        "tonalRamp": ["#041509", "#06210f", "#0d361a", "#19522b", "#2c7843", "#52a86b", "#92d8a6", "#dff7e5"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero value proposition and case-study primary titles." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2 anchors paired with monospace kickers." },
+      "title": { "displayName": "Title", "purpose": "Service cards, Bento project headings, and process step titles." },
+      "body": { "displayName": "Body", "purpose": "Primary business copy and technical case-study prose." },
+      "label": { "displayName": "Label / Kicker", "purpose": "Section markers, technology chips, and metric labels." }
+    },
+    "shadows": [
+      {
+        "name": "elev-0",
+        "value": "inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.03)",
+        "purpose": "Recessed segmented filter tracks and X-ray tab rails."
+      },
+      {
+        "name": "elev-1",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6)",
+        "purpose": "Service cards, Bento project windows, and testimonial surfaces."
+      },
+      {
+        "name": "elev-2",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 4px rgba(0, 0, 0, 0.5), 0 40px 90px -24px rgba(0, 0, 0, 0.85)",
+        "purpose": "Floating hero system map stage and release checklist terminal."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Tactile button lift, card hover elevation, and scroll reveal transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast phosphor-mint CTA for booking a call or sending an email.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Book a first call</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: 8px; border: 1px solid transparent; background: #7cf29a; color: #06210f; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 6px rgba(0,0,0,0.4); transition: background-color 180ms ease, transform 180ms cubic-bezier(0.2,0.7,0.2,1); } .ds-btn-primary:hover { background: #b6f9c6; transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #7cf29a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action button on dark instrument surfaces.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\">See the work</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: 8px; border: 1px solid #343d48; background: #0f1318; color: #e8ecef; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; transition: border-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.2,0.7,0.2,1); } .ds-btn-outline:hover { border-color: #7cf29a; color: #7cf29a; transform: translateY(-1px); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid #7cf29a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tech Stack Chip",
+      "kind": "chip",
+      "refersTo": "tech-chip",
+      "description": "Monospace technology tag with comfortable inset padding.",
+      "html": "<span class=\"ds-chip\">PostgreSQL</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 6px; border: 1px solid #343d48; background: #0c0f13; color: #c9d0d7; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.4; }"
+    },
+    {
+      "name": "Service Instrument Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Elevated slate card with index marker, title, and business outcome copy.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-idx\">01</span><h3 class=\"ds-title\">Business management systems</h3><p class=\"ds-copy\">One system your whole team uses on desktop and phone, instead of spreadsheets and group chats.</p></article>",
+      "css": ".ds-card { padding: 24px; border-radius: 16px; border: 1px solid #232a33; background: linear-gradient(180deg, #12171d 0%, #0e1216 100%); color: #e8ecef; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 12px 32px -12px rgba(0,0,0,0.6); font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; transition: transform 220ms cubic-bezier(0.2,0.7,0.2,1), border-color 220ms ease; } .ds-card:hover { transform: translateY(-3px); border-color: rgba(124,242,154,0.5); } .ds-idx { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7cf29a; } .ds-title { margin: 14px 0 8px; font-size: 18px; font-weight: 600; color: #e8ecef; } .ds-copy { margin: 0; font-size: 15.5px; line-height: 1.6; color: #a3acb6; }"
+    },
+    {
+      "name": "Header Navigation Bar",
+      "kind": "nav",
+      "refersTo": "card-surface",
+      "description": "Sticky control-room top bar with terminal prompt mark and primary links.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-prompt\">&gt;_</span> Tomer Mayost</a><div class=\"ds-links\"><a href=\"#work\">Work</a><a class=\"ds-cta\" href=\"#contact\">Get in touch</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: rgba(10,12,15,0.9); border-bottom: 1px solid #1e242c; font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif; } .ds-brand { color: #e8ecef; text-decoration: none; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; } .ds-prompt { font-family: 'IBM Plex Mono', monospace; color: #7cf29a; } .ds-links { display: flex; gap: 16px; align-items: center; } .ds-links a { color: #a3acb6; text-decoration: none; font-size: 15px; } .ds-links a:hover { color: #e8ecef; } .ds-links .ds-cta { background: #7cf29a; color: #06210f; padding: 8px 16px; border-radius: 8px; font-weight: 600; } .ds-links a:focus-visible { outline: 2px solid #7cf29a; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Production Control Room",
+    "overview": "Inspired by Tomer's dual background in practical electronics engineering and high-availability cloud backend systems, the interface feels like an understated, precision-machined hardware and telemetry console. Subtle printed-circuit traces sit quietly in the matte charcoal ground while clean slate panels present real product windows, live system topologies, and exploded architectural layers.\n\nPrecision replaces decoration. Rather than relying on artificial neon halos, chromatic drop-shadows, or gradient-clipped display text, hierarchy comes from crisp 1px structural borders, neutral physical elevation shadows, generous inset breathing room, and one disciplined phosphor-mint status color reserved strictly for live signals and primary actions.",
+    "keyCharacteristics": [
+      "Matte obsidian-slate printed-circuit backdrop (pcb.svg) paired with quiet, high-contrast instrument panels.",
+      "Single phosphor-mint signal color used purposefully for primary actions, active telemetry states, and section kickers.",
+      "Bilingual typographic harmony (IBM Plex Sans Hebrew + IBM Plex Mono) tuned independently for English LTR and Hebrew RTL reading rhythm.",
+      "Hardware-grade restraint: solid typographic fills, neutral elevation shadows, and comfortable interior container insets (>=8px-16px)."
+    ],
+    "rules": [
+      {
+        "name": "The Single Signal Rule",
+        "body": "Phosphor Mint is the sole chromatic hue in the system; never introduce secondary accent colors (purple, blue, amber, or cyan) into UI chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Solid Readout Rule",
+        "body": "All headlines, emphasis phrases, and metrics use solid color fills (#e8ecef or #7cf29a) — never background-clip: text gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero Neon Halo Rule",
+        "body": "Interactive hover and active states communicate focus through crisp border brightening (1px solid #7cf29a) and physical translateY lift with neutral black shadows — never blurred colored box-shadow glows on dark backgrounds.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use solid #e8ecef or #7cf29a fills on all headings, hero emphasis phrases, and finale titles.",
+      "Do rely on neutral black shadows (--shadow-1, --shadow-2, --shadow-3) and crisp 1px borders (#232a33, #343d48, or #7cf29a on hover/focus) for depth.",
+      "Do give every bordered badge, pill, browser header bar, and container generous interior padding so text and child indicators never sit flush against borders.",
+      "Do use CSS logical properties (ms-*, me-*, ps-*, pe-*, inset-inline-*, border-s-*) and <bdi dir=\"ltr\"> around mixed technical names, metrics, and URLs in Hebrew RTL.",
+      "Do preserve instant, non-animated state changes under prefers-reduced-motion: reduce without stripping focus visibility or interactive clarity."
+    ],
+    "donts": [
+      "Don't apply background-clip: text gradients to headlines, hero accents, or contact titles.",
+      "Don't apply blurred chromatic box-shadow glows (rgba(124, 242, 154, ...)) around buttons, cards, terminals, or timeline nodes on dark surfaces.",
+      "Don't nest bordered elevated cards inside other bordered elevated cards when a hairline divider or plain layout group suffices.",
+      "Don't use --color-faint-2 (#6b7580) for readable text or labels (reserve it strictly for aria-hidden=\"true\" decorative separators).",
+      "Don't hide primary site navigation on mobile screens without an accessible, keyboard-operable mobile navigation disclosure."
+    ]
+  }
+}
