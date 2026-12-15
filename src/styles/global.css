@@ -12,10 +12,15 @@
   --color-line: #1e242c;
   --color-line-2: #232a33;
   --color-line-3: #343d48;
+  --color-line-interactive: #556270;
+  --color-well: #0b0e12;
+  --color-surface-2: #161b22;
+  --color-diagram-paper: #f4f6f8;
   --color-fg: #e8ecef;
   --color-fg-2: #c9d0d7;
   --color-muted: #a3acb6;
   --color-faint: #8c96a0;
+  /* Decorative aria-hidden separators only (<4.5:1 text contrast on dark surfaces). */
   --color-faint-2: #6b7580;
   --color-accent: #7cf29a;
   --color-accent-hover: #b6f9c6;
@@ -30,9 +35,6 @@
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
   --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 48px -16px rgba(0, 0, 0, 0.75);
   --shadow-3: 0 2px 4px rgba(0, 0, 0, 0.5), 0 40px 90px -24px rgba(0, 0, 0, 0.85);
-  --accent-grad: linear-gradient(180deg, #96f7b0 0%, #6ee98e 100%);
-  --accent-grad-hover: linear-gradient(180deg, #bdfbcd 0%, #8ef2a7 100%);
-  --accent-glow: 0 6px 20px -6px rgba(124, 242, 154, 0.45);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -54,6 +56,23 @@
     background-image: var(--pcb);
     background-size: 1200px 1200px;
     background-position: center top;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  [dir='rtl'] :is(h1, h2, .h2) {
+    letter-spacing: -0.01em;
+    line-height: 1.14;
   }
 
   :focus-visible {
@@ -129,7 +148,7 @@
 
 /* Elevation levels. 0 = recessed well, 1 = raised surface, 2 = floating panel. */
 .elev-0 {
-  background: #0b0e12;
+  background: var(--color-well);
   border: 1px solid var(--color-line-2);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.03);
 }
@@ -148,7 +167,7 @@
   box-shadow: var(--edge-hi), var(--shadow-1);
 }
 
-/* Interactive cards: lift, deeper shadow and a mint edge on hover. */
+/* Interactive cards: lift, deeper neutral shadow and a crisp mint edge on hover. */
 .card-lift {
   transition:
     transform 220ms var(--ease-out),
@@ -156,17 +175,17 @@
     border-color 220ms var(--ease-out);
 }
 .card-lift:focus-within {
-  border-color: rgba(124, 242, 154, 0.55);
+  border-color: rgba(124, 242, 154, 0.65);
 }
 @media (hover: hover) {
   .card-lift:hover {
     transform: translateY(-4px);
-    border-color: rgba(124, 242, 154, 0.45);
-    box-shadow: var(--edge-hi), var(--shadow-2), 0 0 0 1px rgba(124, 242, 154, 0.06);
+    border-color: rgba(124, 242, 154, 0.5);
+    box-shadow: var(--edge-hi), var(--shadow-2);
   }
 }
 
-/* Cursor-following spotlight; position comes from --mx/--my set by a pointermove script. */
+/* Subtle neutral specular surface highlight on pointer hover. */
 .spotlight {
   position: relative;
   isolation: isolate;
@@ -180,7 +199,7 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 250ms var(--ease-out);
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 242, 154, 0.075), transparent 62%);
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.035), transparent 62%);
 }
 @media (hover: hover) {
   .spotlight:hover::before {
@@ -209,24 +228,24 @@
   transform: translateY(1px);
 }
 .btn-primary {
-  background: var(--accent-grad);
+  background: var(--color-accent);
   color: var(--color-on-accent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.12), var(--accent-glow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 .btn-primary:active {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 8px -4px rgba(124, 242, 154, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 .btn-outline {
-  border: 1px solid var(--color-line-3);
+  border: 1px solid var(--color-line-interactive);
   color: var(--color-fg);
   background: rgba(255, 255, 255, 0.03);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 @media (hover: hover) {
   .btn-primary:hover {
-    background: var(--accent-grad-hover);
+    background: var(--color-accent-hover);
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.1), 0 10px 26px -8px rgba(124, 242, 154, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.1), 0 10px 24px -8px rgba(0, 0, 0, 0.65);
   }
   .btn-outline:hover {
     border-color: var(--color-accent);
@@ -241,11 +260,12 @@
 
 /* Filter tabs: a recessed track with a raised active pill. */
 [data-work-filters] button {
-  transition: color 200ms, background 200ms, box-shadow 200ms;
+  transition: color 200ms, background-color 200ms, box-shadow 200ms;
 }
 [data-work-filters] button[aria-pressed="true"] {
-  background: var(--accent-grad);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 10px -3px rgba(124, 242, 154, 0.45), 0 1px 2px rgba(0, 0, 0, 0.4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 @media (hover: hover) {
   [data-work-filters] button[aria-pressed="false"]:hover {
@@ -275,27 +295,7 @@
   100% { transform: scale(2.8); opacity: 0; }
 }
 
-/* Hero terminal: the highest elevation on the page. */
-.terminal {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface-grad-2);
-  border: 1px solid var(--color-line-2);
-  border-radius: 16px;
-  box-shadow: var(--edge-hi), var(--shadow-3), 0 0 60px -30px rgba(124, 242, 154, 0.25);
-}
-.terminal-scan {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(124, 242, 154, 0.045), transparent) no-repeat;
-  background-size: 100% 56px;
-  animation: scan 6s linear infinite;
-}
-@keyframes scan {
-  from { background-position: 0 -56px; }
-  to { background-position: 0 calc(100% + 56px); }
-}
+/* Hero terminal lines */
 .term-line {
   opacity: 0;
   animation: fade-up 0.45s ease-out forwards;
@@ -318,19 +318,9 @@
   50% { opacity: 0; }
 }
 
-/* Hero headline accent: mint gradient fill with one scan sweep on load. */
+/* Hero headline accent: solid phosphor-mint signal readout (no gradient-clipped text). */
 .accent-fill {
-  background: linear-gradient(90deg, #7cf29a 0%, #7cf29a 35%, #d4fde0 50%, #7cf29a 65%, #7cf29a 100%);
-  background-size: 300% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: accent-sweep 1.8s 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-@keyframes accent-sweep {
-  from { background-position: 100% 0; }
-  to { background-position: 0% 0; }
+  color: var(--color-accent);
 }
 
 /* Hero system map */
@@ -340,14 +330,6 @@
   background-position: 0 -60px;
   opacity: 0.9;
   mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
-}
-.sys-stage::after {
-  content: "";
-  position: absolute;
-  inset: auto 10% -30% 10%;
-  height: 60%;
-  background: radial-gradient(ellipse at center, rgba(124, 242, 154, 0.14), transparent 70%);
-  pointer-events: none;
 }
 .sys-line {
   fill: none;
@@ -375,13 +357,13 @@
   position: absolute;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.75rem;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
   border-radius: 10px;
   background: var(--surface-grad-2);
   border: 1px solid var(--color-line-3);
   box-shadow: var(--edge-hi), 0 6px 16px -6px rgba(0, 0, 0, 0.7);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--color-fg-2);
   white-space: nowrap;
@@ -389,6 +371,13 @@
   transition: transform 180ms var(--ease-out), border-color 200ms;
   opacity: 0;
   animation: sys-node-in 0.5s var(--ease-out) forwards;
+}
+@media (min-width: 640px) {
+  .sys-node {
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 13px;
+  }
 }
 .sys-node:nth-of-type(1) { animation-delay: 0.1s; }
 .sys-node:nth-of-type(2) { animation-delay: 0.3s; }
@@ -403,7 +392,7 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  box-shadow: 0 0 0 1px rgba(124, 242, 154, 0.5), 0 0 22px -4px rgba(124, 242, 154, 0.55);
+  border: 1px solid rgba(124, 242, 154, 0.65);
   opacity: var(--near, 0);
   transition: opacity 180ms;
   pointer-events: none;
@@ -413,15 +402,20 @@
   height: 6px;
   border-radius: 999px;
   background: var(--color-accent);
-  box-shadow: 0 0 8px rgba(124, 242, 154, 0.7);
 }
 .sys-node-main {
-  padding: 0.6rem 1rem;
-  font-size: 15px;
+  padding: 0.5rem 0.85rem;
+  font-size: 14px;
   font-weight: 600;
   color: var(--color-fg);
-  border-color: rgba(124, 242, 154, 0.45);
-  box-shadow: var(--edge-hi), 0 10px 30px -10px rgba(124, 242, 154, 0.35), 0 6px 16px -6px rgba(0, 0, 0, 0.7);
+  border-color: rgba(124, 242, 154, 0.55);
+  box-shadow: var(--edge-hi), 0 10px 28px -10px rgba(0, 0, 0, 0.8);
+}
+@media (min-width: 640px) {
+  .sys-node-main {
+    padding: 0.6rem 1rem;
+    font-size: 15px;
+  }
 }
 .sys-meter {
   position: relative;
@@ -446,7 +440,7 @@
 
 /* Work cards as product windows */
 .card-media {
-  background: radial-gradient(120% 90% at 50% 0%, rgba(124, 242, 154, 0.06), transparent 60%);
+  background: var(--color-band);
 }
 .browser {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.8);
@@ -473,16 +467,21 @@
   min-height: 2.75rem;
   padding: 0 0.85rem;
   border-radius: 7px;
+  border: 1px solid transparent;
   font-family: var(--font-mono);
   font-size: 12.5px;
   color: var(--color-muted);
   overflow: hidden;
-  transition: color 150ms, background-color 150ms;
+  transition: color 150ms, background-color 150ms, border-color 150ms;
 }
 .xray-tab:hover { color: var(--color-fg); }
 .xray-tab { flex: none; white-space: nowrap; }
 .xray-tabs { scrollbar-width: none; }
-.xray-tab[aria-selected='true'] { color: var(--color-fg); background: var(--color-surface-2, #161b22); box-shadow: inset 0 0 0 1px var(--color-line-3); }
+.xray-tab[aria-selected='true'] {
+  color: var(--color-fg);
+  background: var(--color-surface-2);
+  border-color: rgba(124, 242, 154, 0.65);
+}
 .xray-tab-progress {
   position: absolute;
   inset-inline: 8px;
@@ -544,7 +543,8 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(124, 242, 154, 0.75), inset 0 0 30px rgba(124, 242, 154, 0.14);
+  border: 1px solid rgba(124, 242, 154, 0.75);
+  background: rgba(124, 242, 154, 0.05);
   opacity: 0;
   pointer-events: none;
 }
@@ -584,7 +584,7 @@
   gap: 0.9rem;
   padding: 0.7rem 1rem;
   border-radius: 12px;
-  opacity: 0.4;
+  opacity: 0.78;
   transition: opacity 300ms ease;
 }
 [data-open] > .xray-item { opacity: 1; transition: opacity 400ms ease calc(var(--i) * var(--step)); }
@@ -616,8 +616,9 @@
 
 /* Small screens: a flat, readable stack. The screenshot stays in front and the layers slide out beneath it. */
 @media (max-width: 639px) {
-  .xray-stage { perspective: none; height: auto; display: grid; }
-  .xray-scene { position: static; grid-area: 1 / 1; display: block; }
+  .xray-stage { perspective: none; height: auto; display: block; }
+  .xray-scene { position: static; display: none; }
+  .xray-scene[data-active] { display: block; }
   .xray-stack { width: 100%; transform: none !important; aspect-ratio: auto; height: calc(56vw + (var(--n) - 1) * 40px); }
   .xray-plate {
     --y: 0px;
@@ -656,16 +657,6 @@
 /* ---------- Stage B: reveals, pipeline, finale, grain, page transitions ---------- */
 
 body { isolation: isolate; }
-/* Film grain on the page backdrop only: it sits behind every surface, so text contrast is untouched. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* Scroll reveal. The script only marks blocks that start below the fold, so nothing in view ever blinks. */
 [data-rv] {
@@ -711,8 +702,8 @@ body::before {
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 0 0 4px var(--color-bg), 0 0 18px rgba(124, 242, 154, 0.45);
-  transition: background-color 250ms, color 250ms, box-shadow 250ms;
+  box-shadow: 0 0 0 4px var(--color-bg), 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: background-color 250ms, color 250ms, box-shadow 250ms, border-color 250ms;
 }
 .pipe-label, .pipe-step h3 { transition: color 300ms; }
 .pipe-node::after {
@@ -731,7 +722,7 @@ body::before {
 [data-pipeline][data-armed] .pipe-step:not([data-done]) .pipe-node {
   background: var(--color-surface);
   color: transparent;
-  box-shadow: 0 0 0 4px var(--color-bg), inset 0 0 0 2px var(--color-line-3);
+  box-shadow: 0 0 0 4px var(--color-bg), inset 0 0 0 2px var(--color-line-interactive);
 }
 [data-pipeline][data-armed] .pipe-step:not([data-done]) .pipe-label { color: var(--color-faint); }
 [data-pipeline][data-armed] .pipe-step:not([data-done]) h3 { color: var(--color-fg-2); }
@@ -757,7 +748,6 @@ body::before {
   stroke-linecap: round;
   stroke-dasharray: 26 1000;
   stroke-dashoffset: 26;
-  filter: drop-shadow(0 0 4px rgba(124, 242, 154, 0.8));
   animation: circuit-signal var(--dur) linear var(--delay) infinite;
 }
 /* The signal runs during the first part of each cycle, then waits off the end of its trace. */
@@ -786,47 +776,11 @@ body::before {
   background-position: center -300px;
   mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, #000 0%, transparent 80%);
 }
-.finale-glow {
-  position: absolute;
-  left: 50%;
-  top: 38%;
-  z-index: -1;
-  width: min(900px, 120vw);
-  aspect-ratio: 1.6;
-  margin-left: calc(min(900px, 120vw) / -2);
-  margin-top: calc(min(900px, 120vw) / -3.2);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(124, 242, 154, 0.2), rgba(124, 242, 154, 0.05) 55%, transparent);
-  animation: finale-breathe 7s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes finale-breathe {
-  0%, 100% { transform: scale(0.92); opacity: 0.75; }
-  50% { transform: scale(1.06); opacity: 1; }
-}
-[data-paused] .finale-glow { animation-play-state: paused; }
 .finale-title {
-  background: linear-gradient(180deg, var(--color-fg) 30%, #b9f8c9 115%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-fg);
+  text-wrap: balance;
 }
 .finale-cta { position: relative; }
-.finale-cta::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border-radius: 16px;
-  border: 1px solid rgba(124, 242, 154, 0.5);
-  opacity: 0;
-  animation: finale-ring 2.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
-  pointer-events: none;
-}
-@keyframes finale-ring {
-  0% { opacity: 0.9; transform: scale(0.96); }
-  70%, 100% { opacity: 0; transform: scale(1.12); }
-}
-[data-paused] .finale-cta::after { animation-play-state: paused; }
 
 /* Cross-document page transitions: the work card's screenshot grows into the case-study image. */
 @view-transition { navigation: auto; }
@@ -835,14 +789,12 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .term-line { opacity: 1; animation: none; }
-  .terminal-scan,
   .pulse-dot::after { display: none; }
   .cursor { animation: none; }
   .card-lift:hover,
   .btn:hover,
   .btn:active { transform: none !important; }
   .spotlight::before { display: none; }
-  .accent-fill { animation: none; background-position: 0 0; }
   .sys-line { animation: none; stroke-dashoffset: 0; }
   .sys-via { animation: none; opacity: 1; }
   .sys-node { animation: none; opacity: 1; transition: none; }
@@ -853,13 +805,10 @@ body::before {
   .browser-shot { transition: none; }
   .group:hover .browser-shot { transform: none !important; }
   [data-rv] { opacity: 1 !important; transform: none !important; }
-  .finale-glow, .finale-cta::after, .pipe-node::after { animation: none !important; }
+  .pipe-node::after { animation: none !important; }
   .circuit-signals { display: none; }
   .link-underline::after { display: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-  }
 }
 
 @media print {
@@ -886,7 +835,7 @@ body::before {
   }
 
   [data-rv] { opacity: 1 !important; transform: none !important; }
-  body::before, .finale-glow, .link-underline::after { display: none !important; }
+  .xray-stage, .link-underline::after { display: none !important; }
 
   .print-break-avoid {
     break-inside: avoid;

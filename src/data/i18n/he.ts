@@ -9,12 +9,17 @@ export const he = {
   nav: {
     services: 'מה אני בונה',
     work: 'עבודות',
+    engineering: 'מתחת למכסה',
     process: 'איך עובדים',
     about: 'עליי',
     contact: 'דברו איתי',
     switchLangLabel: 'English',
     switchLangAria: 'Switch language to English',
     skipToContent: 'דלג לתוכן הראשי',
+    primaryAria: 'ניווט ראשי',
+    footerAria: 'ניווט תחתון',
+    menuOpen: 'פתח תפריט ניווט',
+    menuClose: 'סגור תפריט ניווט',
   },
   landing: {
     hero: {
@@ -82,6 +87,8 @@ export const he = {
       ],
       xray: {
         layers: { interface: 'ממשק', logic: 'לוגיקה ובדיקת קלט', data: 'נתונים', services: 'שירותים', testing: 'בדיקות' },
+        pause: 'עצור החלפה אוטומטית בין פרויקטים',
+        play: 'המשך החלפה אוטומטית בין פרויקטים',
       },
       toolboxLabel: 'ארגז הכלים שלי',
       toolbox: [
@@ -103,6 +110,7 @@ export const he = {
         products: 'מוצרים שלי',
       },
       underTheHood: 'מתחת למכסה המנוע',
+      filterCount: 'מוצגים {count} פרויקטים',
     },
     process: {
       heading: 'איך עובדים',
@@ -155,7 +163,10 @@ export const he = {
     },
   },
   project: {
-    backHome: 'חזרה לעמוד הראשי',
+    backHome: 'לכל העבודות',
+    breadcrumbAria: 'ניווט פירורי לחם',
+    projectNavAria: 'ניווט בין פרויקטים',
+    summaryHeading: 'בקצרה',
     viewCaseStudy: 'איך זה בנוי',
     publicBadge: 'קוד פתוח',
     privateBadge: 'פרויקט פרטי',
@@ -181,6 +192,9 @@ export const he = {
   },
   actions: {
     emailMe: 'שלחו לי מייל',
+    copyEmail: 'העתק מייל',
+    emailCopied: 'המייל הועתק',
+    copyEmailAria: 'העתק כתובת מייל ללוח',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     stackoverflow: 'Stack Overflow',

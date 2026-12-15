@@ -1,5 +1,6 @@
 ---
 import { getTranslations } from '@/lib/i18n';
+import { localizePath } from '@/lib/url';
 import { siteContact } from '@/data/site';
 import type { Locale } from '@/lib/schema';
 
@@ -9,24 +10,41 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
+const homeHref = localizePath(locale);
 const year = new Date().getFullYear();
 const linkClass = 'inline-flex items-center min-h-11 hover:text-fg transition-colors';
+const sections = [
+  { id: 'services', label: t.nav.services },
+  { id: 'work', label: t.nav.work },
+  { id: 'engineering', label: t.nav.engineering },
+  { id: 'process', label: t.nav.process },
+  { id: 'about', label: t.nav.about },
+];
 ---
 
-<footer class="border-t border-line bg-bg no-print">
-  <div class="wrap py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 font-mono text-[13px] text-faint">
-    <p class="py-2">{t.footer.rights} · {year}</p>
-    <div class="flex flex-wrap items-center gap-x-5">
-      <a href={`mailto:${siteContact.email}`} class={linkClass} dir="ltr">{siteContact.email}</a>
-      <a href={siteContact.linkedinUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
-        {t.actions.linkedin}
-      </a>
-      <a href={siteContact.githubUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
-        {t.actions.github}
-      </a>
-      <a href={siteContact.stackoverflowUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
-        {t.actions.stackoverflow}
-      </a>
+<footer class="border-t border-line bg-bg py-6 no-print">
+  <div class="wrap flex flex-col gap-4">
+    <nav aria-label={t.nav.footerAria} class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[14px] text-muted border-b border-line pb-3">
+      {sections.map((section) => (
+        <a href={`${homeHref}#${section.id}`} class={linkClass}>
+          {section.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 font-mono text-[13px] text-faint">
+      <p class="py-2">{t.footer.rights} · {year}</p>
+      <div class="flex flex-wrap items-center gap-x-5">
+        <a href={`mailto:${siteContact.email}`} class={linkClass} dir="ltr">{siteContact.email}</a>
+        <a href={siteContact.linkedinUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
+          {t.actions.linkedin}
+        </a>
+        <a href={siteContact.githubUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
+          {t.actions.github}
+        </a>
+        <a href={siteContact.stackoverflowUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
+          {t.actions.stackoverflow}
+        </a>
+      </div>
     </div>
   </div>
 </footer>

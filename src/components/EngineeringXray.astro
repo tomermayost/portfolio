@@ -4,6 +4,7 @@
 // Only the first scene is in the HTML; the other three load as JSON when the scene nears the screen.
 // Reduced motion shows the chosen project's layers apart, without movement.
 import { getXrayScenes } from '@/lib/xray';
+import { getTranslations } from '@/lib/i18n';
 import { withBase } from '@/lib/url';
 import type { Locale } from '@/lib/schema';
 
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const { locale, kicker } = Astro.props;
+const xrayCopy = getTranslations(locale).landing.engineering.xray;
 const scenes = getXrayScenes(locale);
 const first = scenes[0];
 ---
@@ -25,22 +27,42 @@ const first = scenes[0];
         <a href={s.href} class="link-underline text-fg" data-xray-link={k} hidden={k !== 0}><bdi>{s.name}</bdi></a>
       ))}
     </p>
-    <div role="tablist" aria-label={kicker} class="xray-tabs inline-flex max-w-full overflow-x-auto sm:flex-wrap gap-1 p-1 rounded-[10px] elev-0" data-xray-tabs hidden>
-      {scenes.map((s, k) => (
-        <button
-          type="button"
-          role="tab"
-          id={`xray-tab-${k}`}
-          aria-controls={`xray-panel-${k}`}
-          aria-selected={k === 0 ? 'true' : 'false'}
-          tabindex={k === 0 ? 0 : -1}
-          class="xray-tab"
-          data-xray-tab={k}
-        >
-          <bdi dir="ltr">{s.name}</bdi>
-          <span class="xray-tab-progress" aria-hidden="true"></span>
-        </button>
-      ))}
+    <div class="flex items-center gap-2 max-w-full" data-xray-controls hidden>
+      <div role="tablist" aria-label={kicker} class="xray-tabs inline-flex max-w-full overflow-x-auto sm:flex-wrap gap-1 p-1.5 rounded-[10px] elev-0" data-xray-tabs>
+        {scenes.map((s, k) => (
+          <button
+            type="button"
+            role="tab"
+            id={`xray-tab-${k}`}
+            aria-controls={`xray-panel-${k}`}
+            aria-selected={k === 0 ? 'true' : 'false'}
+            tabindex={k === 0 ? 0 : -1}
+            class="xray-tab"
+            data-xray-tab={k}
+          >
+            <bdi dir="ltr">{s.name}</bdi>
+            <span class="xray-tab-progress" aria-hidden="true"></span>
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        data-testid="xray-pause"
+        data-xray-pause
+        data-pause-label={xrayCopy.pause}
+        data-play-label={xrayCopy.play}
+        aria-label={xrayCopy.pause}
+        aria-pressed="false"
+        class="inline-flex items-center justify-center size-11 shrink-0 rounded-[10px] border border-line-interactive bg-surface text-muted hover:text-fg hover:border-accent transition-colors"
+      >
+        <svg data-icon-pause class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </svg>
+        <svg data-icon-play class="size-4 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 5.5v13l11-6.5-11-6.5z" />
+        </svg>
+      </button>
     </div>
   </div>
   <div class="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-8 lg:gap-14 items-center mt-8 lg:mt-10">
@@ -67,7 +89,7 @@ const first = scenes[0];
               <p class="font-semibold text-fg">{plate.name}</p>
               <ul class="flex flex-wrap gap-1.5 mt-1.5">
                 {plate.tech.map((tech) => (
-                  <li dir="ltr" class="font-mono text-[12.5px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
+                  <li dir="ltr" class="font-mono text-[12.5px] text-fg-2 px-2.5 py-1 rounded border border-line-3">{tech}</li>
                 ))}
               </ul>
             </div>
@@ -132,7 +154,7 @@ const first = scenes[0];
         const body = el('div');
         body.append(el('p', 'font-semibold text-fg', {}, pl.name));
         const ul = el('ul', 'flex flex-wrap gap-1.5 mt-1.5');
-        pl.tech.forEach((tech) => ul.append(el('li', 'font-mono text-[12.5px] text-fg-2 px-2 py-0.5 rounded border border-line-3', { dir: 'ltr' }, tech)));
+        pl.tech.forEach((tech) => ul.append(el('li', 'font-mono text-[12.5px] text-fg-2 px-2.5 py-1 rounded border border-line-3', { dir: 'ltr' }, tech)));
         body.append(ul);
         li.append(body);
         panel.append(li);
@@ -149,7 +171,19 @@ const first = scenes[0];
         .then((list) => list.forEach((d, i) => build(d, i + 1)))
         .catch(() => {}));
     new IntersectionObserver(([e], io) => { if (e.isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '600px 0px' }).observe(root);
-    root.querySelector<HTMLElement>('[data-xray-tabs]')!.hidden = false;
+    const controls = root.querySelector<HTMLElement>('[data-xray-controls]');
+    if (controls) controls.hidden = false;
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-xray-pause]');
+    let userPaused = false;
+    const syncPauseBtn = () => {
+      if (!pauseBtn) return;
+      const paused = userPaused || manual;
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.setAttribute('aria-label', (paused ? pauseBtn.dataset.playLabel : pauseBtn.dataset.pauseLabel) ?? '');
+      pauseBtn.querySelector('[data-icon-pause]')?.classList.toggle('hidden', paused);
+      pauseBtn.querySelector('[data-icon-play]')?.classList.toggle('hidden', !paused);
+    };
+    syncPauseBtn();
 
     const length = (k: number) => {
       const n = Number(scenes[k].style.getPropertyValue('--n')) || 4;
@@ -174,12 +208,15 @@ const first = scenes[0];
       scenes.forEach((s, i) => s.toggleAttribute('data-active', i === k));
       panels.forEach((p, i) => p.toggleAttribute('data-active', i === k));
       links.forEach((a, i) => (a.hidden = i !== k));
-      // Keep the active tab in view when the bar scrolls sideways on phones.
+      // Keep the active tab centered in view when the bar scrolls sideways on phones (RTL & LTR safe).
       const bar = tabs[k].parentElement!;
       if (bar.scrollWidth > bar.clientWidth) {
         const tb = tabs[k].getBoundingClientRect();
         const bb = bar.getBoundingClientRect();
-        if (tb.left < bb.left || tb.right > bb.right) bar.scrollBy({ left: tb.left - bb.left - 8, behavior: 'smooth' });
+        if (tb.left < bb.left || tb.right > bb.right) {
+          const delta = (tb.left + tb.right) / 2 - (bb.left + bb.right) / 2;
+          bar.scrollBy({ left: delta, behavior: motion.matches ? 'smooth' : 'auto' });
+        }
       }
       setOpen(open);
       void root.offsetWidth; // apply the collapsed state before transitions come back
@@ -203,7 +240,7 @@ const first = scenes[0];
       }
       raf = requestAnimationFrame(frame);
     };
-    const running = () => onScreen && !hovered && !focused && !document.hidden;
+    const running = () => onScreen && !hovered && !focused && !userPaused && !document.hidden;
     const kick = () => {
       root.toggleAttribute('data-paused', !running() && !manual);
       if (!raf && !manual && running()) raf = requestAnimationFrame(frame);
@@ -223,6 +260,7 @@ const first = scenes[0];
         // A pick stops the auto-cycle for this visit and replays the separation, also on the active tab.
         manual = true;
         root.dataset.manual = '';
+        syncPauseBtn();
         select(i, false);
         replay = window.setTimeout(() => setOpen(true), OPEN_AT);
       });
@@ -236,6 +274,18 @@ const first = scenes[0];
         tabs[to].focus();
         tabs[to].click();
       });
+    });
+    pauseBtn?.addEventListener('click', () => {
+      if (manual && motion.matches) {
+        manual = false;
+        userPaused = false;
+        delete root.dataset.manual;
+      } else {
+        userPaused = !userPaused;
+        if (userPaused) setOpen(true);
+      }
+      syncPauseBtn();
+      kick();
     });
     if (matchMedia('(hover: hover)').matches) {
       root.addEventListener('pointerenter', () => { hovered = true; kick(); });

@@ -13,27 +13,33 @@ const { locale, currentPath } = Astro.props;
 const t = getTranslations(locale);
 const homeHref = localizePath(locale);
 const switchLangHref = switchLocalePath(currentPath, getAlternateLocale(locale));
+const isProjectPage = currentPath.includes('/projects/');
 const sections = [
   { id: 'services', label: t.nav.services },
-  { id: 'work', label: t.nav.work },
+  { id: 'work', label: t.nav.work, active: isProjectPage },
+  { id: 'engineering', label: t.nav.engineering },
   { id: 'process', label: t.nav.process },
   { id: 'about', label: t.nav.about },
 ];
 ---
 
-<header class="sticky top-0 z-40 bg-[rgba(10,12,15,0.85)] backdrop-blur-md border-b border-line no-print">
-  <div class="wrap h-16 flex items-center justify-between gap-3">
+<header class="sticky top-0 z-40 bg-bg/85 backdrop-blur-md border-b border-line py-2.5 no-print" data-site-header>
+  <div class="wrap min-h-11 flex items-center justify-between gap-2 sm:gap-3">
     <a href={homeHref} class="flex items-center gap-2.5 min-h-11 shrink-0 text-fg font-semibold">
       <span class="font-mono text-accent font-medium" dir="ltr" aria-hidden="true">&gt;_</span>
       <span>{siteContact.name[locale]}</span>
     </a>
 
-    <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2 text-[15px]">
+    <nav aria-label={t.nav.primaryAria} class="flex items-center gap-1 sm:gap-2 text-[15px]">
       {sections.map((section) => (
         <a
           href={`${homeHref}#${section.id}`}
           data-testid={`nav-${section.id}`}
-          class="hidden lg:inline-flex items-center whitespace-nowrap min-h-11 px-3 text-muted hover:text-fg transition-colors"
+          aria-current={section.active ? 'true' : undefined}
+          class:list={[
+            'hidden lg:inline-flex items-center whitespace-nowrap min-h-11 px-3 transition-colors',
+            section.active ? 'text-accent font-medium' : 'text-muted hover:text-fg',
+          ]}
         >
           {section.label}
         </a>
@@ -42,17 +48,90 @@ const sections = [
         href={switchLangHref}
         data-testid="lang-switch"
         aria-label={t.nav.switchLangAria}
-        class="inline-flex items-center whitespace-nowrap min-h-11 px-2 sm:px-3 text-muted hover:text-fg transition-colors"
+        class="inline-flex items-center whitespace-nowrap min-h-11 px-2.5 sm:px-3 text-muted hover:text-fg transition-colors"
       >
         {t.nav.switchLangLabel}
       </a>
       <a
         href={`${homeHref}#contact`}
         data-testid="nav-contact"
-        class="btn btn-primary whitespace-nowrap !py-2 !px-4 text-[14px] sm:text-[15px] ms-1"
+        class="btn btn-primary whitespace-nowrap !py-2 !px-3.5 sm:!px-4 text-[14px] sm:text-[15px] ms-0.5 sm:ms-1"
       >
         {t.nav.contact}
       </a>
+      <button
+        type="button"
+        data-testid="mobile-menu-toggle"
+        data-mobile-menu-btn
+        data-open-label={t.nav.menuOpen}
+        data-close-label={t.nav.menuClose}
+        aria-label={t.nav.menuOpen}
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        class="lg:hidden inline-flex items-center justify-center size-11 rounded-[8px] border border-line-interactive bg-surface text-fg hover:border-accent hover:text-accent transition-colors ms-0.5"
+      >
+        <svg data-icon-open class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg data-icon-close class="size-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </nav>
   </div>
+
+  <div
+    id="mobile-nav-panel"
+    data-testid="mobile-nav-panel"
+    hidden
+    class="lg:hidden absolute top-full inset-x-0 border-b border-line-2 bg-surface shadow-[0_20px_40px_rgba(0,0,0,0.75)]"
+  >
+    <div class="wrap py-3 flex flex-col gap-1">
+      {sections.map((section) => (
+        <a
+          href={`${homeHref}#${section.id}`}
+          data-mobile-nav-link
+          aria-current={section.active ? 'true' : undefined}
+          class:list={[
+            'flex items-center min-h-11 px-3 rounded-[8px] text-[16px] transition-colors',
+            section.active ? 'text-accent font-medium bg-band' : 'text-fg-2 hover:text-fg hover:bg-band',
+          ]}
+        >
+          {section.label}
+        </a>
+      ))}
+    </div>
+  </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const btn = header?.querySelector<HTMLButtonElement>('[data-mobile-menu-btn]');
+  const panel = header?.querySelector<HTMLElement>('#mobile-nav-panel');
+  if (header && btn && panel) {
+    const openIcon = btn.querySelector<SVGElement>('[data-icon-open]');
+    const closeIcon = btn.querySelector<SVGElement>('[data-icon-close]');
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', (open ? btn.dataset.closeLabel : btn.dataset.openLabel) ?? '');
+      openIcon?.classList.toggle('hidden', open);
+      closeIcon?.classList.toggle('hidden', !open);
+    };
+    btn.addEventListener('click', () => setOpen(panel.hidden));
+    panel.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && e.target instanceof Node && !header.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+  }
+</script>

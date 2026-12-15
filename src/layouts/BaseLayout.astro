@@ -62,7 +62,7 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
   <body class="text-fg flex flex-col min-h-screen text-[17px]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:bg-accent focus:text-on-accent focus:px-4 focus:py-2 focus:rounded-lg no-print"
+      class="fixed top-3 start-3 z-50 px-4 py-2.5 rounded-lg bg-accent text-on-accent font-semibold -translate-y-24 focus:translate-y-0 transition-transform no-print"
     >
       {t.nav.skipToContent}
     </a>
@@ -174,6 +174,13 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
               if (step > 0) { shown[i] += step; budget -= step; }
             }
             paint();
+            if (shown.every((v) => v >= 1)) {
+              removeEventListener('scroll', onScroll);
+              pipeObserver.disconnect();
+              raf = 0;
+              last = 0;
+              return;
+            }
             raf = behind() ? requestAnimationFrame(frame) : 0;
             if (!raf) last = 0;
           };
@@ -182,10 +189,11 @@ const ogImageUrl = new URL(withBase(`/og-${locale}.jpg`), site).href;
             if (!raf && behind()) raf = requestAnimationFrame(frame);
           };
           paint();
-          new IntersectionObserver(([e]) => {
+          const pipeObserver = new IntersectionObserver(([e]) => {
             if (e.isIntersecting) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
             else removeEventListener('scroll', onScroll);
-          }).observe(pipe);
+          });
+          pipeObserver.observe(pipe);
         });
       }
 
