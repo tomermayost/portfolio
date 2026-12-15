@@ -53,18 +53,18 @@ describe('projects catalog & helpers', () => {
   it('orders projects accurately per audience and filters flagship items', () => {
     const freelance = getProjectsForAudience('freelance');
     expect(freelance.map((p) => p.slug)).toEqual([
-      'pdf2musescore',
       'factory-incident-tracking',
       'handover-protocol',
       'stackscore-lab',
-      'core-surge',
       'ai-smart-router',
+      'pdf2musescore',
+      'core-surge',
       'musicxml-instruments',
     ]);
     expect(getFlagshipProjects('freelance').map((p) => p.slug)).toEqual([
-      'pdf2musescore',
       'factory-incident-tracking',
       'handover-protocol',
+      'pdf2musescore',
     ]);
 
     const employers = getProjectsForAudience('employers');
@@ -81,12 +81,12 @@ describe('projects catalog & helpers', () => {
 
   it('lists every project on the landing page, client-ranked ones first', () => {
     expect(getLandingProjects().map((p) => p.slug)).toEqual([
-      'pdf2musescore',
       'factory-incident-tracking',
       'handover-protocol',
       'stackscore-lab',
-      'core-surge',
       'ai-smart-router',
+      'pdf2musescore',
+      'core-surge',
       'musicxml-instruments',
     ]);
   });

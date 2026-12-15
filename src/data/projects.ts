@@ -69,7 +69,7 @@ const rawProjects: Project[] = [
     },
     media: [
       {
-        src: '/images/projects/pdf2musescore/ui-dark.png',
+        src: '/images/projects/pdf2musescore/ui-dark.webp',
         alt: {
           he: 'ממשק אפליקציית PDF2MuseScore במצב כהה',
           en: 'PDF2MuseScore desktop application interface in dark mode',
@@ -80,7 +80,7 @@ const rawProjects: Project[] = [
         },
       },
       {
-        src: '/images/projects/pdf2musescore/ui-light.png',
+        src: '/images/projects/pdf2musescore/ui-light.webp',
         alt: {
           he: 'ממשק אפליקציית PDF2MuseScore במצב בהיר',
           en: 'PDF2MuseScore desktop application interface in light mode',
@@ -91,7 +91,7 @@ const rawProjects: Project[] = [
         },
       },
       {
-        src: '/images/projects/pdf2musescore/before-after-bach.png',
+        src: '/images/projects/pdf2musescore/before-after-bach.webp',
         alt: {
           he: 'השוואת לפני ואחרי של פרטיטורת באך ב-PDF2MuseScore',
           en: 'Before and after conversion comparison of a Bach score in PDF2MuseScore',
@@ -102,7 +102,7 @@ const rawProjects: Project[] = [
         },
       },
       {
-        src: '/images/projects/pdf2musescore/before-after-fullscore.png',
+        src: '/images/projects/pdf2musescore/before-after-fullscore.webp',
         alt: {
           he: 'השוואת לפני ואחרי של פרטיטורת מנצח מלאה ב-PDF2MuseScore',
           en: 'Before and after conversion comparison of a full conductor score in PDF2MuseScore',
@@ -121,7 +121,7 @@ const rawProjects: Project[] = [
     audiences: {
       freelance: {
         tier: 'flagship',
-        order: 1,
+        order: 5,
         pitch: {
           he: 'הפרויקט שלי לקהילת המוזיקאים. מורידים מהחנות, מכניסים תווים סרוקים ומקבלים קובץ עריך. בלב התוכנה מנוע AI שאומן לקריאת תווים, והוא רץ על המעבד של המחשב עצמו, בלי ענן ובלי להעלות כלום.',
           en: 'My project for the music community. Download it from the store, drop in scanned sheet music and get an editable file. At its core is an AI engine trained to read sheet music, running on the computer’s own CPU, with no cloud and nothing uploaded.',
@@ -155,7 +155,7 @@ const rawProjects: Project[] = [
     },
     summary: {
       he: 'שכבת ניתוב ב־Go לבקשות למודלי שפה, עם דשבורד ב־React. היא עוקבת בזמן אמת אחרי העומס על כרטיס המסך, עוברת לענן כשצריך בלי השבתה, ממשיכה תשובה שנקטעה באמצע ומייצאת מדדים ל־Prometheus.',
-      en: 'Enterprise-grade Go 1.22+ inference router paired with a React/Vite operations dashboard featuring live nvidia-smi GPU telemetry, zero-downtime cloud failover, mid-stream context recovery, and Prometheus metrics.',
+      en: 'Fault-tolerant Go 1.22+ inference router paired with a React/Vite operations dashboard featuring live nvidia-smi GPU telemetry, zero-downtime cloud failover, mid-stream context recovery, and Prometheus metrics.',
     },
     problem: {
       he: 'מי שמריץ מודלי שפה משלם הרבה על API בענן, גם כשכרטיס המסך המקומי פנוי. מצד שני, כשהמחשב המקומי עמוס או נופל, המשתמש מקבל שגיאה באמצע תשובה.',
@@ -227,8 +227,8 @@ const rawProjects: Project[] = [
     links: {},
     audiences: {
       freelance: {
-        tier: 'secondary',
-        order: 6,
+        tier: 'featured',
+        order: 4,
         pitch: {
           he: 'לעסקים שמשתמשים הרבה במודלי שפה. המערכת בודקת כל הזמן כמה עמוס המחשב המקומי, ועוברת לספק ענן כשיש עומס או תקלה, בלי שהמשתמש ירגיש.',
           en: 'For businesses that use language models heavily. It keeps checking how busy the local machine is and switches to a cloud provider on load or failure, without users noticing.',
@@ -313,17 +313,17 @@ const rawProjects: Project[] = [
     media: [
       {
         src: '/images/projects/core-surge/gameplay-comms-alert-desktop.webp',
-        alt: { he: 'משחק בפעולה', en: 'Gameplay' },
+        alt: { he: 'מסך משחק Core Surge עם הגנת ליבה ב־360 מעלות והתראת קשר', en: 'Core Surge 360-degree reactor core defense gameplay with incoming comms alert' },
         caption: { he: 'משחק בפעולה', en: 'Gameplay' },
       },
       {
         src: '/images/projects/core-surge/skill-tree-desktop.webp',
-        alt: { he: 'עץ הכישורים', en: 'The skill tree' },
+        alt: { he: 'עץ כישורים גיאומטרי בן 43 צמתים ב־Core Surge', en: '43-node constellation skill tree screen in Core Surge' },
         caption: { he: 'עץ הכישורים', en: 'The skill tree' },
       },
       {
         src: '/images/projects/core-surge/main-menu-desktop.webp',
-        alt: { he: 'תפריט ראשי', en: 'Main menu' },
+        alt: { he: 'תפריט הפתיחה הראשי של המשחק Core Surge', en: 'Core Surge main menu screen with vector reactor aesthetic' },
         caption: { he: 'תפריט ראשי', en: 'Main menu' },
       },
     ],
@@ -331,7 +331,7 @@ const rawProjects: Project[] = [
     audiences: {
       freelance: {
         tier: 'secondary',
-        order: 5,
+        order: 6,
         pitch: {
           he: 'פרויקט אישי שבו כל חוק במשחק נבדק אוטומטית, ומאות משחקים מדומים רצים כדי לוודא שהוא לא קל מדי ולא קשה מדי.',
           en: 'A personal project where every game rule is tested automatically, and hundreds of simulated runs check it is neither too easy nor too hard.',
@@ -442,7 +442,7 @@ const rawProjects: Project[] = [
     audiences: {
       freelance: {
         tier: 'flagship',
-        order: 3,
+        order: 2,
         pitch: {
           he: 'לסוכנויות ולאנשי IT שעדיין שולחים סיסמאות במייל. כולל הרשמה עם גוגל, מנויים בתשלום, מיילים אוטומטיים ונגישות לפי התקן.',
           en: 'For agencies and IT people who still send passwords by email. Includes Google sign-in, paid subscriptions, automatic emails and accessibility to standard.',
@@ -543,7 +543,7 @@ const rawProjects: Project[] = [
     audiences: {
       freelance: {
         tier: 'flagship',
-        order: 2,
+        order: 1,
         pitch: {
           he: 'במקום תקלות שנבלעות בקבוצת וואטסאפ: דיווח מהטלפון בכמה שניות, היסטוריה לכל מכונה, התראות במייל וייצוא לאקסל. כל מפעל רואה רק את הנתונים שלו.',
           en: 'Instead of faults lost in a group chat: report from a phone in seconds, history for every machine, email alerts and Excel export. Each plant sees only its own data.',
@@ -648,7 +648,7 @@ const rawProjects: Project[] = [
     audiences: {
       freelance: {
         tier: 'featured',
-        order: 4,
+        order: 3,
         pitch: {
           he: 'הגולש עונה על כמה שאלות ומקבל המלצה, והפרטים שלו נשמרים כליד. האתר רץ על שרתים קרובים לגולש, ולכן נטען מהר מכל מקום.',
           en: 'Visitors answer a few questions and get a recommendation, and their details are saved as a lead. The site runs on servers close to each visitor, so it loads fast anywhere.',

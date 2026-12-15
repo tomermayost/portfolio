@@ -361,3 +361,98 @@ test.describe('navigation without redirects', () => {
     }
   });
 });
+
+test.describe('UX, accessibility, and conversion upgrades', () => {
+  test('Bento grid leads with SMB business systems in both locales', async ({ page }) => {
+    for (const route of ['/en/', '/he/']) {
+      await page.goto(route);
+      const slugs = await page
+        .locator('[data-project-card]')
+        .evaluateAll((els) => els.map((el) => el.getAttribute('data-project-slug')));
+      expect(slugs.slice(0, 4)).toEqual([
+        'factory-incident-tracking',
+        'handover-protocol',
+        'stackscore-lab',
+        'ai-smart-router',
+      ]);
+    }
+  });
+
+  test('copy-email CTA copies address and announces accessible confirmation in both locales', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    for (const [route, expectedFeedback] of [
+      ['/en/', 'Email copied'],
+      ['/he/', 'המייל הועתק'],
+    ] as const) {
+      await page.goto(route);
+      const copyBtn = page.getByTestId('copy-email').first();
+      await copyBtn.scrollIntoViewIfNeeded();
+      await copyBtn.click();
+      await expect(copyBtn).toContainText(expectedFeedback);
+      await expect(page.locator('[data-copy-live]').first()).toContainText('tmayost@gmail.com');
+    }
+  });
+
+  test('mobile navigation menu opens, exposes section links, and closes on Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/he/');
+    const toggle = page.getByTestId('mobile-menu-toggle');
+    const panel = page.getByTestId('mobile-nav-panel');
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(panel).toBeHidden();
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('a[href*="#process"]')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(panel).toBeHidden();
+  });
+
+  test('engineering x-ray exposes an accessible pause/play control', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/en/');
+    const pauseBtn = page.getByTestId('xray-pause');
+    await pauseBtn.scrollIntoViewIfNeeded();
+    await expect(pauseBtn).toBeVisible();
+    await expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
+    await pauseBtn.click();
+    await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
+    await pauseBtn.click();
+    await expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('all landing and case-study images declare explicit width and height to prevent CLS', async ({ page }) => {
+    for (const route of ['/en/', '/he/', '/en/projects/pdf2musescore/', '/he/projects/factory-incident-tracking/']) {
+      await page.goto(route);
+      const missingDims = await page.$$eval('img', (imgs) =>
+        imgs
+          .filter((img) => {
+            const w = Number(img.getAttribute('width'));
+            const h = Number(img.getAttribute('height'));
+            return !Number.isFinite(w) || w <= 0 || !Number.isFinite(h) || h <= 0;
+          })
+          .map((img) => img.getAttribute('src') || 'unknown'),
+      );
+      expect(missingDims, `Images missing width/height on ${route}`).toEqual([]);
+    }
+  });
+
+  test('case-study architecture diagram opens in accessible zoom dialog and closes on Escape', async ({ page }) => {
+    await page.goto('/he/projects/factory-incident-tracking/');
+    const trigger = page.getByTestId('diagram-zoom-trigger');
+    const dialog = page.getByTestId('media-lightbox');
+    await trigger.scrollIntoViewIfNeeded();
+    await expect(dialog).toBeHidden();
+
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('[data-lightbox-img]')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+});

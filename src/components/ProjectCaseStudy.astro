@@ -1,9 +1,10 @@
 ---
+import { existsSync, readFileSync } from 'node:fs';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { siteContact } from '@/data/site';
 import ContactBlock from '@/components/ContactBlock.astro';
 import { getTextDir, getTranslations } from '@/lib/i18n';
-import { getAdjacentProjects } from '@/lib/projects';
+import { getAdjacentProjects, getLandingProjects } from '@/lib/projects';
 import { canonicalPath, localizePath, withBase } from '@/lib/url';
 import { buildProjectStructuredData } from '@/lib/structured-data';
 import type { Locale, Project } from '@/lib/schema';
@@ -16,15 +17,49 @@ interface Props {
 
 const { project, locale, currentPath } = Astro.props;
 const t = getTranslations(locale);
-const { prev, next } = getAdjacentProjects(project.slug);
+const { prev, next } = getAdjacentProjects(project.slug, getLandingProjects());
 const diagramHref = withBase(project.diagramSrc);
 const [lead, ...gallery] = project.media;
+
+async function resolveImageDims(relSrc: string): Promise<{ width: number; height: number }> {
+  const diskPath = `public${relSrc}`;
+  if (/\.(webp|png|jpe?g)$/i.test(relSrc) && existsSync(diskPath)) {
+    try {
+      const { default: sharp } = await import('sharp');
+      const meta = await sharp(diskPath).metadata();
+      if (meta.width && meta.height) {
+        return { width: meta.width, height: meta.height };
+      }
+    } catch {
+      // Fallback below
+    }
+  } else if (relSrc.endsWith('.svg') && existsSync(diskPath)) {
+    const svgText = readFileSync(diskPath, 'utf-8');
+    const vb = /viewBox=["']\s*[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)\s*["']/i.exec(svgText);
+    if (vb) {
+      return {
+        width: Math.round(Number(vb[1])) || 1200,
+        height: Math.round(Number(vb[2])) || 720,
+      };
+    }
+  }
+  return { width: 1600, height: 1000 };
+}
+
+const leadDims = lead ? await resolveImageDims(lead.src) : null;
+const diagramDims = await resolveImageDims(project.diagramSrc);
+const galleryWithDims = await Promise.all(
+  gallery.map(async (item) => ({
+    ...item,
+    dims: await resolveImageDims(item.src),
+  })),
+);
+
 const links = [
   project.links.storeUrl && { href: project.links.storeUrl, label: t.project.storeCta },
   project.links.liveUrl && { href: project.links.liveUrl, label: t.project.liveCta },
   project.links.repoUrl && { href: project.links.repoUrl, label: t.project.githubCta },
 ].filter(Boolean) as { href: string; label: string }[];
-// Kicker parts, skipping any that repeat words already shown (e.g. an open-source library with an open-source badge).
 const norm = (text: string) => text.toLowerCase().replace(/[-‐]/g, ' ');
 const badge = project.visibility === 'public' ? t.project.publicBadge : t.project.privateBadge;
 const kickerParts = [project.category[locale], project.status[locale]];
@@ -48,157 +83,233 @@ const structuredData = buildProjectStructuredData({
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
   <div class="wrap pt-10 sm:pt-14 pb-20">
-  <nav aria-label="Breadcrumb" class="mb-10 no-print">
-    <a href={`${localizePath(locale)}#work`} class="inline-flex items-center min-h-11 font-mono text-sm text-muted hover:text-accent transition-colors">
-      <span class="me-2 rtl:-scale-x-100 inline-block" aria-hidden="true">←</span>{t.project.backHome}
-    </a>
-  </nav>
-
-  <header class="max-w-4xl">
-    <p class="kicker">
-      {kickerParts.join(' · ')}
-    </p>
-    <h1 class="font-bold text-[clamp(38px,5.4vw,68px)] leading-[1.06] text-fg tracking-tight mt-4">{project.name}</h1>
-    <p class="text-xl sm:text-2xl text-muted mt-5 leading-relaxed">{project.tagline[locale]}</p>
-    {links.length > 0 && (
-      <div class="flex flex-wrap gap-3 mt-8">
-        {links.map((link, i) => (
-          <a href={link.href} target="_blank" rel="noopener noreferrer" class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline']}>
-            <bdi>{link.label.split(/(GitHub)/).map((part) => (part === 'GitHub' ? <bdi dir="ltr">GitHub</bdi> : part))}</bdi><span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-    )}
-    {project.visibility === 'private' && <p class="text-muted mt-6">{t.project.privateNote}</p>}
-  </header>
-
-  {lead && (
-    <figure class="mt-12">
-      <img
-        src={withBase(lead.src)}
-        alt={lead.alt[locale]}
-        class="w-full h-auto block rounded-[14px] border border-line-2"
-        style={`view-transition-name:shot-${project.slug}`}
-      />
-      <figcaption class="label mt-3">
-        {lead.caption[locale]}
-        {lead.demo && <span class="ms-2 text-accent">· {t.project.demoData}</span>}
-      </figcaption>
-    </figure>
-  )}
-
-  <div class="grid lg:grid-cols-[1fr_2.2fr] gap-12 lg:gap-16 mt-16">
-    <aside class="lg:sticky lg:top-24 self-start">
-      <dl class="grid grid-cols-2 lg:grid-cols-1 gap-px bg-line-2 border border-line-2 rounded-[14px] overflow-hidden elev-shadow">
-        {project.metrics.map((m) => (
-          <div class="bg-surface p-4 sm:p-5 last:odd:col-span-2 lg:last:odd:col-span-1">
-            <dt class="label">{m.label[locale]}</dt>
-            <dd class="font-mono font-medium text-2xl text-accent mt-1">
-              <span dir={getTextDir(m.value)} data-metric-value class="inline-block">{m.value}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div class="elev-1 rounded-[14px] mt-4 p-4 sm:p-5">
-        <p class="label">{t.project.stackHeading}</p>
-        <ul class="flex flex-wrap gap-1.5 mt-3">
-          {project.stack.map((tech) => (
-            <li dir="ltr" class="font-mono text-[13px] text-fg-2 px-2 py-0.5 rounded border border-line-3">{tech}</li>
-          ))}
-        </ul>
-      </div>
-    </aside>
-
-    <article class="min-w-0">
-      <section>
-        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.problemHeading}</h2>
-        <p class="text-lg text-fg-2 mt-3 leading-relaxed">{project.problem[locale]}</p>
-      </section>
-
-      <section class="mt-12">
-        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.architectureHeading}</h2>
-        <p class="text-lg text-fg-2 mt-3 leading-relaxed">{project.architecture[locale]}</p>
-      </section>
-
-      <section class="mt-12">
-        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.decisionsHeading}</h2>
-        <ul class="mt-4 space-y-4">
-          {project.decisions[locale].map((decision) => (
-            <li class="text-fg-2 leading-relaxed border-s-2 border-line-3 ps-4">{decision}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="mt-12">
-        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.outcomesHeading}</h2>
-        <ul class="mt-4 space-y-4">
-          {project.outcomes[locale].map((outcome) => (
-            <li class="text-fg-2 leading-relaxed border-s-2 border-accent ps-4">{outcome}</li>
-          ))}
-        </ul>
-      </section>
-    </article>
-  </div>
-
-  <section class="mt-20 print-break-avoid">
-    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line-2 pb-3">
-      <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.diagramHeading}</h2>
-      <a href={diagramHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 font-mono text-sm text-muted hover:text-accent link-underline no-print">
-        {t.project.openDiagramFull} ↗
+    <nav aria-label={t.project.breadcrumbAria} class="mb-10 no-print">
+      <a href={`${localizePath(locale)}#work`} class="inline-flex items-center min-h-11 font-mono text-sm text-muted hover:text-accent transition-colors">
+        <span class="me-2 rtl:-scale-x-100 inline-block" aria-hidden="true">←</span>{t.project.backHome}
       </a>
-    </div>
-    <div dir="ltr" class="overflow-x-auto bg-[#f4f6f8] border border-line-2 rounded-[14px] p-3 sm:p-5 mt-6">
-      <img src={diagramHref} alt={project.diagramAlt[locale]} class="min-w-[640px] sm:min-w-0 w-full h-auto block" />
-    </div>
-    <p class="label mt-2 sm:hidden no-print">{t.project.diagramScrollHint}</p>
-  </section>
+    </nav>
 
-  {gallery.length > 0 && (
-    <section class="mt-20">
-      <h2 class="font-bold text-2xl sm:text-3xl text-fg border-b border-line-2 pb-3">
-        {t.project.galleryHeading}
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 mt-8 items-start">
-        {gallery.map((item) => (
-          <figure class="print-break-avoid">
-            <img
-              src={withBase(item.src)}
-              alt={item.alt[locale]}
-              loading="lazy"
-              class:list={[
-                'h-auto block rounded-[12px] border border-line-2',
-                isMobileShot(item.src) ? 'w-full max-w-[280px] mx-auto' : 'w-full',
-              ]}
-            />
-            <figcaption class="label mt-3">
-              {item.caption[locale]}
-              {item.demo && <span class="ms-2 text-accent">· {t.project.demoData}</span>}
-            </figcaption>
-          </figure>
-        ))}
+    <header class="max-w-4xl">
+      <p class="kicker">
+        {kickerParts.join(' · ')}
+      </p>
+      <h1 class="font-bold text-[clamp(36px,5vw,60px)] leading-[1.08] text-fg tracking-tight mt-4">{project.name}</h1>
+      <p class="text-xl sm:text-2xl text-muted mt-5 max-w-[60ch] leading-relaxed">{project.tagline[locale]}</p>
+      {links.length > 0 && (
+        <div class="flex flex-wrap gap-3 mt-8">
+          {links.map((link, i) => (
+            <a href={link.href} target="_blank" rel="noopener noreferrer" class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline']}>
+              <bdi>{link.label.split(/(GitHub)/).map((part) => (part === 'GitHub' ? <bdi dir="ltr">GitHub</bdi> : part))}</bdi><span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      )}
+      {project.visibility === 'private' && <p class="text-muted mt-6 max-w-[62ch]">{t.project.privateNote}</p>}
+    </header>
+
+    {lead && leadDims && (
+      <figure class="mt-12">
+        <button
+          type="button"
+          data-zoom-trigger
+          data-zoom-src={withBase(lead.src)}
+          data-zoom-alt={lead.alt[locale]}
+          data-zoom-caption={lead.caption[locale]}
+          aria-label={`${t.project.zoomImageAria}: ${lead.alt[locale]}`}
+          class="group/zoom relative block w-full text-start rounded-[14px] overflow-hidden border border-line-2 hover:border-accent transition-colors cursor-zoom-in"
+        >
+          <img
+            src={withBase(lead.src)}
+            alt={lead.alt[locale]}
+            width={leadDims.width}
+            height={leadDims.height}
+            fetchpriority="high"
+            decoding="async"
+            class="w-full h-auto block"
+            style={`view-transition-name:shot-${project.slug}`}
+          />
+        </button>
+        <figcaption class="label mt-3">
+          {lead.caption[locale]}
+          {lead.demo && <span class="ms-2 text-accent">· {t.project.demoData}</span>}
+        </figcaption>
+      </figure>
+    )}
+
+    <div class="grid lg:grid-cols-[1fr_2.2fr] gap-12 lg:gap-16 mt-16">
+      <aside class="lg:sticky lg:top-24 self-start">
+        <dl class="grid grid-cols-2 lg:grid-cols-1 gap-px bg-line-2 border border-line-2 rounded-[14px] overflow-hidden elev-shadow">
+          {project.metrics.map((m) => (
+            <div class="bg-surface p-4 sm:p-5 last:odd:col-span-2 lg:last:odd:col-span-1">
+              <dt class="label">{m.label[locale]}</dt>
+              <dd class="font-mono font-medium text-2xl text-accent mt-1">
+                <span dir={getTextDir(m.value)} data-metric-value class="inline-block">{m.value}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div class="elev-1 rounded-[14px] mt-4 p-4 sm:p-5">
+          <p class="label">{t.project.stackHeading}</p>
+          <ul class="flex flex-wrap gap-1.5 mt-3">
+            {project.stack.map((tech) => (
+              <li dir="ltr" class="font-mono text-[13px] text-fg-2 px-2.5 py-1 rounded border border-line-3">{tech}</li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <article class="min-w-0 max-w-[65ch]">
+        <section class="elev-1 rounded-[14px] p-5 sm:p-6">
+          <h2 class="label text-accent">{t.project.summaryHeading}</h2>
+          <p class="text-base sm:text-lg text-fg mt-2 leading-relaxed">{project.summary[locale]}</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.problemHeading}</h2>
+          <p class="text-lg text-fg-2 mt-3 leading-relaxed">{project.problem[locale]}</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.architectureHeading}</h2>
+          <p class="text-lg text-fg-2 mt-3 leading-relaxed">{project.architecture[locale]}</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.decisionsHeading}</h2>
+          <ul class="mt-4 space-y-4">
+            {project.decisions[locale].map((decision) => (
+              <li class="text-fg-2 leading-relaxed border-s-2 border-line-interactive ps-4">{decision}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.outcomesHeading}</h2>
+          <ul class="mt-4 space-y-4">
+            {project.outcomes[locale].map((outcome) => (
+              <li class="text-fg-2 leading-relaxed border-s-2 border-accent ps-4">{outcome}</li>
+            ))}
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <section class="mt-20 print-break-avoid">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line-2 pb-3">
+        <h2 class="font-bold text-2xl sm:text-3xl text-fg">{t.project.diagramHeading}</h2>
+        <a href={diagramHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 font-mono text-sm text-muted hover:text-accent link-underline no-print">
+          {t.project.openDiagramFull} ↗
+        </a>
       </div>
+      <div dir="ltr" class="overflow-x-auto bg-diagram-paper border border-line-2 rounded-[14px] p-4 sm:p-6 mt-6">
+        <button
+          type="button"
+          data-testid="diagram-zoom-trigger"
+          data-zoom-trigger
+          data-zoom-src={diagramHref}
+          data-zoom-alt={project.diagramAlt[locale]}
+          data-zoom-caption={t.project.diagramHeading}
+          data-zoom-paper="light"
+          aria-label={`${t.project.zoomImageAria}: ${t.project.diagramHeading}`}
+          class="block w-full cursor-zoom-in"
+        >
+          <img
+            src={diagramHref}
+            alt={project.diagramAlt[locale]}
+            width={diagramDims.width}
+            height={diagramDims.height}
+            loading="lazy"
+            decoding="async"
+            class="min-w-[640px] sm:min-w-0 w-full h-auto block"
+          />
+        </button>
+      </div>
+      <p class="label mt-2 sm:hidden no-print">{t.project.diagramScrollHint}</p>
     </section>
-  )}
 
-  <nav
-    aria-label="Project navigation"
-    class="mt-20 pt-6 border-t border-line-2 grid sm:grid-cols-2 gap-4 no-print"
-  >
-    {prev ? (
-      <a href={localizePath(locale, `projects/${prev.slug}`)} class="group block elev-1 card-lift rounded-[14px] p-5">
-        <span class="label block">{t.project.prevProject}</span>
-        <span class="font-bold text-xl text-fg group-hover:text-accent transition-colors">{prev.name}</span>
-      </a>
-    ) : null}
-    {next && (
-      <a href={localizePath(locale, `projects/${next.slug}`)} class="group block elev-1 card-lift rounded-[14px] p-5 text-end sm:col-start-2">
-        <span class="label block">{t.project.nextProject}</span>
-        <span class="font-bold text-xl text-fg group-hover:text-accent transition-colors">{next.name}</span>
-      </a>
+    {galleryWithDims.length > 0 && (
+      <section class="mt-20">
+        <h2 class="font-bold text-2xl sm:text-3xl text-fg border-b border-line-2 pb-3">
+          {t.project.galleryHeading}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 mt-8 items-start">
+          {galleryWithDims.map((item) => (
+            <figure class="print-break-avoid">
+              <button
+                type="button"
+                data-zoom-trigger
+                data-zoom-src={withBase(item.src)}
+                data-zoom-alt={item.alt[locale]}
+                data-zoom-caption={item.caption[locale]}
+                aria-label={`${t.project.zoomImageAria}: ${item.alt[locale]}`}
+                class:list={[
+                  'block rounded-[12px] overflow-hidden border border-line-2 hover:border-accent transition-colors cursor-zoom-in',
+                  isMobileShot(item.src) ? 'w-full max-w-[280px] mx-auto' : 'w-full',
+                ]}
+              >
+                <img
+                  src={withBase(item.src)}
+                  alt={item.alt[locale]}
+                  width={item.dims.width}
+                  height={item.dims.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-auto block"
+                />
+              </button>
+              <figcaption class="label mt-3">
+                {item.caption[locale]}
+                {item.demo && <span class="ms-2 text-accent">· {t.project.demoData}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
     )}
-  </nav>
 
+    <nav
+      aria-label={t.project.projectNavAria}
+      class="mt-20 pt-6 border-t border-line-2 grid sm:grid-cols-2 gap-4 no-print"
+    >
+      {prev ? (
+        <a href={localizePath(locale, `projects/${prev.slug}`)} class="group block elev-1 card-lift rounded-[14px] p-5">
+          <span class="label block">{t.project.prevProject}</span>
+          <span class="font-bold text-xl text-fg group-hover:text-accent transition-colors">{prev.name}</span>
+        </a>
+      ) : null}
+      {next && (
+        <a href={localizePath(locale, `projects/${next.slug}`)} class="group block elev-1 card-lift rounded-[14px] p-5 text-end sm:col-start-2">
+          <span class="label block">{t.project.nextProject}</span>
+          <span class="font-bold text-xl text-fg group-hover:text-accent transition-colors">{next.name}</span>
+        </a>
+      )}
+    </nav>
   </div>
+
+  <dialog
+    data-testid="media-lightbox"
+    data-media-lightbox
+    aria-label={t.project.zoomImageAria}
+    class="m-auto max-w-[min(94vw,1280px)] max-h-[92vh] w-full rounded-[16px] border border-line-2 bg-surface text-fg p-0 shadow-[0_32px_90px_rgba(0,0,0,0.9)] backdrop:bg-bg/85 backdrop:backdrop-blur-xs no-print"
+  >
+    <div class="flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between gap-4 px-4 sm:px-5 py-3 border-b border-line-2">
+        <p data-lightbox-caption class="label text-fg-2 truncate"></p>
+        <button
+          type="button"
+          data-testid="lightbox-close"
+          data-lightbox-close
+          aria-label={t.project.closeZoomAria}
+          class="inline-flex items-center justify-center size-11 shrink-0 rounded-[8px] border border-line-interactive bg-band text-fg hover:border-accent hover:text-accent transition-colors"
+        >
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div data-lightbox-body class="overflow-auto p-4 sm:p-6 flex items-center justify-center bg-band"></div>
+    </div>
+  </dialog>
 
   <ContactBlock
     locale={locale}
@@ -206,3 +317,44 @@ const structuredData = buildProjectStructuredData({
     description={t.project.contactDescription}
   />
 </BaseLayout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-media-lightbox]');
+  if (dialog) {
+    const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const body = dialog.querySelector<HTMLElement>('[data-lightbox-body]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+    let lastTrigger: HTMLElement | null = null;
+
+    document.querySelectorAll<HTMLButtonElement>('[data-zoom-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.zoomSrc;
+        if (!src || !body) return;
+        lastTrigger = btn;
+        const sourceImg = btn.querySelector('img');
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = btn.dataset.zoomAlt ?? '';
+        img.width = Number(sourceImg?.getAttribute('width')) || 1200;
+        img.height = Number(sourceImg?.getAttribute('height')) || 720;
+        img.dataset.lightboxImg = '';
+        img.className = 'max-w-full max-h-[76vh] w-auto h-auto block rounded-[8px]';
+        body.replaceChildren(img);
+        if (caption) caption.textContent = btn.dataset.zoomCaption ?? '';
+        const isLight = btn.dataset.zoomPaper === 'light';
+        body.classList.toggle('bg-diagram-paper', isLight);
+        body.classList.toggle('bg-band', !isLight);
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      body?.replaceChildren();
+      lastTrigger?.focus();
+    });
+  }
+</script>

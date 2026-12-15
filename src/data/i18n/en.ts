@@ -9,12 +9,17 @@ export const en = {
   nav: {
     services: 'What I build',
     work: 'Work',
+    engineering: 'Under the hood',
     process: 'How we work',
     about: 'About',
     contact: 'Get in touch',
     switchLangLabel: 'עברית',
     switchLangAria: 'החלף שפה לעברית',
     skipToContent: 'Skip to main content',
+    primaryAria: 'Primary navigation',
+    footerAria: 'Footer navigation',
+    menuOpen: 'Open navigation menu',
+    menuClose: 'Close navigation menu',
   },
   landing: {
     hero: {
@@ -82,6 +87,8 @@ export const en = {
       ],
       xray: {
         layers: { interface: 'Interface', logic: 'Logic & validation', data: 'Data', services: 'Services', testing: 'Testing' },
+        pause: 'Pause automatic project cycle',
+        play: 'Resume automatic project cycle',
       },
       toolboxLabel: 'My toolbox',
       toolbox: [
@@ -103,6 +110,7 @@ export const en = {
         products: 'My products',
       },
       underTheHood: 'Under the hood',
+      filterCount: '{count} projects shown',
     },
     process: {
       heading: 'How we work',
@@ -155,7 +163,10 @@ export const en = {
     },
   },
   project: {
-    backHome: 'Back to home',
+    backHome: 'All projects',
+    breadcrumbAria: 'Breadcrumb',
+    projectNavAria: 'Project navigation',
+    summaryHeading: 'At a glance',
     viewCaseStudy: 'How it is built',
     publicBadge: 'Open source',
     privateBadge: 'Private project',
@@ -175,12 +186,17 @@ export const en = {
     prevProject: 'Previous project',
     nextProject: 'Next project',
     openDiagramFull: 'Open full size',
+    zoomImageAria: 'Inspect image larger',
+    closeZoomAria: 'Close enlarged view',
     diagramScrollHint: 'Scroll sideways to see it all',
     contactTitle: 'Want something like this for your business?',
     contactDescription: 'Send me a few lines about what you need, and we will set up a call.',
   },
   actions: {
     emailMe: 'Email me',
+    copyEmail: 'Copy email',
+    emailCopied: 'Email copied',
+    copyEmailAria: 'Copy email address to clipboard',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     stackoverflow: 'Stack Overflow',
