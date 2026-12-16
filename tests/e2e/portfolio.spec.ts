@@ -257,6 +257,25 @@ test.describe('search engine basics', () => {
     expect(body).toContain('/en/</loc>');
     expect(body).toContain('hreflang="x-default" href="https://tomermayost.github.io/en/"');
   });
+
+  test('llms.txt exposes structured bilingual GEO/AEO index with zero private repo leaks', async ({ request, page }) => {
+    const res = await request.get('/llms.txt');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('text/plain');
+    const body = await res.text();
+    expect(body.startsWith('# Tomer Mayost (תומר מיוסט)')).toBe(true);
+    expect(body).toContain('## Services');
+    expect(body).toContain('/en/projects/factory-incident-tracking/');
+    expect(body).toContain('/he/projects/factory-incident-tracking/');
+    for (const privatePattern of PRIVATE_REPO_PATTERNS) {
+      expect(body).not.toContain(privatePattern);
+    }
+
+    await page.goto('/he/');
+    const heJsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(heJsonLd).toContain('"@type":"Service"');
+    expect(heJsonLd).toContain('מערכות ניהול לעסק');
+  });
 });
 
 test.describe('motion', () => {
