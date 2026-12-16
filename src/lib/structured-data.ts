@@ -1,4 +1,5 @@
 import { siteContact } from '@/data/site';
+import { getTranslations } from '@/lib/i18n';
 import type { Locale, Project } from '@/lib/schema';
 
 interface StructuredDataInput {
@@ -36,6 +37,7 @@ export function buildLandingStructuredData(input: StructuredDataInput) {
   const { locale, pageUrl, homeUrl, imageUrl, description } = input;
   const otherLocale: Locale = locale === 'he' ? 'en' : 'he';
   const personId = `${homeUrl}#person`;
+  const services = getTranslations(locale).landing.services.items;
 
   return {
     '@context': 'https://schema.org',
@@ -50,6 +52,15 @@ export function buildLandingStructuredData(input: StructuredDataInput) {
         email: `mailto:${siteContact.email}`,
         jobTitle: locale === 'he' ? 'מפתח תוכנה עצמאי' : 'Freelance software developer',
         sameAs: personSameAs,
+        makesOffer: services.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.description,
+            provider: { '@id': personId },
+          },
+        })),
       },
       {
         '@type': 'WebSite',

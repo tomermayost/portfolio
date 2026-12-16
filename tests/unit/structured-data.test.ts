@@ -48,6 +48,27 @@ describe('landing structured data', () => {
     expect(person).not.toHaveProperty('telephone');
     expect(person).not.toHaveProperty('address');
   });
+
+  it('exposes all 6 on-page services via Person.makesOffer Service nodes without LocalBusiness warnings', () => {
+    const heOffers = person.makesOffer as Array<{ '@type': string; itemOffered: Record<string, unknown> }>;
+    expect(heOffers).toHaveLength(6);
+    expect(heOffers[0]?.['@type']).toBe('Offer');
+    expect(heOffers[0]?.itemOffered['@type']).toBe('Service');
+    expect(heOffers[0]?.itemOffered.name).toBe('מערכות ניהול לעסק');
+    expect(heOffers[0]?.itemOffered.provider).toEqual({ '@id': 'https://example.test/portfolio/#person' });
+
+    const enData = buildLandingStructuredData({
+      locale: 'en',
+      pageUrl: 'https://example.test/portfolio/en/',
+      homeUrl: 'https://example.test/portfolio/',
+      imageUrl: 'https://example.test/portfolio/images/about/tomer.webp',
+      description: 'en desc',
+    });
+    const enPerson = enData['@graph'].find((node) => node['@type'] === 'Person') as Record<string, unknown>;
+    const enOffers = enPerson.makesOffer as Array<{ '@type': string; itemOffered: Record<string, unknown> }>;
+    expect(enOffers).toHaveLength(6);
+    expect(enOffers[0]?.itemOffered.name).toBe('Business management systems');
+  });
 });
 
 describe('project structured data', () => {
