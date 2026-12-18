@@ -1,4 +1,4 @@
-import { siteContact } from '@/data/site';
+import { educationList, siteContact } from '@/data/site';
 import { getTranslations } from '@/lib/i18n';
 import { getLandingProjects } from '@/lib/projects';
 import { withBase } from '@/lib/url';
@@ -31,6 +31,14 @@ export function buildLlmsTxt({ siteOrigin }: LlmsTxtOptions): string {
     (step, index) => `${index + 1}. **${step.title}:** ${step.description}`,
   );
 
+  const educationLines = educationList.map(
+    (edu) => `- ${edu.degree.en}, ${edu.institution.en} (${edu.honors.en})`,
+  );
+
+  const faqLines = en.landing.faq.items.map(
+    (item) => `- **${item.question}** ${item.answer}`,
+  );
+
   const projectLines = projects.map((project) => {
     const enUrl = absolute(`/en/projects/${project.slug}/`);
     const heUrl = absolute(`/he/projects/${project.slug}/`);
@@ -53,7 +61,13 @@ export function buildLlmsTxt({ siteOrigin }: LlmsTxtOptions): string {
     '',
     `> ${en.meta.siteDescription}`,
     '',
-    `${en.landing.hero.subheadline} Prior engineering roles include ${en.landing.experience.companies.join(', ')}.`,
+    `${en.landing.hero.subheadline} Prior engineering roles include ${en.landing.experience.companies.join(', ')}. Location: ${siteContact.location.en}.`,
+    '',
+    '## Background & Engineering Standards',
+    '',
+    ...educationLines,
+    '- Delivery model: AI-assisted implementation governed by senior architecture, manual code review, automated tests, integration checks, and structured logging.',
+    '- Commercial terms: Fixed price for approved specification scope (no lock-in; full data export available).',
     '',
     '## Primary Pages',
     '',
@@ -71,6 +85,10 @@ export function buildLlmsTxt({ siteOrigin }: LlmsTxtOptions): string {
     '## Project Case Studies',
     '',
     ...projectLines,
+    '',
+    '## Frequently Asked Questions',
+    '',
+    ...faqLines,
     '',
     '## Contact & Verified Profiles',
     '',

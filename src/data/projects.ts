@@ -4,6 +4,11 @@ const rawProjects: Project[] = [
   {
     slug: 'pdf2musescore',
     name: 'PDF2MuseScore',
+    subtitle: {
+      he: 'המרת תווי PDF ל־MuseScore',
+      en: 'Local PDF-to-MuseScore converter',
+    },
+    surfaceBadge: 'windows · store',
     visibility: 'public',
     status: {
       he: 'זמין בחנות של מיקרוסופט',
@@ -14,53 +19,62 @@ const rawProjects: Project[] = [
       en: 'Windows app',
     },
     tagline: {
-      he: 'ממיר תווים מקובץ PDF או מתמונה לקובץ שאפשר לערוך ב־MuseScore. חינמי, ועובד בלי אינטרנט.',
-      en: 'Turns sheet music from a PDF or a photo into a file you can edit in MuseScore. Free, and works offline.',
+      he: 'ממיר תווים מקובץ PDF או מתמונה לקובץ שאפשר לערוך ב־MuseScore. חינמי, ורץ מקומית אחרי הורדת מודל חד־פעמית.',
+      en: 'Turns sheet music from a PDF or a photo into a file you can edit in MuseScore. Free, and runs locally after a one-time model download.',
     },
     summary: {
-      he: 'תוכנה לווינדוס 10/11 שזמינה בחנות של מיקרוסופט. היא ממירה תווים מ־PDF לקובץ MuseScore עריך: תפקיד בודד, כמה תפקידים יחד או פרטיטורת מנצח מלאה. את הזיהוי עושה מודל AI שאומן לקריאת תווים ורץ על המעבד של המחשב עצמו, בלי ענן ובלי חשבון.',
-      en: 'Standalone Windows 10/11 desktop app published on the Microsoft Store that converts single parts, batch parts, and full conductor scores using an AI model trained for optical music recognition that runs locally on the CPU, with zero cloud lock-in.',
+      he: 'תוכנה חתומה לווינדוס 10/11 שזמינה בחנות של מיקרוסופט. היא ממירה תווים מ־PDF או מתמונה לקובץ MuseScore עריך: תפקיד בודד, כמה תפקידים יחד או פרטיטורת מנצח מלאה. אחרי הורדה חד־פעמית של מודל ה־AI (כ־150MB, מאומת SHA-256), כל העיבוד רץ אופליין על המעבד של המחשב עצמו — בלי ענן ובלי חשבון.',
+      en: 'Microsoft-signed Windows 10/11 desktop app on the Microsoft Store. It converts single parts, batch parts, and full conductor scores from PDFs or photos into editable MuseScore files. After a one-time AI model download (~150 MB, SHA-256 verified), all recognition runs offline on the local CPU — no cloud uploads and no account required.',
     },
     problem: {
       he: 'למוזיקאים, למנצחים ולמורים יש הרבה תווים סרוקים ב־PDF, ואין דרך חינמית, פרטית ואמינה להפוך אותם לקובץ שאפשר לערוך ב־MuseScore 4. הכלים הקיימים מעלים את הקבצים לענן, דורשים התקנה מסובכת של Python או Java, או נכשלים בפרטיטורות מרובות כלים.',
-      en: 'Musicians, conductors, and educators frequently need to edit scanned PDF scores in MuseScore 4, yet existing tools require cloud uploads, complex Python/Java runtimes, or break on multi-instrument full scores.',
+      en: 'Musicians, conductors, and educators often need to edit scanned PDF scores in MuseScore 4, yet existing tools upload files to the cloud, require complicated Python or Java setups, or break on multi-instrument full scores.',
     },
     architecture: {
-      he: 'כל העיבוד קורה מקומית ב־Python 3.11. כל עמוד מרונדר ב־400 DPI עם pypdfium2, התווים מזוהים במעבד עם homr, והטקסט עם RapidOCR שמגיע ארוז בתוך התוכנה. שמות הכלים והטרנספוזיציות מפוענחים בספריית musicxml-instruments, והתוצאה נשמרת כ־MusicXML או כקובץ MuseScore. משתמש שבוחר בכך יכול לשלוח דיווח תקלה, שעובר דרך Cloudflare Worker ונפתח כ־Issue ב־GitHub.',
-      en: 'Local Python 3.11+ pipeline: 400 DPI rendering via pypdfium2, CPU-based local OMR via homr paired with bundled offline RapidOCR weights, semantic instrument/transposition resolution via musicxml-instruments, MusicXML/.mscz packaging, and opt-in bug reporting via Cloudflare Worker to GitHub Issues.',
+      he: 'כל העיבוד קורה מקומית ב־Python 3.11. כל עמוד מרונדר ב־400 DPI (וב־500 DPI במצב פרטיטורת מנצח) עם pypdfium2 ומצבי ניקוי לסריקות דהויות או צילומי טלפון. התווים מזוהים במעבד עם homr, והטקסט עם RapidOCR שמגיע ארוז אופליין בתוך התוכנה. שמות הכלים והטרנספוזיציות מפוענחים בספריית musicxml-instruments, והתוצאה נשמרת כ־MusicXML או כקובץ MuseScore. משתמש שבוחר בכך יכול לשלוח דיווח תקלה מנוקה מפרטים מזהים, שעובר דרך Cloudflare Worker ונפתח כ־Issue ב־GitHub.',
+      en: 'All processing runs locally in Python 3.11+. Pages render at 400 DPI (and 500 DPI in full conductor score mode) via pypdfium2, with scan presets for clean PDFs, faded photocopies, and phone photos. Notes are read on the CPU with homr and text with offline-bundled RapidOCR. Instrument names and transpositions are resolved by musicxml-instruments, and exported as MusicXML or MuseScore files. Optional bug reports are scrubbed of personal details and routed through a Cloudflare Worker to GitHub Issues.',
     },
     decisions: {
       he: [
-        'משקלי ה־OCR ארוזים בתוך התוכנה, ואישורי ה־TLS נלקחים ממאגר האישורים של Windows עם גיבוי ל־certifi. זה פתר מהשורש תקלות רשת שמשתמשים חדשים נתקלו בהן בהתקנה הראשונה.',
+        'משקלי ה־OCR ארוזים אופליין בתוך התוכנה, ומודל ה־homr יורד פעם אחת בלבד עם אימות SHA-256 ואישורי TLS ממאגר Windows (עם גיבוי ל־certifi). זה פתר תקלות רשת שמשתמשים נתקלו בהן בהתקנה הראשונה.',
+        'הפצה כחבילת MSIX חתומה בחנות של מיקרוסופט (בלי אזהרות SmartScreen ועם עדכונים אוטומטיים), לצד מתקין עצמאי ב־GitHub עם SHA256SUMS ו־Build Provenance.',
         'הלוגיקה של זיהוי כלי נגינה הוצאה לספרייה נפרדת בקוד פתוח (musicxml-instruments), כדי לבדוק אותה לבד ולא לשכפל קוד.',
-        'דיווחי תקלות עוברים דרך Cloudflare Worker עם אימות SHA-256 והסרת פרטים מזהים. באפליקציה עצמה אין שום טוקן.',
-        'מעבר לכיסוי של יותר מ־90% בבדיקות יחידה, יש בדיקות מקצה לקצה על פרטיטורות אמיתיות של כמה עמודים: באך, West Side Story וקורלים.',
+        'דיווחי תקלות אופציונליים עוברים דרך Cloudflare Worker עם הסרת פרטים מזהים, בלי שום טוקן באפליקציה. הלולאה כבר הוכיחה את עצמה בפועל: תקלת משתמש שדווחה אוטומטית הפכה ל־Issue, תוקנה ושוחררה בגרסה חדשה.',
+        'בדיקות אוטומטיות עם סף כיסוי של 85% לפחות, לצד בדיקות אינטגרציה מקצה לקצה על פרטיטורות אמיתיות של כמה עמודים: באך, West Side Story וקורלים.',
       ],
       en: [
-        'Bundled offline RapidOCR weights and adopted native Windows CryptoAPI truststore with certifi fallback to eliminate first-launch TLS/network failures on fresh Windows 10/11 PCs.',
-        'Extracted instrument resolution and transposition rules into a clean standalone open-source package (musicxml-instruments) for isolated verification.',
-        'Built an opt-in Cloudflare Worker bug-reporting bridge to GitHub Issues with SHA-256 verified downloads and zero embedded client secrets.',
-        'Enforced real E2E score integration suites (Bach, West Side Story, multi-piece chorales) alongside >90% unit test coverage.',
+        'Bundled RapidOCR weights offline inside the app, and downloaded homr AI weights once with SHA-256 verification and the native Windows TLS truststore (certifi fallback) to prevent first-launch network failures.',
+        'Distributed as a Microsoft-signed MSIX package on the Microsoft Store (no SmartScreen warnings and automatic updates), alongside standalone GitHub installers with SHA256SUMS and build provenance attestations.',
+        'Extracted instrument resolution and transposition rules into a standalone open-source library (musicxml-instruments) so it can be tested and reused cleanly.',
+        'Routed opt-in, privacy-redacted bug reports through a Cloudflare Worker with zero secrets inside the app. The loop works in real life: an auto-reported user error became a GitHub Issue, was fixed, and shipped in a new release.',
+        'Enforced an 85%+ automated test coverage gate alongside end-to-end tests on real multi-page scores (Bach, West Side Story, and multi-piece chorales).',
       ],
     },
     outcomes: {
       he: [
-        'זמין להורדה חינמית בחנות של מיקרוסופט, ומתעדכן באופן שוטף.',
-        '55 קובצי בדיקות וכיסוי של יותר מ־90%.',
-        'שלושה מצבי המרה: תפקיד בודד, כמה תפקידים יחד ופרטיטורת מנצח מלאה. סימני חזרה, טמפו וכלי הקשה נשמרים.',
+        '16 גרסאות רשמיות (עד v0.7.3), זמין חינם וחתום בחנות של מיקרוסופט, לצד מתקין עצמאי ב־GitHub עם SHA256SUMS ו־Build Provenance.',
+        '49 קובצי בדיקות אוטומטיות (48 ב־Python + בדיקות ל־Cloudflare Worker) וסף כיסוי של 85% לפחות.',
+        'לולאת תחזוקה אמיתית: תקלות שמדווחות מהשטח מגיעות לטיפול, מתוקנות ומשוחררות אוטומטית דרך CI.',
+        'שלושה מצבי המרה: תפקיד בודד, כמה תפקידים יחד ופרטיטורת מנצח מלאה (עד 500 DPI), כולל שמירת סימני חזרה, טמפו וכלי הקשה.',
       ],
       en: [
-        'Free on the Microsoft Store and actively maintained.',
-        '55 automated test files, >90% unit test coverage plus full E2E integration tests.',
-        'Supports Single Part, Multiple Parts (Batch), and Full Conductor Score conversion with repeats, mid-piece tempo, and keyless Timpani preservation.',
+        '16 public releases (up to v0.7.3), free and Microsoft-signed on the Microsoft Store, alongside standalone GitHub installers with SHA256SUMS and build provenance.',
+        '49 automated test files (48 Python suites plus Cloudflare Worker tests) with an enforced 85%+ coverage gate.',
+        'Real-world maintenance loop: user-submitted auto-reports turn directly into tracked fixes released through automated CI.',
+        'Three conversion modes: Single Part, Multiple Parts (Batch), and Full Conductor Score (up to 500 DPI), preserving repeats, tempo changes, and keyless timpani.',
       ],
     },
     stack: ['Python 3.11+', 'homr OMR', 'RapidOCR', 'pypdfium2', 'musicxml-instruments', 'Cloudflare Workers', 'Pytest', 'GitHub Actions'],
     filterTags: ['Python', 'Backend & SaaS', 'Open Source'],
     metrics: [
-      { value: 'Windows 10/11', label: { he: 'Microsoft Store', en: 'Microsoft Store' } },
-      { value: '55', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
-      { value: '>90%', label: { he: 'כיסוי בדיקות', en: 'Unit Coverage' } },
+      { value: '16', label: { he: 'גרסאות רשמיות', en: 'Public Releases' } },
+      { value: '49', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
+      { value: '85%+', label: { he: 'סף כיסוי בדיקות', en: 'Coverage Gate' } },
+      { value: 'Signed', label: { he: 'Microsoft Store', en: 'Microsoft Store' } },
+    ],
+    cardMetrics: [
+      { value: { he: '16 גרסאות', en: '16 releases' }, label: { he: 'חתום ב־Microsoft Store', en: 'Signed on Store' } },
+      { value: { he: 'עיבוד מקומי', en: 'Local AI' }, label: { he: 'בלי להעלות קבצים', en: 'No cloud uploads' } },
     ],
     diagramSrc: '/images/diagrams/pdf2musescore-arch.svg',
     diagramAlt: {
@@ -123,16 +137,16 @@ const rawProjects: Project[] = [
         tier: 'flagship',
         order: 5,
         pitch: {
-          he: 'הפרויקט שלי לקהילת המוזיקאים. מורידים מהחנות, מכניסים תווים סרוקים ומקבלים קובץ עריך. בלב התוכנה מנוע AI שאומן לקריאת תווים, והוא רץ על המעבד של המחשב עצמו, בלי ענן ובלי להעלות כלום.',
-          en: 'My project for the music community. Download it from the store, drop in scanned sheet music and get an editable file. At its core is an AI engine trained to read sheet music, running on the computer’s own CPU, with no cloud and nothing uploaded.',
+          he: 'תוכנה חתומה ב־Microsoft Store (16 גרסאות) לקהילת המוזיקאים. אחרי הורדת מודל חד־פעמית, מנוע ה־AI רץ על המעבד של המחשב עצמו — בלי להעלות קבצים לענן, עם דיווח תקלות אוטומטי שמתוקן ומשוחרר בגרסאות שוטפות.',
+          en: 'A Microsoft-signed desktop app (16 releases) for musicians. After a one-time model download, the AI engine runs on the computer’s own CPU — nothing is uploaded to the cloud, backed by opt-in bug reporting that ships fixes continuously.',
         },
       },
       employers: {
         tier: 'flagship',
         order: 1,
         pitch: {
-          he: 'מערכת דסקטופ וצנרת עיבוד AI מקומית ב-Python עם >90% כיסוי בדיקות, אריזת Windows Store, ו-Cloudflare Worker לדיווח תקלות.',
-          en: 'Production Python desktop app & local AI OMR pipeline with >90% coverage, Microsoft Store packaging, and Cloudflare Worker telemetry.',
+          he: 'מערכת דסקטופ וצנרת עיבוד AI מקומית ב-Python עם סף כיסוי 85%+, 49 קובצי בדיקות, אריזת Windows Store חתומה ו-Cloudflare Worker לדיווח תקלות.',
+          en: 'Production Python desktop app & local AI OMR pipeline with 85%+ coverage gate, 49 test files, signed Microsoft Store packaging, and Cloudflare Worker telemetry.',
         },
       },
     },
@@ -140,6 +154,11 @@ const rawProjects: Project[] = [
   {
     slug: 'ai-smart-router',
     name: 'AI Smart Router',
+    subtitle: {
+      he: 'ניתוב בקשות AI — מקומי וענן',
+      en: 'Local-first AI routing with failover',
+    },
+    surfaceBadge: 'go · gateway',
     visibility: 'private',
     status: {
       he: 'מערכת שלמה',
@@ -155,7 +174,7 @@ const rawProjects: Project[] = [
     },
     summary: {
       he: 'שכבת ניתוב ב־Go לבקשות למודלי שפה, עם דשבורד ב־React. היא עוקבת בזמן אמת אחרי העומס על כרטיס המסך, עוברת לענן כשצריך בלי השבתה, ממשיכה תשובה שנקטעה באמצע ומייצאת מדדים ל־Prometheus.',
-      en: 'Fault-tolerant Go 1.22+ inference router paired with a React/Vite operations dashboard featuring live nvidia-smi GPU telemetry, zero-downtime cloud failover, mid-stream context recovery, and Prometheus metrics.',
+      en: 'A lightweight Go routing layer paired with a React operations dashboard. It watches local GPU load in real time, shifts traffic to the cloud seamlessly when needed, resumes interrupted answers mid-stream, and exports metrics to Prometheus.',
     },
     problem: {
       he: 'מי שמריץ מודלי שפה משלם הרבה על API בענן, גם כשכרטיס המסך המקומי פנוי. מצד שני, כשהמחשב המקומי עמוס או נופל, המשתמש מקבל שגיאה באמצע תשובה.',
@@ -194,10 +213,14 @@ const rawProjects: Project[] = [
     stack: ['Go 1.22+', 'React', 'Vite', 'Ollama', 'OpenAI / Groq APIs', 'Prometheus', 'Docker', 'nvidia-smi'],
     filterTags: ['Go & Infra', 'Backend & SaaS'],
     metrics: [
-      { value: 'Go 1.22+', label: { he: 'מנוע הניתוב', en: 'Proxy Core' } },
-      { value: '22', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
       { value: '0-Downtime', label: { he: 'מעבר לענן בלי השבתה', en: 'Cloud Failover' } },
       { value: 'Live GPU', label: { he: 'ניטור כרטיס המסך', en: 'VRAM Telemetry' } },
+      { value: '22', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
+      { value: 'Go 1.22+', label: { he: 'מנוע הניתוב', en: 'Proxy Core' } },
+    ],
+    cardMetrics: [
+      { value: { he: '0-Downtime', en: '0-Downtime' }, label: { he: 'מעבר אוטומטי לענן', en: 'Automatic failover' } },
+      { value: { he: 'מקומי קודם', en: 'Local-first' }, label: { he: 'חיסכון בעלויות API', en: 'Lower API spend' } },
     ],
     diagramSrc: '/images/diagrams/ai-smart-router-arch.svg',
     diagramAlt: {
@@ -247,6 +270,11 @@ const rawProjects: Project[] = [
   {
     slug: 'core-surge',
     name: 'Core Surge',
+    subtitle: {
+      he: 'משחק אסטרטגיה וסימולציית איזון',
+      en: 'Strategy game & balance simulator',
+    },
+    surfaceBadge: 'godot 4.7 · sim',
     visibility: 'private',
     status: {
       he: 'בפיתוח, בדרך ל־Steam',
@@ -262,7 +290,7 @@ const rawProjects: Project[] = [
     },
     summary: {
       he: 'משחק אסטרטגיה מהיר עם סיבובים של 60 עד 90 שניות: מגינים על ליבה מכל הכיוונים, עם 3 יכולות אקטיביות, 24 שדרוגים, עץ כישורים של 43 צמתים וסימולטור שבודק את האיזון אוטומטית.',
-      en: 'High-tempo 60–90s run tower defense roguelite featuring 360-degree Reactor Core defense, 3 active abilities with custom GLSL shaders, 24 animated-preview Boons, a 43-node Constellation Skill Tree, and a headless balance simulator.',
+      en: 'Fast-paced 60–90 second strategy game: defend a core from all sides with 3 active abilities, 24 upgrades, a 43-node skill tree, and an automated balance simulator.',
     },
     problem: {
       he: 'בהרבה משחקי אינדי הקוד מסובך, המספרים לא מאוזנים, ושינוי קטן שובר משהו אחר בלי שאף אחד שם לב. רציתי לבנות משחק שלם ומלוטש באותה משמעת שבה בונים מערכות בפרודקשן.',
@@ -270,7 +298,7 @@ const rawProjects: Project[] = [
     },
     architecture: {
       he: 'לוגיקת המשחק מופרדת לגמרי מהתצוגה (Godot 4.7.2, שיידרים וקטוריים ואפקטים פרוצדורליים). יש מערכת לוגים מובנית, סימולטור שמריץ מאות משחקים בלי מסך כדי למדוד איזון, ובדיקות GdUnit4 עם כיסוי של יותר מ־85%.',
-      en: 'Clean separation between pure simulation/domain logic and presentation (Godot 4.7.2 GL Compatibility, custom shaders, procedural SVG/VFX), structured logging autoload, headless Monte-Carlo balance runner executing hundreds of simulated runs, and a GdUnit4 test suite enforcing >=85% coverage.',
+      en: 'Game logic is strictly separated from presentation (Godot 4.7.2, custom vector shaders, and procedural effects). It includes structured logging, an automated balance simulator running hundreds of headless games, and a GdUnit4 test suite enforcing 85%+ coverage.',
     },
     decisions: {
       he: [
@@ -288,22 +316,27 @@ const rawProjects: Project[] = [
     },
     outcomes: {
       he: [
-        '414 קובצי קוד ו־141 קובצי בדיקות.',
+        '88 קובצי קוד GDScript (ללא ספריות צד ג׳) ו־79 קובצי בדיקות GdUnit4.',
         'עץ כישורים של 43 צמתים, 24 שדרוגים, 3 יכולות אקטיביות, בוסים ורקעים משתנים.',
         'דמו שאפשר לשחק בו מתחילתו ועד סופו, ותהליך מסודר של בדיקות משחקיות לקראת Steam.',
       ],
       en: [
-        '414 code files and 141 automated test files.',
-        '43-node Constellation Skill Tree, 24 unique Boons, 3 active abilities, multi-phase bosses, and dynamic sector backgrounds.',
-        'Playable Windows demo build backed by systematic playtest and balance simulation loops toward Steam v1.0.',
+        '88 GDScript source files (excluding third-party addons) and 79 GdUnit4 test files.',
+        '43-node Constellation Skill Tree, 24 unique upgrades, 3 active abilities, multi-phase bosses, and dynamic sector backgrounds.',
+        'Playable Windows demo build backed by systematic playtesting and automated balance simulations toward Steam.',
       ],
     },
     stack: ['Godot 4.7.2', 'GDScript', 'GLSL Shaders', 'GdUnit4', 'Procedural SVG/VFX', 'Headless Simulation', 'PowerShell CI'],
     filterTags: ['Systems & Game Dev'],
     metrics: [
-      { value: '414', label: { he: 'קובצי קוד', en: 'Code Files' } },
-      { value: '141', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
-      { value: 'Godot 4.7', label: { he: 'מנוע המשחק', en: 'Game engine' } },
+      { value: '500+', label: { he: 'סימולציות איזון', en: 'Balance Simulations' } },
+      { value: '79', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
+      { value: '88', label: { he: 'קובצי קוד (ללא תוספים)', en: 'Source Files (excl. addons)' } },
+      { value: '85%+', label: { he: 'סף כיסוי בדיקות', en: 'Coverage Gate' } },
+    ],
+    cardMetrics: [
+      { value: { he: '500+', en: '500+' }, label: { he: 'סימולציות איזון', en: 'Balance runs' } },
+      { value: { he: '85%+', en: '85%+' }, label: { he: 'כיסוי בדיקות אוטומטי', en: 'Automated coverage' } },
     ],
     diagramSrc: '/images/diagrams/core-surge-arch.svg',
     diagramAlt: {
@@ -341,8 +374,8 @@ const rawProjects: Project[] = [
         tier: 'flagship',
         order: 3,
         pitch: {
-          he: 'מערכת משחקים רחבת היקף (414 קובצי קוד, 141 טסטים ב-GdUnit4) עם הפרדת סימולציה-תצוגה וסימולטור איזון אוטומטי.',
-          en: 'Large-scale Godot 4.7 systems project (414 code files, 141 GdUnit4 tests) with decoupled simulation and headless balance verification.',
+          he: 'מערכת משחקים ב-Godot 4.7 (88 קובצי קוד, 79 קובצי בדיקות ב-GdUnit4) עם הפרדת סימולציה-תצוגה וסימולטור איזון אוטומטי.',
+          en: 'Godot 4.7 systems project (88 source files, 79 GdUnit4 test files) with decoupled simulation and automated balance verification.',
         },
       },
     },
@@ -350,6 +383,11 @@ const rawProjects: Project[] = [
   {
     slug: 'handover-protocol',
     name: 'HandOverProtocol',
+    subtitle: {
+      he: 'מסירת סיסמאות מאובטחת ללקוחות',
+      en: 'Secure client credential handovers',
+    },
+    surfaceBadge: 'web · saas',
     visibility: 'private',
     status: {
       he: 'מוכן להשקה',
@@ -365,7 +403,7 @@ const rawProjects: Project[] = [
     },
     summary: {
       he: 'מוצר מנויים שמחליף שליחת סיסמאות במייל או ב־Slack: מסירה עם תאריך תפוגה, עמוד קבלה מאובטח ללקוח, אישור מסירה ב־PDF, כניסה עם Google, מנויים בתשלום דרך Lemon Squeezy ונגישות לפי WCAG 2.2 AA.',
-      en: 'Full-stack SaaS replacing insecure password sharing over email/Slack: expiring secret handovers, dedicated claim flow, generated PDF proof certificates, Google Sign-In, Lemon Squeezy subscription webhooks, and WCAG 2.2 AA accessibility compliance.',
+      en: 'A subscription product that replaces sending passwords over email or Slack: expiring handovers, a secure client claim page, generated PDF delivery receipts, Google Sign-In, paid subscriptions via Lemon Squeezy, and WCAG 2.2 AA accessibility.',
     },
     problem: {
       he: 'סוכנויות, פרילנסרים ואנשי IT מעבירים סיסמאות קריטיות במייל או בוואטסאפ. אין תיעוד של המסירה, אין תפוגה ואין דרך לדעת מי ראה מה.',
@@ -402,9 +440,13 @@ const rawProjects: Project[] = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Supabase', 'Lemon Squeezy', 'React-PDF', 'Resend', 'Zod', 'Jest'],
     filterTags: ['TypeScript & Web', 'Backend & SaaS'],
     metrics: [
-      { value: '31', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
-      { value: 'WCAG AA', label: { he: 'בדיקת נגישות', en: 'Accessibility Audit' } },
       { value: 'PDF + Billing', label: { he: 'מוצר מלא', en: 'Full SaaS Stack' } },
+      { value: 'WCAG AA', label: { he: 'בדיקת נגישות', en: 'Accessibility Audit' } },
+      { value: '31', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
+    ],
+    cardMetrics: [
+      { value: { he: 'אישור PDF', en: 'PDF receipt' }, label: { he: 'תיעוד לכל מסירה', en: 'Proof of handover' } },
+      { value: { he: 'מנויים + Auth', en: 'Billing + Auth' }, label: { he: 'מוכן ללקוחות', en: 'Ready for customers' } },
     ],
     diagramSrc: '/images/diagrams/handover-protocol-arch.svg',
     diagramAlt: {
@@ -461,6 +503,11 @@ const rawProjects: Project[] = [
   {
     slug: 'factory-incident-tracking',
     name: 'Factory Incident Tracking',
+    subtitle: {
+      he: 'מעקב תקלות לרצפת ייצור',
+      en: 'Mobile-first plant floor reporting',
+    },
+    surfaceBadge: 'web · app',
     visibility: 'private',
     status: {
       he: 'מערכת מלאה בעברית',
@@ -476,7 +523,7 @@ const rawProjects: Project[] = [
     },
     summary: {
       he: 'מערכת בעברית לעובדי רצפת ייצור ולמנהלים, עם תשתית להוספת שפות. עובד מדווח על תקלה מהטלפון, כל מפעל רואה רק את הנתונים שלו, הכניסה רק למורשים, ויש התראות במייל וייצוא לאקסל.',
-      en: 'Hebrew/RTL-first (extensible next-intl) manufacturing fault-tracking platform supporting floor workers and managers on iPhone and Android, with multi-tenant organization isolation, allowlist OAuth/OTP auth, email notifications, Excel export, and an Industrial Sleek UI.',
+      en: 'A Hebrew-first web app for factory floor workers and managers, ready for additional languages. Workers report faults from their phone, every plant sees only its own data, access is invite-only, and managers get email alerts and Excel exports.',
     },
     problem: {
       he: 'במפעלים, תקלות במכונות מדווחות בעל פה או בקבוצת וואטסאפ. הן נעלמות בלי היסטוריה, לא ברור מי אחראי, ואי אפשר לזהות תקלות שחוזרות.',
@@ -513,9 +560,13 @@ const rawProjects: Project[] = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'next-intl (RTL)', 'Supabase', 'PostgreSQL', 'Resend', 'Zod', 'XLSX', 'Jest', 'Playwright'],
     filterTags: ['TypeScript & Web', 'Backend & SaaS'],
     metrics: [
-      { value: '23', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
       { value: 'Multi-Tenant', label: { he: 'כל מפעל בנפרד', en: 'Org Isolation' } },
       { value: 'RTL + Mobile', label: { he: 'עברית ומובייל', en: 'Hebrew & Mobile' } },
+      { value: '23', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
+    ],
+    cardMetrics: [
+      { value: { he: 'נייד + עברית', en: 'Mobile + RTL' }, label: { he: 'דיווח מהשטח', en: 'Floor reporting' } },
+      { value: { he: 'הפרדה מלאה', en: 'Isolated' }, label: { he: 'לכל מפעל בנפרד', en: 'Per-plant data' } },
     ],
     diagramSrc: '/images/diagrams/factory-incident-tracking-arch.svg',
     diagramAlt: {
@@ -562,6 +613,11 @@ const rawProjects: Project[] = [
   {
     slug: 'stackscore-lab',
     name: 'StackScore Lab',
+    subtitle: {
+      he: 'אתר השוואות ואיסוף לידים',
+      en: 'Interactive comparison & lead capture',
+    },
+    surfaceBadge: 'web · dev',
     visibility: 'private',
     status: {
       he: 'בפיתוח',
@@ -577,7 +633,7 @@ const rawProjects: Project[] = [
     },
     summary: {
       he: 'אתר השוואות מהיר שרץ על Cloudflare: שאלון התאמה של 30 שניות, טבלאות השוואה, איסוף לידים ל־Cloudflare D1, הפרדה בקוד בין קמפיינים ממומנים לתנועה אורגנית, ו־30 תרחישי בדיקה ב־Playwright.',
-      en: 'High-speed edge web platform featuring an interactive 30-second AI Stack Finder Quiz, structured comparison matrices, Cloudflare D1 lead capture, code-enforced paid vs. organic compliance routing, and a 30-spec Playwright E2E test suite.',
+      en: 'A fast comparison site running on Cloudflare: a 30-second matching quiz, filterable comparison tables, lead capture stored in Cloudflare D1, paid-vs-organic ad rules enforced directly in code, and 30 end-to-end Playwright test scenarios.',
     },
     problem: {
       he: 'אתרי השוואות ושיווק שותפים נוטים להיות איטיים, עמוסים בסקריפטים וחשופים להפרות של כללי רשתות הפרסום ושל ה־FTC. רציתי אתר מהיר מאוד שהכללים האלה כתובים בקוד שלו.',
@@ -585,7 +641,7 @@ const rawProjects: Project[] = [
     },
     architecture: {
       he: 'Astro עם רינדור בצד השרת על Cloudflare Workers, ומסד נתונים Cloudflare D1 עם מיגרציות SQL. כל קלט נבדק ב־Zod 4. נתב מפריד בין תוכן שמותר לקדם בתשלום לבין תוכן שמיועד רק לתנועה אורגנית ולניוזלטר. הגרפיקה ב־SVG קל, והבדיקות ב־Vitest וב־30 תרחישי Playwright.',
-      en: 'Astro SSR deployed on Cloudflare Workers backed by Cloudflare D1 SQL migrations, Zod 4 validation, a deterministic compliance router separating Bucket 1 (Paid-Approved) from Bucket 2 (Organic/Newsletter), lightweight SVG lab visuals, and Vitest + 30 Playwright E2E specs.',
+      en: 'Astro with server-side rendering on Cloudflare Workers and a Cloudflare D1 SQL database. Every input is validated with Zod 4. A routing layer enforces which pages may receive paid ad traffic versus organic and newsletter traffic. Graphics use lightweight SVG, verified by Vitest and 30 Playwright end-to-end specs.',
     },
     decisions: {
       he: [
@@ -612,10 +668,14 @@ const rawProjects: Project[] = [
     stack: ['Astro SSR', 'TypeScript', 'Cloudflare Workers', 'Cloudflare D1', 'Zod 4', 'Playwright (30 specs)', 'Vitest', 'SVG Visuals'],
     filterTags: ['TypeScript & Web', 'Backend & SaaS'],
     metrics: [
-      { value: '30 Specs', label: { he: 'תרחישי Playwright', en: 'Playwright E2E Specs' } },
       { value: 'Edge SSR', label: { he: 'רץ על Cloudflare', en: 'Cloudflare Workers + D1' } },
-      { value: '51', label: { he: 'קובצי קוד', en: 'Code Files' } },
+      { value: '30 Specs', label: { he: 'תרחישי Playwright', en: 'Playwright E2E Specs' } },
       { value: 'Compliance', label: { he: 'כללי פרסום בקוד', en: 'Code-Enforced' } },
+      { value: '51', label: { he: 'קובצי קוד', en: 'Code Files' } },
+    ],
+    cardMetrics: [
+      { value: { he: '30 שניות', en: '30 sec' }, label: { he: 'שאלון התאמה', en: 'Matching quiz' } },
+      { value: { he: 'טעינה מהירה', en: 'Edge-fast' }, label: { he: 'איסוף לידים מובנה', en: 'Built-in lead capture' } },
     ],
     diagramSrc: '/images/diagrams/stackscore-lab-arch.svg',
     diagramAlt: {
@@ -667,10 +727,15 @@ const rawProjects: Project[] = [
   {
     slug: 'musicxml-instruments',
     name: 'musicxml-instruments',
+    subtitle: {
+      he: 'ספריית זיהוי כלי נגינה ב־Python',
+      en: 'Python instrument recognition library',
+    },
+    surfaceBadge: 'pypi · python',
     visibility: 'public',
     status: {
-      he: 'רישיון MIT',
-      en: 'MIT license',
+      he: 'זמין ב־PyPI · רישיון MIT',
+      en: 'Published on PyPI · MIT',
     },
     category: {
       he: 'ספריית קוד פתוח',
@@ -681,8 +746,8 @@ const rawProjects: Project[] = [
       en: 'A Python library that identifies instruments in sheet music. PDF2MuseScore runs on it.',
     },
     summary: {
-      he: 'ספריית Python 3.11 עם טיפוסים מלאים, שמכילה קטלוג אחד של 99 כלי נגינה ב־8 משפחות. היא מזהה שמות כלים בכמה שפות, ברבים ובקבוצות, והפלט שלה נבדק מול MuseScore 4 עם כיסוי בדיקות של כ־98%.',
-      en: 'Modular, strictly typed (PEP 561 py.typed) Python 3.11+ package providing a single-source-of-truth catalog of 99 instruments across 8 families, multilingual & plural semantic parsing, and ~98% test coverage verified against MuseScore4.exe.',
+      he: 'ספריית Python 3.11+ שפורסמה ב־PyPI עם טיפוסים מלאים ואפס תלויות חיצוניות. מכילה קטלוג אחד של 99 כלי נגינה ב־8 משפחות, מזהה שמות כלים ב־4 שפות (אנגלית, איטלקית, גרמנית וצרפתית), ברבים ובקבוצות, והפלט שלה נבדק מול MuseScore 4 עם כיסוי בדיקות של כ־98%.',
+      en: 'A strictly typed Python 3.11+ package published on PyPI with zero runtime dependencies. It provides a single catalog of 99 instruments across 8 families, parses names in 4 languages (English, Italian, German, and French), handles plurals and sections, and verifies output directly against MuseScore 4 with ~98% test coverage.',
     },
     problem: {
       he: 'תוכנות שקוראות תווים מתקשות לתרגם שמות חופשיים מהפרטיטורה, כמו "Horns in F 1 & 2" או "Violins I", למזהים של MusicXML 4.0, לטרנספוזיציות ולערוצי MIDI. וצריך לעשות את זה באופן צפוי, בלי תלויות כבדות.',
@@ -706,21 +771,25 @@ const rawProjects: Project[] = [
     },
     outcomes: {
       he: [
-        'קטלוג של 99 כלי נגינה ב־8 משפחות, עם כיסוי של כ־98% וטיפוסים מלאים.',
-        'PDF2MuseScore משתמש בה, והיא זמינה בקוד פתוח ב־GitHub עם CI ופרסום חבילה.',
+        'קטלוג של 99 כלי נגינה ב־8 משפחות וב־4 שפות, עם כיסוי של כ־98% וטיפוסים מלאים.',
+        'מניעה את PDF2MuseScore ומפורסמת ב־PyPI וב־GitHub ברישיון MIT עם CI ובניית חבילות אוטומטית.',
       ],
       en: [
-        '99-instrument catalog across 8 families with ~98% test coverage and full PEP 561 typing.',
-        'Powers PDF2MuseScore in production and ships as an open-source GitHub repository with CI and wheel/sdist packaging.',
+        '99-instrument catalog across 8 families and 4 languages, with ~98% test coverage and full typing.',
+        'Powers PDF2MuseScore and is published on PyPI and GitHub under the MIT license with automated CI packaging.',
       ],
     },
     stack: ['Python 3.11+', 'W3C MusicXML 4.0', 'PEP 561 Typing', 'Pytest (~98%)', 'MuseScore 4 Verification', 'GitHub Actions'],
     filterTags: ['Python', 'Open Source'],
     metrics: [
-      { value: '99', label: { he: 'כלי נגינה', en: 'Catalog Instruments' } },
+      { value: '99', label: { he: 'כלי נגינה (4 שפות)', en: 'Instruments (4 langs)' } },
       { value: '~98%', label: { he: 'כיסוי בדיקות', en: 'Test Coverage' } },
       { value: '0', label: { he: 'תלויות בזמן ריצה', en: 'Runtime Deps' } },
-      { value: 'MIT', label: { he: 'רישיון', en: 'Clean-Room MIT' } },
+      { value: 'PyPI', label: { he: 'חבילה פתוחה (MIT)', en: 'Published (MIT)' } },
+    ],
+    cardMetrics: [
+      { value: { he: '99 כלים', en: '99 instruments' }, label: { he: '4 שפות · 0 תלויות', en: '4 languages · 0 deps' } },
+      { value: { he: '~98%', en: '~98%' }, label: { he: 'כיסוי בדיקות', en: 'Test coverage' } },
     ],
     diagramSrc: '/images/diagrams/musicxml-instruments-arch.svg',
     diagramAlt: {
@@ -737,8 +806,8 @@ const rawProjects: Project[] = [
         tier: 'secondary',
         order: 7,
         pitch: {
-          he: 'חלק מ־PDF2MuseScore שהוצאתי כקוד פתוח כדי שגם אחרים יוכלו להשתמש בו. מזהה 99 כלי נגינה, גם כשהשם כתוב בצורות שונות.',
-          en: 'A part of PDF2MuseScore I released as open source so others can use it too. Recognises 99 instruments, even when names are written in different ways.',
+          he: 'חלק מ־PDF2MuseScore שהוצאתי כחבילת קוד פתוח ב־PyPI כדי שגם אחרים יוכלו להשתמש בו. מזהה 99 כלי נגינה ב־4 שפות, בלי תלויות חיצוניות.',
+          en: 'A part of PDF2MuseScore I published on PyPI as open source so others can use it too. Recognizes 99 instruments across 4 languages, with zero external dependencies.',
         },
       },
       employers: {

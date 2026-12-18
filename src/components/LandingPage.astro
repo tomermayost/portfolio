@@ -5,9 +5,9 @@ import ContactBlock from '@/components/ContactBlock.astro';
 import HeroSystem from '@/components/HeroSystem.astro';
 import CircuitSignals from '@/components/CircuitSignals.astro';
 import EngineeringXray from '@/components/EngineeringXray.astro';
-import { getTranslations } from '@/lib/i18n';
+import { getTextDir, getTranslations } from '@/lib/i18n';
 import { getLandingProjects } from '@/lib/projects';
-import { canonicalPath, withBase } from '@/lib/url';
+import { canonicalPath, localizePath, withBase } from '@/lib/url';
 import { buildLandingStructuredData } from '@/lib/structured-data';
 import { siteContact } from '@/data/site';
 import type { Locale } from '@/lib/schema';
@@ -45,6 +45,7 @@ const wideTail = restCount % 3 === 2 ? 2 : 0;
 const isWide = (i: number) => i < 2 || i >= projects.length - wideTail;
 // Bento at lg for the current seven projects: a wide flagship business feature row, followed by three balanced 3+3 pairs.
 const bento: (2 | 3 | 4 | 6)[] | null = projects.length === 7 ? [6, 3, 3, 3, 3, 3, 3] : null;
+const firstSecondaryIndex = projects.findIndex((p) => p.audiences.freelance?.tier === 'secondary');
 
 const filters = [
   { id: 'all', label: l.work.filters.all },
@@ -103,6 +104,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
           </a>
           <a href="#work" class="btn btn-outline text-[16px]">{l.hero.secondaryCta}</a>
         </div>
+        <p class="text-[14px] text-faint mt-5 max-w-xl leading-relaxed">{l.hero.metaLine}</p>
       </div>
       <HeroSystem locale={locale} labels={l.hero.system} terminal={l.hero.terminal} />
     </div>
@@ -129,13 +131,26 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
     <h2 class="h2 mt-3">{l.services.heading}</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10" data-rv-group>
       {l.services.items.map((item, i) => (
-        <div class="elev-1 card-lift spotlight rounded-[14px] p-6 sm:p-7 [&>*]:relative [&>*]:z-[2]" data-spotlight>
+        <div class="flex flex-col elev-1 card-lift spotlight rounded-[14px] p-6 sm:p-7 [&>*]:relative [&>*]:z-[2]" data-spotlight>
           <span class="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="font-semibold text-lg text-fg mt-4 leading-snug">{item.title}</h3>
           <p class="text-muted mt-2 leading-relaxed text-[15.5px]">{item.description}</p>
+          <p class="text-faint mt-3 leading-relaxed text-[14px]">{item.example}</p>
+          {'projectSlug' in item && item.projectSlug && (
+            <div class="mt-auto pt-3">
+              <a
+                href={localizePath(locale, `projects/${item.projectSlug}`)}
+                class="inline-flex items-center min-h-11 text-[14.5px] font-medium text-accent hover:text-accent-hover link-underline"
+              >
+                {l.services.seeExample}
+                <span class="ms-1.5 inline-block rtl:-scale-x-100" aria-hidden="true">→</span>
+              </a>
+            </div>
+          )}
         </div>
       ))}
     </div>
+    <p class="text-[15px] text-muted mt-6 max-w-3xl leading-relaxed">{l.services.fitNote}</p>
   </section>
 
   <!-- Work -->
@@ -166,9 +181,17 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
       </div>
     </div>
     <p class="sr-only" aria-live="polite" data-work-filter-status data-template={l.work.filterCount}></p>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>*]:col-span-3 data-[filtered]:md:[&>*]:col-span-1" data-work-grid data-rv-group>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 mt-10 data-[filtered]:lg:[&>[data-project-card]]:col-span-3 data-[filtered]:md:[&>[data-project-card]]:col-span-1" data-work-grid data-rv-group>
       {projects.map((project, i) => (
-        <ProjectCard project={project} locale={locale} featured={i < 3} wide={isWide(i)} span={bento?.[i]} row={bento ? i === 0 : false} reverse={false} mdFull={i === 0} groups={projectGroups[project.slug] ?? []} />
+        <>
+          {i === firstSecondaryIndex && (
+            <div data-work-divider class="col-span-full flex items-center gap-4 pt-6 pb-1">
+              <h3 class="label text-fg-2 shrink-0">{l.work.moreWorkHeading}</h3>
+              <span class="h-px flex-1 bg-line-2" aria-hidden="true"></span>
+            </div>
+          )}
+          <ProjectCard project={project} locale={locale} featured={i < 3} wide={isWide(i)} span={bento?.[i]} row={bento ? i === 0 : false} reverse={false} mdFull={i === 0} groups={projectGroups[project.slug] ?? []} />
+        </>
       ))}
     </div>
   </section>
@@ -251,6 +274,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
         <span class="label">{l.testimonial.context}</span>
       </figcaption>
     </figure>
+    <p class="text-[14.5px] text-faint mt-4">{l.testimonial.moreReferences}</p>
   </section>
 
   <!-- About -->
@@ -272,7 +296,7 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
         <ul class="mt-4 space-y-3 border-s-2 border-line-3 ps-5" data-about-experience>
           {l.about.experience.map((e) => (
             <li class="text-lg text-fg-2 leading-relaxed">
-              <bdi dir="ltr" class="font-semibold text-fg">{e.company}</bdi><span class="text-faint" aria-hidden="true"> · </span>{e.text}
+              <bdi dir={getTextDir(e.company)} class="font-semibold text-fg">{e.company}</bdi><span class="text-faint" aria-hidden="true"> · </span>{e.text}
             </li>
           ))}
         </ul>
@@ -281,8 +305,42 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section id="faq" class="wrap pt-4 pb-24 scroll-mt-20" data-testid="faq">
+    <p class="kicker">// {labels.faq}</p>
+    <h2 class="h2 mt-3">{l.faq.heading}</h2>
+    <div class="mt-10 elev-1 rounded-[14px] divide-y divide-line-2 max-w-4xl">
+      {l.faq.items.map((item) => (
+        <details class="faq-item group">
+          <summary class="flex items-center justify-between gap-4 min-h-14 px-6 sm:px-7 py-5 cursor-pointer text-[17px] sm:text-lg font-semibold text-fg hover:text-accent transition-colors list-none">
+            <span>{item.question}</span>
+            <svg
+              class="faq-icon size-5 shrink-0 text-accent transition-transform duration-200"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </summary>
+          <p class="px-6 sm:px-7 pb-6 text-muted leading-relaxed text-[16px] max-w-[66ch]">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
   <div id="contact" class="scroll-mt-20">
-    <ContactBlock locale={locale} title={l.contact.heading} description={l.contact.description} label={labels.contact} />
+    <ContactBlock
+      locale={locale}
+      title={l.contact.heading}
+      description={l.contact.description}
+      label={labels.contact}
+      subject={l.contact.emailSubject}
+      promptHint={l.contact.promptHint}
+    />
   </div>
 </BaseLayout>
 
@@ -295,11 +353,13 @@ const otherLocale = locale === 'he' ? 'en' : 'he';
     tabs.hidden = false;
     const buttons = Array.from(tabs.querySelectorAll<HTMLButtonElement>('button[data-filter]'));
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-project-card]'));
+    const divider = grid.querySelector<HTMLElement>('[data-work-divider]');
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
         const filter = button.dataset.filter ?? 'all';
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
         grid.toggleAttribute('data-filtered', filter !== 'all');
+        if (divider) divider.hidden = filter !== 'all';
         let shownCount = 0;
         cards.forEach((card) => {
           const groups = (card.dataset.groups ?? '').split(' ');

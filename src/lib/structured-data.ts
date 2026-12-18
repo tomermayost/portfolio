@@ -1,4 +1,4 @@
-import { siteContact } from '@/data/site';
+import { educationList, siteContact } from '@/data/site';
 import { getTranslations } from '@/lib/i18n';
 import type { Locale, Project } from '@/lib/schema';
 
@@ -37,7 +37,10 @@ export function buildLandingStructuredData(input: StructuredDataInput) {
   const { locale, pageUrl, homeUrl, imageUrl, description } = input;
   const otherLocale: Locale = locale === 'he' ? 'en' : 'he';
   const personId = `${homeUrl}#person`;
-  const services = getTranslations(locale).landing.services.items;
+  const landing = getTranslations(locale).landing;
+  const services = landing.services.items;
+  const faqItems = landing.faq.items;
+  const knowsAbout = Array.from(new Set(landing.engineering.toolbox.flatMap((group) => [...group.items])));
 
   return {
     '@context': 'https://schema.org',
@@ -50,7 +53,13 @@ export function buildLandingStructuredData(input: StructuredDataInput) {
         url: homeUrl,
         image: imageUrl,
         email: `mailto:${siteContact.email}`,
-        jobTitle: locale === 'he' ? 'מפתח תוכנה עצמאי' : 'Freelance software developer',
+        jobTitle: locale === 'he' ? 'מהנדס תוכנה עצמאי בכיר' : 'Senior Independent Software Engineer',
+        knowsAbout,
+        alumniOf: educationList.map((edu) => ({
+          '@type': 'CollegeOrUniversity',
+          name: edu.institution[locale],
+        })),
+        areaServed: ['Israel', 'Worldwide'],
         sameAs: personSameAs,
         makesOffer: services.map((service) => ({
           '@type': 'Offer',
@@ -79,6 +88,19 @@ export function buildLandingStructuredData(input: StructuredDataInput) {
         description,
         inLanguage: locale,
         mainEntity: { '@id': personId },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        inLanguage: locale,
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
       },
     ],
   };
@@ -113,7 +135,16 @@ export function buildProjectStructuredData(input: ProjectStructuredDataInput) {
   };
 
   if (isApp) {
-    entityNode.applicationCategory = 'BusinessApplication';
+    const isPdf2MuseScore = project.slug === 'pdf2musescore';
+    entityNode.applicationCategory = isPdf2MuseScore ? 'MultimediaApplication' : 'BusinessApplication';
+    if (isPdf2MuseScore) {
+      entityNode.operatingSystem = 'Windows 10, Windows 11';
+      entityNode.offers = {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      };
+    }
   }
   if (project.links.storeUrl) {
     entityNode.installUrl = project.links.storeUrl;

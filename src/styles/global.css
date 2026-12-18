@@ -782,6 +782,12 @@ body { isolation: isolate; }
 }
 .finale-cta { position: relative; }
 
+/* FAQ accordion: native <details> with a rotating plus icon, zero JS required. */
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+.faq-item:first-child > summary { border-radius: 14px 14px 0 0; }
+.faq-item:last-child:not([open]) > summary { border-radius: 0 0 14px 14px; }
+
 /* Cross-document page transitions: the work card's screenshot grows into the case-study image. */
 @view-transition { navigation: auto; }
 ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -808,6 +814,7 @@ body { isolation: isolate; }
   .pipe-node::after { animation: none !important; }
   .circuit-signals { display: none; }
   .link-underline::after { display: none; }
+  .faq-icon { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
@@ -835,7 +842,7 @@ body { isolation: isolate; }
   }
 
   [data-rv] { opacity: 1 !important; transform: none !important; }
-  .xray-stage, .link-underline::after { display: none !important; }
+  .xray-stage, .link-underline::after, .faq-icon { display: none !important; }
 
   .print-break-avoid {
     break-inside: avoid;

@@ -62,7 +62,7 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.getByTestId('hero-cta')).toBeVisible();
-    for (const id of ['services', 'engineering', 'work', 'testimonial', 'process', 'about', 'contact']) {
+    for (const id of ['services', 'engineering', 'work', 'testimonial', 'process', 'about', 'faq', 'contact']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     await expect(page.locator('[data-project-card]')).toHaveCount(PROJECT_SLUGS.length);
@@ -88,7 +88,7 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'he');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.getByTestId('hero-cta')).toBeVisible();
-    for (const id of ['services', 'engineering', 'work', 'testimonial', 'process', 'about', 'contact']) {
+    for (const id of ['services', 'engineering', 'work', 'testimonial', 'process', 'about', 'faq', 'contact']) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
     await expect(page.locator('[data-project-card]')).toHaveCount(PROJECT_SLUGS.length);
@@ -105,7 +105,7 @@ test.describe('Client-facing bilingual portfolio E2E', () => {
 
       const response = await page.goto(route);
       expect(response?.status(), `Route ${route} failed`).toBe(200);
-      await expect(page.getByTestId('contact-email')).toHaveAttribute('href', 'mailto:tmayost@gmail.com');
+      await expect(page.getByTestId('contact-email')).toHaveAttribute('href', /^mailto:tmayost@gmail\.com\?subject=.+/);
       await expect(page.getByTestId('contact-linkedin')).toHaveAttribute(
         'href',
         'https://www.linkedin.com/in/tomer-mayost/',
@@ -274,6 +274,7 @@ test.describe('search engine basics', () => {
     await page.goto('/he/');
     const heJsonLd = await page.locator('script[type="application/ld+json"]').textContent();
     expect(heJsonLd).toContain('"@type":"Service"');
+    expect(heJsonLd).toContain('"@type":"FAQPage"');
     expect(heJsonLd).toContain('מערכות ניהול לעסק');
   });
 });
@@ -473,5 +474,27 @@ test.describe('UX, accessibility, and conversion upgrades', () => {
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+  });
+
+  test('FAQ accordion toggles answers and work divider hides when filtered', async ({ page }) => {
+    for (const route of ['/he/', '/en/']) {
+      await page.goto(route);
+      const firstFaq = page.locator('#faq details').first();
+      const summary = firstFaq.locator('summary');
+      const answer = firstFaq.locator('p');
+      await summary.scrollIntoViewIfNeeded();
+      await expect(answer).toBeHidden();
+      await summary.click();
+      await expect(answer).toBeVisible();
+      await summary.click();
+      await expect(answer).toBeHidden();
+
+      const divider = page.locator('[data-work-divider]');
+      await expect(divider).toBeVisible();
+      await page.locator('[data-work-filters] button[data-filter="business"]').click();
+      await expect(divider).toBeHidden();
+      await page.locator('[data-work-filters] button[data-filter="all"]').click();
+      await expect(divider).toBeVisible();
+    }
   });
 });

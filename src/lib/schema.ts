@@ -27,6 +27,12 @@ export const ProjectMetricSchema = z.object({
 });
 export type ProjectMetric = z.infer<typeof ProjectMetricSchema>;
 
+export const LocalizedMetricSchema = z.object({
+  value: LocalizedTextSchema,
+  label: LocalizedTextSchema,
+});
+export type LocalizedMetric = z.infer<typeof LocalizedMetricSchema>;
+
 export const ProjectMediaSchema = z.object({
   src: z.string().startsWith('/images/'),
   alt: LocalizedTextSchema,
@@ -54,6 +60,8 @@ export const ProjectSchema = z
   .object({
     slug: z.string().regex(/^[a-z0-9-]+$/),
     name: z.string().min(1),
+    subtitle: LocalizedTextSchema.optional(),
+    surfaceBadge: z.string().min(1).optional(),
     visibility: VisibilitySchema,
     status: LocalizedTextSchema,
     category: LocalizedTextSchema,
@@ -66,6 +74,7 @@ export const ProjectSchema = z
     stack: z.array(z.string().min(1)).min(1),
     filterTags: z.array(z.string().min(1)).min(1),
     metrics: z.array(ProjectMetricSchema).min(2),
+    cardMetrics: z.array(LocalizedMetricSchema).min(1).max(2).optional(),
     diagramSrc: z.string().startsWith('/images/diagrams/').endsWith('.svg'),
     diagramAlt: LocalizedTextSchema,
     media: z.array(ProjectMediaSchema),

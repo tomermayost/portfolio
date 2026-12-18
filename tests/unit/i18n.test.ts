@@ -41,5 +41,8 @@ describe('i18n helpers & parity', () => {
     expect(heKeys).toEqual(enKeys);
     expect(he.landing.process.steps).toHaveLength(en.landing.process.steps.length);
     expect(he.landing.services.items).toHaveLength(en.landing.services.items.length);
+    expect(he.landing.faq.items).toHaveLength(en.landing.faq.items.length);
+    expect(he.landing.engineering.toolbox).toHaveLength(en.landing.engineering.toolbox.length);
+    expect(he.landing.faq.items.length).toBeGreaterThanOrEqual(5);
   });
 });

@@ -6,6 +6,7 @@ import {
   getFlagshipProjects,
   getLandingProjects,
   getProjectBySlug,
+  getProjectSurfaceBadge,
   getProjectsForAudience,
   getUniqueTechTags,
 } from '@/lib/projects';
@@ -138,6 +139,48 @@ describe('projects catalog & helpers', () => {
       ...collectAllStrings(en),
     ];
     const offending = allStrings.filter((str) => str.includes('`'));
+    expect(offending).toEqual([]);
+  });
+
+  it('resolves honest surface badges, card metrics, and verified project numbers', () => {
+    const stackscore = getProjectBySlug('stackscore-lab')!;
+    const coreSurge = getProjectBySlug('core-surge')!;
+    const pdf2ms = getProjectBySlug('pdf2musescore')!;
+
+    expect(getProjectSurfaceBadge(stackscore)).toBe('web · dev');
+    expect(getProjectSurfaceBadge(pdf2ms)).toBe('windows · store');
+    expect(getProjectSurfaceBadge({ ...stackscore, surfaceBadge: undefined })).toBe('web · app');
+
+    for (const p of getAllProjects()) {
+      expect(p.cardMetrics?.length).toBeGreaterThanOrEqual(1);
+      expect(p.subtitle?.he.length).toBeGreaterThan(0);
+      expect(p.subtitle?.en.length).toBeGreaterThan(0);
+    }
+
+    const coreText = collectAllStrings(coreSurge).join(' ');
+    expect(coreText).not.toContain('414');
+    expect(coreText).not.toContain('141');
+    expect(coreText).toContain('88');
+    expect(coreText).toContain('79');
+
+    const pdfText = collectAllStrings(pdf2ms).join(' ');
+    expect(pdfText).not.toContain('55');
+    expect(pdfText).not.toContain('96 הורדות');
+    expect(pdfText).not.toContain('96 standalone');
+    expect(pdfText).toContain('49');
+    expect(pdfText).toContain('500 DPI');
+
+    const factory = getProjectBySlug('factory-incident-tracking')!;
+    expect(collectAllStrings(factory.cardMetrics)).not.toContain('Seconds');
+  });
+
+  it('never mentions escrow terms in any project or i18n copy', () => {
+    const allStrings = [
+      ...collectAllStrings(getAllProjects()),
+      ...collectAllStrings(he),
+      ...collectAllStrings(en),
+    ];
+    const offending = allStrings.filter((str) => /escrow|נאמן/i.test(str));
     expect(offending).toEqual([]);
   });
 });

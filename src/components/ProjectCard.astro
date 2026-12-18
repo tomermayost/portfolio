@@ -1,6 +1,7 @@
 ---
 import { existsSync, readFileSync } from 'node:fs';
 import { getTextDir, getTranslations } from '@/lib/i18n';
+import { getProjectSurfaceBadge } from '@/lib/projects';
 import { localizePath, withBase } from '@/lib/url';
 import type { Locale, Project } from '@/lib/schema';
 
@@ -60,20 +61,16 @@ if (/\.(webp|png|jpe?g)$/i.test(previewSrc)) {
   }
 }
 
-// Honest artifact framing per project surface type instead of uniform fake browser dots.
-const surfaceBadge =
-  project.slug === 'pdf2musescore'
-    ? 'windows · app'
-    : project.slug === 'core-surge'
-      ? 'godot 4.7 · sim'
-      : project.slug === 'musicxml-instruments'
-        ? 'pypi · python'
-        : project.slug === 'ai-smart-router'
-          ? 'go · gateway'
-          : 'web · prod';
+// Honest artifact framing per project surface type from validated project metadata.
+const surfaceBadge = getProjectSurfaceBadge(project);
 
 const caseStudyHref = localizePath(locale, `projects/${project.slug}`);
 const stackLine = project.stack.join(' · ');
+const compactStackLine = project.stack.slice(0, 3).join(' · ');
+const subtitle = project.subtitle?.[locale];
+const displayMetrics = project.cardMetrics
+  ? project.cardMetrics.map((m) => ({ value: m.value[locale], label: m.label[locale] }))
+  : project.metrics.slice(0, 2).map((m) => ({ value: m.value, label: m.label[locale] }));
 const spanClass = span
   ? { 2: 'lg:col-span-2', 3: 'lg:col-span-3', 4: 'lg:col-span-4', 6: 'lg:col-span-6' }[span]
   : wide
@@ -146,22 +143,23 @@ const spanClass = span
         href={caseStudyHref}
         class="card-link group-hover:text-accent transition-colors focus-visible:outline-none after:absolute after:inset-0 after:z-[2] after:content-['']"
       >
-        {project.name}
+        <bdi dir="ltr">{project.name}</bdi>
       </a>
     </h3>
-    <p class="text-muted mt-2 leading-relaxed">{pitch}</p>
-    {project.metrics.length > 0 && (
+    {subtitle && <p class="text-[15px] font-medium text-fg-2 mt-1 leading-snug">{subtitle}</p>}
+    <p class="text-muted mt-2.5 leading-relaxed">{pitch}</p>
+    {displayMetrics.length > 0 && (
       <ul class="flex flex-wrap gap-2 mt-3.5" data-card-metrics>
-        {project.metrics.slice(0, 2).map((m) => (
+        {displayMetrics.map((m) => (
           <li class="inline-flex items-baseline gap-1.5 px-2.5 py-1 rounded-[6px] bg-band border border-line-2 text-[12.5px]">
             <span dir={getTextDir(m.value)} class="font-mono font-medium text-accent">{m.value}</span>
-            <span class="text-faint">{m.label[locale]}</span>
+            <span class="text-faint">{m.label}</span>
           </li>
         ))}
       </ul>
     )}
-    <p class="card-stack-readout font-mono text-[12.5px] text-faint mt-3 leading-relaxed">
-      <bdi dir="ltr">{stackLine}</bdi>
+    <p class="card-stack-touch font-mono text-[12.5px] text-faint mt-3 leading-relaxed">
+      <bdi dir="ltr">{compactStackLine}</bdi>
     </p>
 
     <div class="mt-auto pt-4 flex flex-wrap items-center gap-x-5 text-[15px]">
