@@ -52,13 +52,13 @@ const rawProjects: Project[] = [
     },
     outcomes: {
       he: [
-        '16 גרסאות רשמיות (עד v0.7.3), זמין חינם וחתום בחנות של מיקרוסופט, עם 96 הורדות ישירות של המתקין העצמאי ב־GitHub (בנוסף להתקנות מהחנות) ו־6 כוכבים.',
+        '16 גרסאות רשמיות (עד v0.7.3), זמין חינם וחתום בחנות של מיקרוסופט, לצד מתקין עצמאי ב־GitHub עם SHA256SUMS ו־Build Provenance.',
         '49 קובצי בדיקות אוטומטיות (48 ב־Python + בדיקות ל־Cloudflare Worker) וסף כיסוי של 85% לפחות.',
         'לולאת תחזוקה אמיתית: תקלות שמדווחות מהשטח מגיעות לטיפול, מתוקנות ומשוחררות אוטומטית דרך CI.',
         'שלושה מצבי המרה: תפקיד בודד, כמה תפקידים יחד ופרטיטורת מנצח מלאה (עד 500 DPI), כולל שמירת סימני חזרה, טמפו וכלי הקשה.',
       ],
       en: [
-        '16 public releases (up to v0.7.3), free and Microsoft-signed on the Microsoft Store, with 96 standalone GitHub installer downloads (in addition to Store installs) and 6 GitHub stars.',
+        '16 public releases (up to v0.7.3), free and Microsoft-signed on the Microsoft Store, alongside standalone GitHub installers with SHA256SUMS and build provenance.',
         '49 automated test files (48 Python suites plus Cloudflare Worker tests) with an enforced 85%+ coverage gate.',
         'Real-world maintenance loop: user-submitted auto-reports turn directly into tracked fixes released through automated CI.',
         'Three conversion modes: Single Part, Multiple Parts (Batch), and Full Conductor Score (up to 500 DPI), preserving repeats, tempo changes, and keyless timpani.',
@@ -290,7 +290,7 @@ const rawProjects: Project[] = [
     },
     summary: {
       he: 'משחק אסטרטגיה מהיר עם סיבובים של 60 עד 90 שניות: מגינים על ליבה מכל הכיוונים, עם 3 יכולות אקטיביות, 24 שדרוגים, עץ כישורים של 43 צמתים וסימולטור שבודק את האיזון אוטומטית.',
-      en: 'Fast-paced 60–90 second strategy game: defend a core from all sides with 3 active abilities, 24 upgrades, a 43-node skill tree, and an automated simulator that tests game balance before every change.',
+      en: 'Fast-paced 60–90 second strategy game: defend a core from all sides with 3 active abilities, 24 upgrades, a 43-node skill tree, and an automated balance simulator.',
     },
     problem: {
       he: 'בהרבה משחקי אינדי הקוד מסובך, המספרים לא מאוזנים, ושינוי קטן שובר משהו אחר בלי שאף אחד שם לב. רציתי לבנות משחק שלם ומלוטש באותה משמעת שבה בונים מערכות בפרודקשן.',
@@ -565,7 +565,7 @@ const rawProjects: Project[] = [
       { value: '23', label: { he: 'קובצי בדיקות', en: 'Test Files' } },
     ],
     cardMetrics: [
-      { value: { he: 'בשניות', en: 'Seconds' }, label: { he: 'דיווח מהנייד', en: 'Mobile reporting' } },
+      { value: { he: 'נייד + עברית', en: 'Mobile + RTL' }, label: { he: 'דיווח מהשטח', en: 'Floor reporting' } },
       { value: { he: 'הפרדה מלאה', en: 'Isolated' }, label: { he: 'לכל מפעל בנפרד', en: 'Per-plant data' } },
     ],
     diagramSrc: '/images/diagrams/factory-incident-tracking-arch.svg',

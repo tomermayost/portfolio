@@ -165,8 +165,13 @@ describe('projects catalog & helpers', () => {
 
     const pdfText = collectAllStrings(pdf2ms).join(' ');
     expect(pdfText).not.toContain('55');
+    expect(pdfText).not.toContain('96 הורדות');
+    expect(pdfText).not.toContain('96 standalone');
     expect(pdfText).toContain('49');
     expect(pdfText).toContain('500 DPI');
+
+    const factory = getProjectBySlug('factory-incident-tracking')!;
+    expect(collectAllStrings(factory.cardMetrics)).not.toContain('Seconds');
   });
 
   it('never mentions escrow terms in any project or i18n copy', () => {

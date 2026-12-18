@@ -135,13 +135,16 @@ export function buildProjectStructuredData(input: ProjectStructuredDataInput) {
   };
 
   if (isApp) {
-    entityNode.applicationCategory = project.slug === 'pdf2musescore' ? 'MultimediaApplication' : 'BusinessApplication';
-    entityNode.operatingSystem = 'Windows 10, Windows 11';
-    entityNode.offers = {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    };
+    const isPdf2MuseScore = project.slug === 'pdf2musescore';
+    entityNode.applicationCategory = isPdf2MuseScore ? 'MultimediaApplication' : 'BusinessApplication';
+    if (isPdf2MuseScore) {
+      entityNode.operatingSystem = 'Windows 10, Windows 11';
+      entityNode.offers = {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      };
+    }
   }
   if (project.links.storeUrl) {
     entityNode.installUrl = project.links.storeUrl;

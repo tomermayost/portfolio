@@ -1,9 +1,9 @@
 // Bilingual client-facing copy — English (LTR).
 export const en = {
   meta: {
-    siteTitle: 'Tomer Mayost (תומר מיוסט) | Production-Grade Software for Businesses',
+    siteTitle: 'Tomer Mayost (תומר מיוסט) | Software for businesses',
     siteDescription:
-      'Tomer Mayost (תומר מיוסט), senior independent software engineer with 6+ years at JFrog, Waycare, and Bond. Custom management systems, web apps with accounts and payments, automations, and AI tools — AI-accelerated delivery with production-grade reliability.',
+      'Tomer Mayost (תומר מיוסט), independent software engineer with 6+ years of hands-on experience (including JFrog, Waycare, and Bond). Custom management systems, web apps with accounts and payments, automations, and AI tools — built directly with the engineer.',
   },
   nav: {
     services: 'What I build',
@@ -23,10 +23,10 @@ export const en = {
   },
   landing: {
     hero: {
-      headline: 'Software for your business, built to production-grade standards.',
-      headlineAccent: 'production-grade standards.',
+      headline: 'Software for your business, built to enterprise-grade standards.',
+      headlineAccent: 'enterprise-grade standards.',
       subheadline:
-        'Over 6 years as a backend engineer at JFrog, Waycare, and Bond. Today I combine AI-accelerated delivery with senior engineering discipline and automated testing to build management systems, web apps with accounts and payments, automations, and AI tools. You work directly with me, from spec to launch.',
+        'Over 6 years of hands-on backend and cloud engineering experience, including JFrog, Waycare, and Bond. Today I build management systems, web apps with accounts and payments, automations, and AI tools for businesses. You work directly with me, from spec to launch.',
       primaryCta: 'Start a conversation',
       secondaryCta: 'See the work',
       metaLine: 'Short, no-obligation intro call · Fixed price for approved scope · Remote from Israel & worldwide',
@@ -34,9 +34,9 @@ export const en = {
         title: 'release / your-business-system',
         command: '$ deploy --env production',
         checks: [
-          'Automated tests passed (85%+)',
+          'Automated tests passed',
           'Code review & security check',
-          'Backups & data export ready',
+          'Backups configured',
           'Monitoring & logging active',
           'Clean, documented code',
         ],
@@ -45,7 +45,7 @@ export const en = {
       system: { users: 'Customers', app: 'App', data: 'Data', backup: 'Backup', monitoring: 'Monitoring', ok: 'OK' },
     },
     experience: {
-      label: '6+ years · Prior engineering roles',
+      label: '6+ years · Including',
       companies: ['JFrog', 'Waycare', 'Bond', 'Mellanox'],
     },
     sectionLabels: {
@@ -80,20 +80,17 @@ export const en = {
           title: 'Connecting systems and automation',
           description: 'The tools you already use start talking to each other: data flows on its own, and nobody types it twice.',
           example: 'For example: syncing forms, emails, invoices, CRM records, and APIs.',
-          projectSlug: '',
         },
         {
           title: 'Data migrations',
           description: 'Moving from an old system to a new one, even when the data is messy: mapping, cleaning, and checking that every record landed in the right place.',
           example: 'For example: consolidating scattered spreadsheets or a legacy database into a verified system.',
-          projectSlug: '',
         },
         {
           title: 'Upgrading, fixing, and hardening systems',
           description:
             'A system that half works, is slow, or nobody dares touch — or a prototype built quickly (including with AI) that needs to hold up in production. I get into the code, harden security and tests, stabilize it, and add what is missing.',
           example: 'For example: fixing permissions and data models, adding automated tests, and removing recurring bugs.',
-          projectSlug: '',
         },
         {
           title: 'Practical AI tools',
@@ -108,7 +105,7 @@ export const en = {
       paragraphs: [
         'Almost any system looks good in a demo. The difference shows six months later: when something breaks on a Friday night, when you need a new feature, when you have ten times the users.',
         'I build the part you do not see to the same standard I built production systems at software companies: automated tests, security, backups, error monitoring, and clean, documented code that is easy to maintain and extend.',
-        'I use modern AI tools to speed up routine code, screens, and tests — while architecture, security, code review, and engineering ownership stay entirely mine. Every release passes automated tests (85%+ core coverage), integration checks, and structured logging so issues can be diagnosed in minutes.',
+        'I use AI tools to speed up routine code, screens, and tests — while architecture, security, code review, and accountability stay entirely mine. Projects ship with automated tests, integration checks, and structured logging.',
       ],
       xray: {
         layers: { interface: 'Interface', logic: 'Logic & validation', data: 'Data', services: 'Services', testing: 'Testing' },
@@ -145,22 +142,22 @@ export const en = {
       steps: [
         {
           title: 'Intro call',
-          description: 'A short, no-obligation call about your business, what is missing, and what is slowing you down today. I ask a lot of questions.',
+          description: 'Tell me about your business, what is missing, and what is slowing you down today. I ask a lot of questions.',
         },
         {
           title: 'Spec & prototype',
           description:
-            'A document detailing exactly what we will build — screens, permissions, data structure, cloud cost estimates, and often a clickable interactive demo before writing production code. From that spec we set a fixed price for the approved scope. If we go ahead, the spec is included. If not, you pay only for the spec.',
+            'A document detailing exactly what we will build — screens, permissions, data structure, cloud cost estimates, and when useful, a clickable prototype before writing production code. From that spec we set a fixed price for the approved scope. If we go ahead, the spec is included. If not, you pay only for the spec.',
         },
         {
-          title: 'Phased, transparent build',
+          title: 'Phased build',
           description:
-            'Work is broken into clear tickets and milestones, and nothing gets built without your approval first. Each phase closes with documentation, automated tests, and working software you can review. Changes outside the approved spec are quoted upfront before work starts.',
+            'Work is broken into clear milestones, and you review working software at each stage. Changes outside the approved spec are quoted upfront before work starts.',
         },
         {
-          title: 'Launch & warranty',
+          title: 'Launch & support',
           description:
-            'The system goes live with backups, monitoring, and self-service data export, including a brief team walkthrough and a defined post-launch warranty agreed upfront for bugs and spec mismatches — plus optional ongoing support.',
+            'The system goes live with backups, monitoring, a brief team walkthrough, and a post-launch warranty period defined upfront in the agreement — plus optional ongoing support.',
         },
       ],
     },
@@ -171,7 +168,7 @@ export const en = {
       translation: '',
       author: 'Yoni Davidson',
       context: 'Worked with me on the same team · LinkedIn recommendation',
-      moreReferences: 'Additional references, including former engineering managers, are available on request.',
+      moreReferences: 'Additional references available on request.',
     },
     about: {
       heading: 'About me',
@@ -207,33 +204,33 @@ export const en = {
         {
           question: 'Who owns the code and the data?',
           answer:
-            'Your business data is always yours alone, and systems include full self-service data export at any time with no exit barriers. Code ownership and licensing are defined clearly upfront in the agreement.',
+            'Your business data is always yours, and you can always get a full export with no exit barriers. Code ownership and licensing are defined clearly upfront in the agreement.',
         },
         {
           question: 'How does pricing work, and what if requirements change mid-project?',
           answer:
-            'Once the specification is approved, we agree on a fixed price for that approved scope — so there are no surprises, and overruns on approved scope are on me. Additions or changes that come up along the way are quoted upfront before any work begins, or saved for a later phase.',
+            'Once the specification is approved, we set a fixed price for that scope — no surprises. Additions or changes along the way are quoted upfront before work begins, or saved for a later phase.',
         },
         {
           question: 'How long does it take to see something working?',
           answer:
-            'Often during the specification phase itself, I build a clickable interactive prototype so you can feel the screens and flows before production code is written. During development, work ships in short milestones with working updates you can test.',
+            'When useful, I build a clickable prototype during the specification phase so you can feel the screens and flows before production code is written. During development, work ships in short milestones with working updates you can test.',
         },
         {
           question: 'Do you use AI tools? How do I know the code is reliable and secure?',
           answer:
-            'Yes — AI tools accelerate routine code, screens, and tests. All architecture decisions, security checks, code reviews, and accountability remain strictly mine, backed by automated tests (85%+ core coverage) and integration checks. You get the speed without the fragility of a quick prototype.',
+            'Yes, as an assistant for routine work. Every change that ships goes through my own architecture, manual code review, and automated tests — never unreviewed generated code.',
         },
         {
-          question: 'What about data privacy, hosting region, and post-launch warranty?',
+          question: 'What about data privacy, hosting region, and post-launch support?',
           answer:
-            'I design around data minimization, strict role-based permissions, and tenant isolation, with EU cloud hosting and a Data Processing Agreement (DPA) when required. Launch includes a defined warranty period agreed upfront for bugs and spec mismatches, plus optional ongoing maintenance.',
+            'I build around data minimization, role-based permissions, and choosing the hosting region as needed. Launch includes a warranty period agreed upfront, plus optional ongoing support.',
         },
       ],
     },
     contact: {
       heading: 'Have something that needs building?',
-      description: 'Send me a few lines about your business and what you need — I will get back to you to schedule a short, no-obligation intro call.',
+      description: 'Send me a few lines about your business and what you need, and we will set up a call.',
       promptHint: 'Helpful to include: what your business does, what is slowing you down today, and your rough timeline.',
       emailSubject: 'Project inquiry — custom software',
     },
@@ -267,7 +264,7 @@ export const en = {
     closeZoomAria: 'Close enlarged view',
     diagramScrollHint: 'Scroll sideways to see it all',
     contactTitle: 'Want something like this for your business?',
-    contactDescription: 'Send me a few lines about what you need — I will get back to you to schedule a short, no-obligation intro call.',
+    contactDescription: 'Send me a few lines about what you need, and we will set up a call.',
     contactSubjectPrefix: 'Inquiry about a project like ',
   },
   actions: {

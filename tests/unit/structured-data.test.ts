@@ -161,5 +161,7 @@ describe('project structured data', () => {
     });
     const node = data['@graph'][0] as Record<string, unknown>;
     expect(node.applicationCategory).toBe('BusinessApplication');
+    expect(node).not.toHaveProperty('operatingSystem');
+    expect(node).not.toHaveProperty('offers');
   });
 });
