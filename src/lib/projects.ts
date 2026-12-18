@@ -72,3 +72,7 @@ export function getAdjacentProjects(
     next: index < list.length - 1 ? list[index + 1] : null,
   };
 }
+
+export function getProjectSurfaceBadge(project: Project): string {
+  return project.surfaceBadge ?? 'web · app';
+}
