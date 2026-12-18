@@ -18,10 +18,13 @@ describe('buildLlmsTxt (/llms.txt GEO/AEO index)', () => {
     expect(lines[0]).toBe('# Tomer Mayost (תומר מיוסט)');
     expect(lines[2]?.startsWith('> ')).toBe(true);
     expect(txt).toContain('## Primary Pages');
+    expect(txt).toContain('## Background & Engineering Standards');
     expect(txt).toContain('## Services');
     expect(txt).toContain('## How Engagement Works');
     expect(txt).toContain('## Project Case Studies');
+    expect(txt).toContain('## Frequently Asked Questions');
     expect(txt).toContain('## Contact & Verified Profiles');
+    expect(txt.toLowerCase()).not.toContain('escrow');
   });
 
   it('lists all 7 projects with canonical EN and HE trailing-slash URLs and public store/repo links', () => {
